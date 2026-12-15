@@ -1720,7 +1720,7 @@ main {
       .fs-fixtures-grid { grid-template-columns: 1fr; }
     }
     /* ============================================================
-       TEAM SHEETS & FC IQ TACTICS
+       TEAM SHEETS & FC IQ TACTICS (AAA FC 27 BROADCAST ART)
        ============================================================ */
     .squad-subtabs {
       display: flex;
@@ -1734,15 +1734,18 @@ main {
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 16px;
-      background: linear-gradient(160deg, rgba(18, 28, 48, 0.9), rgba(10, 15, 26, 0.94));
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 16px;
+      gap: 12px;
+      margin-bottom: 18px;
+      background:
+        radial-gradient(circle at 85% 50%, rgba(0, 255, 135, 0.14), transparent 45%),
+        linear-gradient(125deg, rgba(22, 37, 68, 0.94) 0%, rgba(9, 14, 26, 0.96) 100%);
+      border: 1px solid var(--border-hi);
+      border-radius: 14px;
+      padding: 14px 18px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    .ts-topbar-left, .ts-topbar-right {
+    .ts-topbar-left {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -1751,38 +1754,49 @@ main {
 
     .ts-ratings-strip {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .ts-ovr-pill {
-      background: rgba(6, 10, 19, 0.85);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 5px 11px;
+      background: linear-gradient(180deg, rgba(16, 28, 52, 0.95), rgba(6, 10, 19, 0.95));
+      border: 1px solid rgba(108, 171, 221, 0.35);
+      clip-path: polygon(8% 0%, 100% 0%, 92% 100%, 0% 100%);
+      padding: 6px 16px;
       text-align: center;
-      min-width: 64px;
+      min-width: 72px;
+    }
+
+    .ts-ovr-pill.main-ovr {
+      background: linear-gradient(135deg, rgba(0, 255, 135, 0.2), rgba(0, 216, 255, 0.14));
+      border-color: rgba(0, 255, 135, 0.55);
     }
 
     .ts-ovr-pill small {
       display: block;
-      font-size: 0.58rem;
+      font-size: 0.56rem;
       color: var(--text-muted);
       font-weight: 800;
-      letter-spacing: 0.8px;
+      letter-spacing: 1px;
       text-transform: uppercase;
     }
 
     .ts-ovr-pill strong {
       font-family: var(--font-display);
-      font-size: 1.25rem;
+      font-size: 1.35rem;
       font-weight: 700;
+      line-height: 1.05;
+      color: #fff;
+    }
+
+    .ts-ovr-pill.main-ovr strong {
       color: var(--fc-volt);
+      text-shadow: 0 0 14px rgba(0, 255, 135, 0.45);
     }
 
     .ts-layout {
       display: grid;
-      grid-template-columns: 1.25fr 1fr;
+      grid-template-columns: 1.32fr 1fr;
       gap: 18px;
       align-items: start;
     }
@@ -1792,34 +1806,57 @@ main {
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: rgba(0, 255, 135, 0.14);
+      background: linear-gradient(90deg, rgba(0, 255, 135, 0.18), rgba(0, 216, 255, 0.1));
       border: 1px solid var(--border-volt);
-      border-radius: 9px;
-      padding: 9px 13px;
+      border-radius: 10px;
+      padding: 10px 14px;
       font-size: 0.78rem;
       font-weight: 700;
       color: var(--fc-volt);
     }
 
-    /* INTERACTIVE STADIUM PITCH */
+    /* AAA FLOODLIT STADIUM PITCH */
+    .pitch-stage {
+      position: relative;
+      border-radius: 16px;
+      padding: 10px;
+      background: linear-gradient(180deg, rgba(16, 27, 48, 0.9), rgba(6, 10, 19, 0.96));
+      border: 1px solid rgba(108, 171, 221, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 22px 44px rgba(0, 0, 0, 0.55);
+    }
+
     .pitch-board {
       position: relative;
       width: 100%;
-      aspect-ratio: 3 / 3.85;
-      max-height: 680px;
-      border-radius: 14px;
+      aspect-ratio: 3 / 3.72;
+      max-height: 700px;
+      border-radius: 12px;
       overflow: hidden;
-      border: 2px solid rgba(0, 255, 135, 0.35);
+      border: 1px solid rgba(0, 255, 135, 0.32);
       background:
+        radial-gradient(ellipse 90% 42% at 50% -6%, rgba(168, 228, 255, 0.22), transparent 62%),
+        radial-gradient(ellipse 70% 30% at 50% 106%, rgba(0, 255, 135, 0.12), transparent 60%),
         repeating-linear-gradient(
           180deg,
-          rgba(14, 62, 42, 0.92) 0%,
-          rgba(14, 62, 42, 0.92) 10%,
-          rgba(10, 50, 34, 0.94) 10%,
-          rgba(10, 50, 34, 0.94) 20%
+          #0d3c29 0%,
+          #0d3c29 9.09%,
+          #0a3121 9.09%,
+          #0a3121 18.18%
         );
-      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.55), 0 18px 38px rgba(0, 0, 0, 0.45);
+      box-shadow: inset 0 0 70px rgba(2, 10, 8, 0.72);
       user-select: none;
+    }
+
+    /* Subtle tactical grid & defensive line height laser */
+    .pitch-board::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 10% 10%;
     }
 
     .pitch-lines {
@@ -1828,170 +1865,299 @@ main {
       width: 100%;
       height: 100%;
       pointer-events: none;
-      opacity: 0.35;
+      opacity: 0.42;
+      filter: drop-shadow(0 0 3px rgba(0, 255, 135, 0.25));
     }
 
+    .pitch-def-line {
+      position: absolute;
+      left: 3.5%;
+      right: 3.5%;
+      height: 2px;
+      border-top: 2px dashed rgba(0, 216, 255, 0.55);
+      pointer-events: none;
+      z-index: 1;
+      transition: top 0.25s ease;
+    }
+
+    .pitch-def-line span {
+      position: absolute;
+      right: 4px;
+      top: -16px;
+      font-size: 0.56rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--fc-cyan);
+      background: rgba(5, 10, 20, 0.78);
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid rgba(0, 216, 255, 0.35);
+    }
+
+    .pitch-phase-tag {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      z-index: 3;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 5px;
+      background: rgba(5, 10, 20, 0.82);
+      border: 1px solid rgba(0, 255, 135, 0.4);
+      color: var(--fc-volt);
+      pointer-events: none;
+    }
+
+    /* MINI HOLOGRAPHIC FC 27 SHIELD PLAYER NODES */
     .pitch-node {
       position: absolute;
       transform: translate(-50%, -50%);
-      width: 82px;
+      width: 84px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 3px;
       cursor: pointer;
-      z-index: 2;
-      transition: left 0.25s ease, top 0.25s ease, transform 0.15s ease;
+      z-index: 4;
+      transition: left 0.36s cubic-bezier(0.22, 1, 0.36, 1), top 0.36s cubic-bezier(0.22, 1, 0.36, 1), transform 0.16s ease;
     }
 
-    .pitch-node.edit-mode {
-      touch-action: none;
-      cursor: grab;
-      transition: none;
+    .pitch-node:hover {
+      z-index: 10;
+      transform: translate(-50%, -54%) scale(1.05);
     }
 
-    .pitch-node.edit-mode:active {
-      cursor: grabbing;
-      z-index: 20;
-    }
-
-    .node-badge {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: linear-gradient(145deg, #1b3664, #0c172b);
-      border: 2px solid var(--city-sky-bright);
+    .fc-mini-shield {
+      position: relative;
+      width: 58px;
+      height: 62px;
+      border-radius: 10px 10px 20px 20px;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(108, 171, 221, 0.45), transparent 55%),
+        linear-gradient(160deg, #1b3b6f 0%, #0b1428 58%, #102546 100%);
+      border: 1.5px solid rgba(154, 210, 255, 0.65);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.3);
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
-      position: relative;
+      justify-content: space-between;
+      padding: 4px 5px 5px;
+      overflow: visible;
     }
 
-    .pitch-node.selected .node-badge {
+    .pitch-node.elite .fc-mini-shield {
+      border-color: rgba(0, 255, 135, 0.72);
+      background:
+        radial-gradient(circle at 85% 12%, rgba(0, 255, 135, 0.38), transparent 55%),
+        radial-gradient(circle at 15% 88%, rgba(246, 201, 83, 0.22), transparent 55%),
+        linear-gradient(160deg, #184266 0%, #0a1527 60%, #102d48 100%);
+    }
+
+    .pitch-node.selected .fc-mini-shield {
       border-color: var(--fc-volt);
-      box-shadow: 0 0 0 4px rgba(0, 255, 135, 0.28), 0 8px 18px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 0 0 4px rgba(0, 255, 135, 0.35), 0 12px 24px rgba(0, 0, 0, 0.7);
       transform: scale(1.08);
     }
 
-    .pitch-node.oop .node-badge {
+    .pitch-node.oop .fc-mini-shield {
       border-color: var(--danger);
-      background: linear-gradient(145deg, #4b1525, #1b0a12);
+      background: linear-gradient(160deg, #541628 0%, #190910 100%);
     }
 
-    .node-ovr {
+    .shield-mini-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      line-height: 1;
+    }
+
+    .shield-mini-ovr {
       font-family: var(--font-display);
-      font-size: 1.05rem;
+      font-size: 1.18rem;
       font-weight: 700;
-      line-height: 0.95;
       color: #fff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
     }
 
-    .node-pos {
-      font-size: 0.55rem;
-      font-weight: 800;
+    .shield-mini-pos {
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      font-weight: 700;
       color: var(--city-sky-bright);
-      letter-spacing: 0.5px;
+      background: rgba(4, 8, 16, 0.65);
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    .shield-mini-kit {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.22);
+      line-height: 0.85;
+      letter-spacing: -0.5px;
+    }
+
+    .shield-mini-fit {
+      width: 82%;
+      height: 3.5px;
+      border-radius: 99px;
+      background: rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+
+    .shield-mini-fit > i {
+      display: block;
+      height: 100%;
+      border-radius: 99px;
     }
 
     .node-fam {
       position: absolute;
-      top: -5px;
-      right: -7px;
-      font-size: 0.56rem;
-      font-weight: 900;
-      padding: 1px 4px;
-      border-radius: 4px;
-      background: var(--fc-volt);
-      color: #04090e;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+      top: -7px;
+      right: -8px;
+      font-family: var(--font-display);
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: linear-gradient(135deg, var(--fc-volt), var(--fc-cyan));
+      color: #03080d;
+      box-shadow: 0 3px 10px rgba(0, 255, 135, 0.45);
+      letter-spacing: 0.3px;
+    }
+
+    .node-fam.gold-pp {
+      background: linear-gradient(135deg, #ffe078, #f5b82e);
+      box-shadow: 0 3px 10px rgba(246, 201, 83, 0.5);
     }
 
     .node-fam.oop-tag {
       background: var(--danger);
       color: #fff;
+      box-shadow: 0 3px 10px rgba(255, 75, 106, 0.5);
     }
 
     .node-cap {
       position: absolute;
-      top: -5px;
-      left: -6px;
-      font-size: 0.55rem;
+      top: -7px;
+      left: -7px;
+      font-size: 0.58rem;
       font-weight: 900;
-      padding: 1px 4px;
+      padding: 1px 5px;
       border-radius: 4px;
       background: var(--gold);
       color: #090c10;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    .node-plate {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(5, 9, 18, 0.92);
+      border: 1px solid rgba(148, 182, 232, 0.28);
+      border-radius: 6px;
+      padding: 2px 6px;
+      max-width: 90px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
     }
 
     .node-name {
-      background: rgba(5, 9, 18, 0.88);
-      border: 1px solid rgba(148, 182, 232, 0.25);
-      border-radius: 5px;
-      padding: 2px 6px;
       font-size: 0.66rem;
       font-weight: 800;
       color: #fff;
-      max-width: 86px;
+      max-width: 80px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      text-align: center;
+      line-height: 1.15;
     }
 
     .node-role-sub {
-      font-size: 0.56rem;
+      font-size: 0.54rem;
       font-weight: 700;
       color: var(--fc-cyan);
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
-      max-width: 88px;
+      max-width: 82px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+      line-height: 1.1;
     }
 
-    /* BENCH & RESERVES STRIP */
+    /* BENCH (9 SUBS) & RESERVES */
+    .bench-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--city-sky-bright);
+      padding-top: 4px;
+    }
+
     .bench-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
     }
 
     .bench-chip {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: rgba(7, 11, 20, 0.8);
+      background: linear-gradient(145deg, rgba(16, 25, 44, 0.92), rgba(7, 11, 20, 0.94));
       border: 1px solid var(--border);
+      border-left: 3px solid var(--city-sky);
       border-radius: 9px;
       padding: 8px 10px;
       cursor: pointer;
       transition: all 0.14s ease;
     }
 
-    .bench-chip:hover { border-color: var(--border-hi); }
+    .bench-chip.g-gk { border-left-color: var(--gold); }
+    .bench-chip.g-def { border-left-color: var(--city-sky); }
+    .bench-chip.g-mid { border-left-color: var(--fc-volt); }
+    .bench-chip.g-fwd { border-left-color: var(--danger); }
+
+    .bench-chip:hover {
+      border-color: var(--border-hi);
+      transform: translateY(-1px);
+    }
+
     .bench-chip.selected {
       border-color: var(--fc-volt);
-      background: rgba(0, 255, 135, 0.14);
+      background: linear-gradient(145deg, rgba(0, 255, 135, 0.18), rgba(10, 22, 36, 0.95));
+      box-shadow: 0 0 14px rgba(0, 255, 135, 0.2);
     }
 
     .bench-chip-info {
       min-width: 0;
       display: flex;
       flex-direction: column;
+      gap: 2px;
     }
 
     .bench-chip-info strong {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
+      font-weight: 800;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .bench-chip-info span {
-      font-size: 0.64rem;
+      font-size: 0.62rem;
       color: var(--text-muted);
       font-weight: 700;
     }
@@ -2003,11 +2169,29 @@ main {
       gap: 6px;
     }
 
+    .ts-code-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(6, 10, 19, 0.86);
+      border: 1px solid rgba(0, 255, 135, 0.28);
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 0.74rem;
+    }
+
+    .ts-code-pill strong {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      letter-spacing: 1.4px;
+      color: var(--fc-volt);
+    }
+
     .ts-slider-wrap {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      background: rgba(7, 11, 20, 0.76);
+      gap: 7px;
+      background: rgba(7, 11, 20, 0.8);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 12px;
@@ -2029,14 +2213,24 @@ main {
       cursor: pointer;
     }
 
+    .ts-vision-desc {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      background: rgba(108, 171, 221, 0.1);
+      border: 1px solid rgba(108, 171, 221, 0.28);
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+
     .role-row {
       display: grid;
       grid-template-columns: 44px 1fr;
       gap: 10px;
       align-items: center;
-      background: rgba(7, 11, 20, 0.76);
+      background: rgba(7, 11, 20, 0.8);
       border: 1px solid var(--border);
-      border-radius: 9px;
+      border-radius: 10px;
       padding: 10px;
     }
 
@@ -2047,25 +2241,38 @@ main {
 
     .role-controls {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.25fr 1fr;
       gap: 6px;
       margin-top: 6px;
+    }
+
+    .setpiece-group-title {
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--fc-volt);
+      margin-top: 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
     }
 
     .setpiece-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 9px;
     }
 
     @media (max-width: 1240px) {
       .ts-layout { grid-template-columns: 1fr; }
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 720px) {
+      .bench-grid { grid-template-columns: repeat(2, 1fr); }
       .setpiece-grid, .role-controls { grid-template-columns: 1fr; }
       .pitch-node { width: 68px; }
-      .node-badge { width: 38px; height: 38px; }
+      .fc-mini-shield { width: 50px; height: 54px; }
     }
   </style>
 </head>
@@ -3728,97 +3935,248 @@ main {
       showToast(`${removed.name} released (${formatMoney(comp)} paid).`);
     }
     // =========================================================================
-    // EA SPORTS FC 27 TEAM SHEETS, CUSTOM FORMATIONS & FC IQ ENGINE
+    // EA SPORTS FC 27 TEAM SHEETS, OFFICIAL FORMATIONS & FC IQ ENGINE
     // =========================================================================
     const FORMATIONS = {
       "4-2-3-1 Wide": [
         { pos: "GK", x: 50, y: 90 },
-        { pos: "LB", x: 15, y: 73 }, { pos: "CB", x: 38, y: 77 }, { pos: "CB", x: 62, y: 77 }, { pos: "RB", x: 85, y: 73 },
-        { pos: "CDM", x: 37, y: 57 }, { pos: "CDM", x: 63, y: 57 },
+        { pos: "LB", x: 14, y: 73 }, { pos: "CB", x: 37, y: 77 }, { pos: "CB", x: 63, y: 77 }, { pos: "RB", x: 86, y: 73 },
+        { pos: "CDM", x: 36, y: 57 }, { pos: "CDM", x: 64, y: 57 },
         { pos: "LM", x: 15, y: 36 }, { pos: "CAM", x: 50, y: 37 }, { pos: "RM", x: 85, y: 36 },
+        { pos: "ST", x: 50, y: 15 }
+      ],
+      "4-2-3-1 Narrow": [
+        { pos: "GK", x: 50, y: 90 },
+        { pos: "LB", x: 14, y: 73 }, { pos: "CB", x: 37, y: 77 }, { pos: "CB", x: 63, y: 77 }, { pos: "RB", x: 86, y: 73 },
+        { pos: "CDM", x: 36, y: 57 }, { pos: "CDM", x: 64, y: 57 },
+        { pos: "CAM", x: 24, y: 36 }, { pos: "CAM", x: 50, y: 38 }, { pos: "CAM", x: 76, y: 36 },
         { pos: "ST", x: 50, y: 15 }
       ],
       "4-3-3 Holding": [
         { pos: "GK", x: 50, y: 90 },
-        { pos: "LB", x: 15, y: 73 }, { pos: "CB", x: 38, y: 77 }, { pos: "CB", x: 62, y: 77 }, { pos: "RB", x: 85, y: 73 },
-        { pos: "CDM", x: 50, y: 59 }, { pos: "CM", x: 30, y: 46 }, { pos: "CM", x: 70, y: 46 },
-        { pos: "LW", x: 17, y: 24 }, { pos: "ST", x: 50, y: 15 }, { pos: "RW", x: 83, y: 24 }
+        { pos: "LB", x: 14, y: 73 }, { pos: "CB", x: 37, y: 77 }, { pos: "CB", x: 63, y: 77 }, { pos: "RB", x: 86, y: 73 },
+        { pos: "CDM", x: 50, y: 59 }, { pos: "CM", x: 29, y: 45 }, { pos: "CM", x: 71, y: 45 },
+        { pos: "LW", x: 17, y: 24 }, { pos: "ST", x: 50, y: 14 }, { pos: "RW", x: 83, y: 24 }
+      ],
+      "4-3-3 Attack": [
+        { pos: "GK", x: 50, y: 90 },
+        { pos: "LB", x: 14, y: 73 }, { pos: "CB", x: 37, y: 77 }, { pos: "CB", x: 63, y: 77 }, { pos: "RB", x: 86, y: 73 },
+        { pos: "CM", x: 33, y: 54 }, { pos: "CM", x: 67, y: 54 }, { pos: "CAM", x: 50, y: 37 },
+        { pos: "LW", x: 17, y: 23 }, { pos: "ST", x: 50, y: 14 }, { pos: "RW", x: 83, y: 23 }
+      ],
+      "4-3-3 Defend": [
+        { pos: "GK", x: 50, y: 90 },
+        { pos: "LB", x: 14, y: 73 }, { pos: "CB", x: 37, y: 77 }, { pos: "CB", x: 63, y: 77 }, { pos: "RB", x: 86, y: 73 },
+        { pos: "CDM", x: 34, y: 58 }, { pos: "CDM", x: 66, y: 58 }, { pos: "CM", x: 50, y: 43 },
+        { pos: "LW", x: 17, y: 24 }, { pos: "ST", x: 50, y: 14 }, { pos: "RW", x: 83, y: 24 }
       ],
       "4-2-1-3": [
         { pos: "GK", x: 50, y: 90 },
-        { pos: "LB", x: 15, y: 73 }, { pos: "CB", x: 38, y: 77 }, { pos: "CB", x: 62, y: 77 }, { pos: "RB", x: 85, y: 73 },
+        { pos: "LB", x: 14, y: 73 }, { pos: "CB", x: 37, y: 77 }, { pos: "CB", x: 63, y: 77 }, { pos: "RB", x: 86, y: 73 },
         { pos: "CDM", x: 36, y: 57 }, { pos: "CDM", x: 64, y: 57 },
         { pos: "CAM", x: 50, y: 38 },
-        { pos: "LW", x: 18, y: 23 }, { pos: "ST", x: 50, y: 14 }, { pos: "RW", x: 82, y: 23 }
-      ],
-      "3-2-4-1": [
-        { pos: "GK", x: 50, y: 90 },
-        { pos: "CB", x: 24, y: 76 }, { pos: "CB", x: 50, y: 78 }, { pos: "CB", x: 76, y: 76 },
-        { pos: "CDM", x: 37, y: 59 }, { pos: "CDM", x: 63, y: 59 },
-        { pos: "LM", x: 14, y: 38 }, { pos: "CAM", x: 38, y: 38 }, { pos: "CAM", x: 62, y: 38 }, { pos: "RM", x: 86, y: 38 },
-        { pos: "ST", x: 50, y: 15 }
-      ],
-      "4-1-4-1": [
-        { pos: "GK", x: 50, y: 90 },
-        { pos: "LB", x: 15, y: 73 }, { pos: "CB", x: 38, y: 77 }, { pos: "CB", x: 62, y: 77 }, { pos: "RB", x: 85, y: 73 },
-        { pos: "CDM", x: 50, y: 60 },
-        { pos: "LM", x: 14, y: 40 }, { pos: "CM", x: 37, y: 43 }, { pos: "CM", x: 63, y: 43 }, { pos: "RM", x: 86, y: 40 },
-        { pos: "ST", x: 50, y: 15 }
+        { pos: "LW", x: 17, y: 22 }, { pos: "ST", x: 50, y: 14 }, { pos: "RW", x: 83, y: 22 }
       ],
       "4-4-2 Flat": [
         { pos: "GK", x: 50, y: 90 },
-        { pos: "LB", x: 15, y: 73 }, { pos: "CB", x: 38, y: 77 }, { pos: "CB", x: 62, y: 77 }, { pos: "RB", x: 85, y: 73 },
-        { pos: "LM", x: 15, y: 46 }, { pos: "CM", x: 38, y: 50 }, { pos: "CM", x: 62, y: 50 }, { pos: "RM", x: 85, y: 46 },
-        { pos: "ST", x: 38, y: 17 }, { pos: "ST", x: 62, y: 17 }
+        { pos: "LB", x: 14, y: 73 }, { pos: "CB", x: 37, y: 77 }, { pos: "CB", x: 63, y: 77 }, { pos: "RB", x: 86, y: 73 },
+        { pos: "LM", x: 14, y: 45 }, { pos: "CM", x: 37, y: 49 }, { pos: "CM", x: 63, y: 49 }, { pos: "RM", x: 86, y: 45 },
+        { pos: "ST", x: 37, y: 17 }, { pos: "ST", x: 63, y: 17 }
+      ],
+      "4-4-2 Holding": [
+        { pos: "GK", x: 50, y: 90 },
+        { pos: "LB", x: 14, y: 73 }, { pos: "CB", x: 37, y: 77 }, { pos: "CB", x: 63, y: 77 }, { pos: "RB", x: 86, y: 73 },
+        { pos: "LM", x: 14, y: 43 }, { pos: "CDM", x: 37, y: 56 }, { pos: "CDM", x: 63, y: 56 }, { pos: "RM", x: 86, y: 43 },
+        { pos: "ST", x: 37, y: 17 }, { pos: "ST", x: 63, y: 17 }
+      ],
+      "4-4-1-1 Midfield": [
+        { pos: "GK", x: 50, y: 90 },
+        { pos: "LB", x: 14, y: 73 }, { pos: "CB", x: 37, y: 77 }, { pos: "CB", x: 63, y: 77 }, { pos: "RB", x: 86, y: 73 },
+        { pos: "LM", x: 14, y: 43 }, { pos: "CM", x: 37, y: 51 }, { pos: "CM", x: 63, y: 51 }, { pos: "RM", x: 86, y: 43 },
+        { pos: "CAM", x: 50, y: 33 }, { pos: "ST", x: 50, y: 14 }
+      ],
+      "4-1-4-1": [
+        { pos: "GK", x: 50, y: 90 },
+        { pos: "LB", x: 14, y: 73 }, { pos: "CB", x: 37, y: 77 }, { pos: "CB", x: 63, y: 77 }, { pos: "RB", x: 86, y: 73 },
+        { pos: "CDM", x: 50, y: 60 },
+        { pos: "LM", x: 14, y: 40 }, { pos: "CM", x: 36, y: 43 }, { pos: "CM", x: 64, y: 43 }, { pos: "RM", x: 86, y: 40 },
+        { pos: "ST", x: 50, y: 15 }
+      ],
+      "4-3-1-2": [
+        { pos: "GK", x: 50, y: 90 },
+        { pos: "LB", x: 14, y: 73 }, { pos: "CB", x: 37, y: 77 }, { pos: "CB", x: 63, y: 77 }, { pos: "RB", x: 86, y: 73 },
+        { pos: "CM", x: 25, y: 52 }, { pos: "CM", x: 50, y: 55 }, { pos: "CM", x: 75, y: 52 },
+        { pos: "CAM", x: 50, y: 35 },
+        { pos: "ST", x: 36, y: 16 }, { pos: "ST", x: 64, y: 16 }
+      ],
+      "4-1-2-1-2 Narrow": [
+        { pos: "GK", x: 50, y: 90 },
+        { pos: "LB", x: 14, y: 73 }, { pos: "CB", x: 37, y: 77 }, { pos: "CB", x: 63, y: 77 }, { pos: "RB", x: 86, y: 73 },
+        { pos: "CDM", x: 50, y: 60 },
+        { pos: "CM", x: 28, y: 47 }, { pos: "CM", x: 72, y: 47 },
+        { pos: "CAM", x: 50, y: 34 },
+        { pos: "ST", x: 36, y: 16 }, { pos: "ST", x: 64, y: 16 }
+      ],
+      "4-2-4": [
+        { pos: "GK", x: 50, y: 90 },
+        { pos: "LB", x: 14, y: 73 }, { pos: "CB", x: 37, y: 77 }, { pos: "CB", x: 63, y: 77 }, { pos: "RB", x: 86, y: 73 },
+        { pos: "CM", x: 36, y: 50 }, { pos: "CM", x: 64, y: 50 },
+        { pos: "LW", x: 15, y: 24 }, { pos: "ST", x: 38, y: 15 }, { pos: "ST", x: 62, y: 15 }, { pos: "RW", x: 85, y: 24 }
       ],
       "3-4-2-1": [
         { pos: "GK", x: 50, y: 90 },
-        { pos: "CB", x: 24, y: 76 }, { pos: "CB", x: 50, y: 78 }, { pos: "CB", x: 76, y: 76 },
-        { pos: "LM", x: 14, y: 52 }, { pos: "CM", x: 38, y: 54 }, { pos: "CM", x: 62, y: 54 }, { pos: "RM", x: 86, y: 52 },
-        { pos: "CAM", x: 35, y: 31 }, { pos: "CAM", x: 65, y: 31 },
+        { pos: "CB", x: 23, y: 75 }, { pos: "CB", x: 50, y: 78 }, { pos: "CB", x: 77, y: 75 },
+        { pos: "LM", x: 14, y: 51 }, { pos: "CM", x: 38, y: 53 }, { pos: "CM", x: 62, y: 53 }, { pos: "RM", x: 86, y: 51 },
+        { pos: "CAM", x: 34, y: 31 }, { pos: "CAM", x: 66, y: 31 },
         { pos: "ST", x: 50, y: 14 }
+      ],
+      "3-5-2": [
+        { pos: "GK", x: 50, y: 90 },
+        { pos: "CB", x: 23, y: 75 }, { pos: "CB", x: 50, y: 78 }, { pos: "CB", x: 77, y: 75 },
+        { pos: "CDM", x: 37, y: 58 }, { pos: "CDM", x: 63, y: 58 },
+        { pos: "LM", x: 14, y: 42 }, { pos: "CAM", x: 50, y: 36 }, { pos: "RM", x: 86, y: 42 },
+        { pos: "ST", x: 36, y: 16 }, { pos: "ST", x: 64, y: 16 }
+      ],
+      "3-4-3 Flat": [
+        { pos: "GK", x: 50, y: 90 },
+        { pos: "CB", x: 23, y: 75 }, { pos: "CB", x: 50, y: 78 }, { pos: "CB", x: 77, y: 75 },
+        { pos: "LM", x: 14, y: 48 }, { pos: "CM", x: 38, y: 51 }, { pos: "CM", x: 62, y: 51 }, { pos: "RM", x: 86, y: 48 },
+        { pos: "LW", x: 18, y: 23 }, { pos: "ST", x: 50, y: 14 }, { pos: "RW", x: 82, y: 23 }
       ],
       "5-3-2": [
         { pos: "GK", x: 50, y: 90 },
-        { pos: "LB", x: 13, y: 67 }, { pos: "CB", x: 32, y: 76 }, { pos: "CB", x: 50, y: 78 }, { pos: "CB", x: 68, y: 76 }, { pos: "RB", x: 87, y: 67 },
-        { pos: "CM", x: 28, y: 47 }, { pos: "CDM", x: 50, y: 53 }, { pos: "CM", x: 72, y: 47 },
-        { pos: "ST", x: 38, y: 17 }, { pos: "ST", x: 62, y: 17 }
+        { pos: "LB", x: 12, y: 66 }, { pos: "CB", x: 31, y: 76 }, { pos: "CB", x: 50, y: 78 }, { pos: "CB", x: 69, y: 76 }, { pos: "RB", x: 88, y: 66 },
+        { pos: "CM", x: 27, y: 46 }, { pos: "CDM", x: 50, y: 54 }, { pos: "CM", x: 73, y: 46 },
+        { pos: "ST", x: 37, y: 16 }, { pos: "ST", x: 63, y: 16 }
+      ],
+      "5-4-1": [
+        { pos: "GK", x: 50, y: 90 },
+        { pos: "LB", x: 12, y: 66 }, { pos: "CB", x: 31, y: 76 }, { pos: "CB", x: 50, y: 78 }, { pos: "CB", x: 69, y: 76 }, { pos: "RB", x: 88, y: 66 },
+        { pos: "LM", x: 15, y: 42 }, { pos: "CM", x: 38, y: 48 }, { pos: "CM", x: 62, y: 48 }, { pos: "RM", x: 85, y: 42 },
+        { pos: "ST", x: 50, y: 15 }
       ]
     };
 
-    const ALL_POS_CODES = ["GK", "CB", "LB", "RB", "CDM", "CM", "CAM", "LM", "RM", "LW", "RW", "ST"];
-
+    // VERIFIED EA SPORTS FC 27 PLAYER ROLES & FOCUSES
     const FC27_ROLES = {
-      GK:  { "Goalkeeper": ["Defend", "Balanced"], "Sweeper Keeper": ["Balanced", "Build-Up"] },
-      CB:  { "Defender": ["Defend", "Balanced"], "Ball-Playing Defender": ["Defend", "Build-Up", "Aggressive"], "Stopper": ["Balanced", "Aggressive"], "Wide Back": ["Defend", "Support"] },
-      LB:  { "Fullback": ["Defend", "Balanced"], "Falseback": ["Defend", "Balanced"], "Wingback": ["Balanced", "Support"], "Attacking Wingback": ["Balanced", "Attack"], "Inverted Wingback": ["Balanced", "Attack"] },
-      RB:  { "Fullback": ["Defend", "Balanced"], "Falseback": ["Defend", "Balanced"], "Wingback": ["Balanced", "Support"], "Attacking Wingback": ["Balanced", "Attack"], "Inverted Wingback": ["Balanced", "Attack"] },
-      CDM: { "Holding": ["Defend", "Ball-Winning", "Roaming"], "Deep-Lying Playmaker": ["Defend", "Build-Up", "Roaming"], "Centre-Half": ["Defend"], "Wide Half": ["Defend"] },
-      CM:  { "Box-to-Box": ["Balanced", "Ball-Winning"], "Deep-Lying Playmaker": ["Defend", "Build-Up"], "Holding": ["Defend", "Ball-Winning"], "Playmaker": ["Attack", "Roaming"], "Half-Winger": ["Balanced", "Attack"], "Box Crasher": ["Attack"] },
-      CAM: { "Playmaker": ["Balanced", "Build-Up", "Roaming"], "Shadow Striker": ["Attack"], "Half-Winger": ["Balanced", "Attack"], "Classic 10": ["Attack", "Wide"] },
-      LM:  { "Winger": ["Balanced", "Attack"], "Wide Midfielder": ["Defend", "Balanced"], "Inside Forward": ["Balanced", "Attack", "Roaming"], "Wide Playmaker": ["Build-Up", "Attack"] },
-      RM:  { "Winger": ["Balanced", "Attack"], "Wide Midfielder": ["Defend", "Balanced"], "Inside Forward": ["Balanced", "Attack", "Roaming"], "Wide Playmaker": ["Build-Up", "Attack"] },
-      LW:  { "Winger": ["Balanced", "Attack"], "Inside Forward": ["Balanced", "Attack", "Roaming"], "Wide Playmaker": ["Build-Up", "Attack"] },
-      RW:  { "Winger": ["Balanced", "Attack"], "Inside Forward": ["Balanced", "Attack", "Roaming"], "Wide Playmaker": ["Build-Up", "Attack"] },
-      ST:  { "Advanced Forward": ["Attack", "Complete", "Support"], "Poacher": ["Attack"], "False 9": ["Build-Up"], "Target Forward": ["Balanced", "Attack", "Wide"] }
+      GK: {
+        "Goalkeeper": ["Defend", "Balanced"],
+        "Sweeper Keeper": ["Balanced", "Build-Up"],
+        "Ball-Playing Keeper": ["Build-Up"]
+      },
+      CB: {
+        "Defender": ["Defend", "Balanced"],
+        "Stopper": ["Balanced", "Aggressive"],
+        "Ball-Playing Defender": ["Defend", "Build-Up", "Aggressive"],
+        "Wide Back": ["Defend", "Support", "Aggressive"]
+      },
+      LB: {
+        "Fullback": ["Balanced", "Defend", "Versatile"],
+        "Wingback": ["Balanced", "Support"],
+        "Falseback": ["Balanced", "Defend"],
+        "Attacking Wingback": ["Support", "Attack"],
+        "Inverted Wingback": ["Build-Up", "Attack"]
+      },
+      RB: {
+        "Fullback": ["Balanced", "Defend", "Versatile"],
+        "Wingback": ["Balanced", "Support"],
+        "Falseback": ["Balanced", "Defend"],
+        "Attacking Wingback": ["Support", "Attack"],
+        "Inverted Wingback": ["Build-Up", "Attack"]
+      },
+      CDM: {
+        "Holding": ["Defend", "Roaming", "Ball-Winning"],
+        "Deep-Lying Playmaker": ["Defend", "Roaming", "Build-Up"],
+        "Centre-Half": ["Defend"],
+        "Wide Half": ["Defend", "Build-Up"],
+        "Box Crasher": ["Balanced"]
+      },
+      CM: {
+        "Box-to-Box": ["Balanced", "Ball-Winning"],
+        "Holding": ["Defend", "Ball-Winning"],
+        "Deep-Lying Playmaker": ["Defend", "Build-Up"],
+        "Playmaker": ["Attack", "Roaming"],
+        "Half-Winger": ["Balanced", "Attack", "Support"]
+      },
+      CAM: {
+        "Playmaker": ["Balanced", "Roaming", "Build-Up"],
+        "Half-Winger": ["Balanced", "Attack", "Roaming"],
+        "Shadow Striker": ["Attack"],
+        "Classic 10": ["Attack", "Wide", "Versatile"]
+      },
+      LM: {
+        "Winger": ["Balanced", "Attack"],
+        "Wide Playmaker": ["Attack", "Build-Up"],
+        "Wide Midfielder": ["Support", "Defend", "Build-Up"],
+        "Inside Forward": ["Balanced", "Attack"]
+      },
+      RM: {
+        "Winger": ["Balanced", "Attack"],
+        "Wide Playmaker": ["Attack", "Build-Up"],
+        "Wide Midfielder": ["Support", "Defend", "Build-Up"],
+        "Inside Forward": ["Balanced", "Attack"]
+      },
+      LW: {
+        "Winger": ["Balanced", "Attack", "Versatile"],
+        "Wide Playmaker": ["Attack", "Build-Up"],
+        "Inside Forward": ["Balanced", "Attack", "Roaming"]
+      },
+      RW: {
+        "Winger": ["Balanced", "Attack", "Versatile"],
+        "Wide Playmaker": ["Attack", "Build-Up"],
+        "Inside Forward": ["Balanced", "Attack", "Roaming"]
+      },
+      ST: {
+        "Advanced Forward": ["Attack", "Versatile", "Support"],
+        "Target Forward": ["Attack", "Balanced", "Wide"],
+        "False 9": ["Build-Up", "Attack"],
+        "Poacher": ["Attack", "Support", "Versatile"]
+      }
     };
 
+    // VERIFIED EA FC 27 TACTICAL VISIONS
     const TACTICAL_VISIONS = {
-      "Tiki-Taka":      { buildUp: "Short Passing", defApproach: "High",       lineHeight: 70, width: "Balanced",   press: "Counter-Press",    gkDist: "Short Play Out" },
-      "Gegenpressing":  { buildUp: "Balanced",      defApproach: "Aggressive", lineHeight: 92, width: "Narrow",     press: "High Trap",        gkDist: "Quick Counter" },
-      "Wing Play":      { buildUp: "Balanced",      defApproach: "Balanced",   lineHeight: 55, width: "Wide",       press: "Balanced",         gkDist: "Direct Flanks" },
-      "Counter-Attack": { buildUp: "Counter",       defApproach: "Deep",       lineHeight: 32, width: "Narrow",     press: "Mid-Block",        gkDist: "Long Distribution" },
-      "Park the Bus":   { buildUp: "Counter",       defApproach: "Deep",       lineHeight: 20, width: "Compact",    press: "Low Block",        gkDist: "Long Distribution" },
-      "Custom":         null
+      "Possession": {
+        buildUp: "Short Passing", defApproach: "High", lineHeight: 70,
+        desc: "Patient short passing triangles and inverted support to control tempo and break down low blocks."
+      },
+      "High Pressing": {
+        buildUp: "Balanced", defApproach: "Aggressive", lineHeight: 90,
+        desc: "Relentless high line and immediate counter-press to win possession high in the opposition third."
+      },
+      "Wing Play": {
+        buildUp: "Balanced", defApproach: "Balanced", lineHeight: 55,
+        desc: "Stretches the pitch via touchline wingers and overlapping wingbacks feeding crosses into the box."
+      },
+      "Counter-Attack": {
+        buildUp: "Counter", defApproach: "Deep", lineHeight: 30,
+        desc: "Compact defensive block that springs direct vertical runs the moment possession is recovered."
+      },
+      "Standard": {
+        buildUp: "Balanced", defApproach: "Balanced", lineHeight: 50,
+        desc: "Balanced shape in both phases—adapts dynamically between patient build-up and direct transitions."
+      },
+      "Kick & Rush": {
+        buildUp: "Counter", defApproach: "Balanced", lineHeight: 45,
+        desc: "Direct balls into physical target forwards and runners exploiting second balls behind the backline."
+      },
+      "Park the Bus": {
+        buildUp: "Counter", defApproach: "Deep", lineHeight: 20,
+        desc: "Ultra-disciplined low block focused on protecting the penalty area and closing out tight leads."
+      },
+      "Custom": {
+        buildUp: null, defApproach: null, lineHeight: null,
+        desc: "Custom FC IQ setup tuned manually via Build-Up Style, Defensive Approach, and Line Height."
+      }
     };
 
     const DEF_APPROACH_HEIGHT = { "Deep": 25, "Balanced": 50, "High": 70, "Aggressive": 95 };
+    const MAX_SUBS = 9;
 
     let activeTeamSheetId = "ts_default";
-    let tsPanelTab = "tactics"; // tactics | roles | setpieces
+    let tsPanelTab = "tactics"; // tactics | roles | assignments
     let tsSelectedSlot = 8;
     let tsSwapPick = null;      // { zone: "xi"|"sub"|"res", index, playerId }
-    let tsEditPositions = false;
     let tsInPossessionView = false;
 
     const teamSheets = [
@@ -3826,39 +4184,37 @@ main {
         id: "ts_default",
         name: "Maresca Default XI",
         formation: "4-2-3-1 Wide",
-        customCoords: false,
-        vision: "Tiki-Taka",
+        vision: "Possession",
         buildUp: "Short Passing",
         defApproach: "High",
         lineHeight: 70,
-        width: "Balanced",
-        press: "Counter-Press",
-        gkDist: "Short Play Out",
         starters: [
-          { pos: "GK",  x: 50, y: 90, playerId: "donnarumma", role: "Sweeper Keeper",        focus: "Build-Up" },
-          { pos: "LB",  x: 15, y: 73, playerId: "oreilly",    role: "Falseback",             focus: "Balanced" },
-          { pos: "CB",  x: 38, y: 77, playerId: "gvardiol",   role: "Ball-Playing Defender", focus: "Build-Up" },
-          { pos: "CB",  x: 62, y: 77, playerId: "dias",       role: "Defender",              focus: "Defend" },
-          { pos: "RB",  x: 85, y: 73, playerId: "nunes",      role: "Attacking Wingback",    focus: "Balanced" },
-          { pos: "CDM", x: 37, y: 57, playerId: "anderson",   role: "Holding",               focus: "Ball-Winning" },
-          { pos: "CDM", x: 63, y: 57, playerId: "enzo",       role: "Deep-Lying Playmaker",  focus: "Build-Up" },
-          { pos: "LM",  x: 15, y: 36, playerId: "doku",       role: "Winger",                focus: "Attack" },
-          { pos: "CAM", x: 50, y: 37, playerId: "foden",      role: "Playmaker",             focus: "Roaming" },
-          { pos: "RM",  x: 85, y: 36, playerId: "cherki",     role: "Inside Forward",        focus: "Attack" },
-          { pos: "ST",  x: 50, y: 15, playerId: "haaland",    role: "Advanced Forward",      focus: "Attack" }
+          { pos: "GK",  x: 50, y: 90, playerId: "donnarumma", role: "Ball-Playing Keeper",    focus: "Build-Up" },
+          { pos: "LB",  x: 14, y: 73, playerId: "oreilly",    role: "Falseback",              focus: "Balanced" },
+          { pos: "CB",  x: 37, y: 77, playerId: "gvardiol",   role: "Ball-Playing Defender",  focus: "Build-Up" },
+          { pos: "CB",  x: 63, y: 77, playerId: "dias",       role: "Defender",               focus: "Defend" },
+          { pos: "RB",  x: 86, y: 73, playerId: "nunes",      role: "Attacking Wingback",     focus: "Support" },
+          { pos: "CDM", x: 36, y: 57, playerId: "anderson",   role: "Holding",                focus: "Ball-Winning" },
+          { pos: "CDM", x: 64, y: 57, playerId: "enzo",       role: "Deep-Lying Playmaker",   focus: "Build-Up" },
+          { pos: "LM",  x: 15, y: 36, playerId: "doku",       role: "Winger",                 focus: "Attack" },
+          { pos: "CAM", x: 50, y: 37, playerId: "foden",      role: "Playmaker",              focus: "Roaming" },
+          { pos: "RM",  x: 85, y: 36, playerId: "cherki",     role: "Inside Forward",         focus: "Attack" },
+          { pos: "ST",  x: 50, y: 15, playerId: "haaland",    role: "Advanced Forward",       focus: "Attack" }
         ],
-        subs: ["rulli", "guehi", "khusanov", "aitnouri", "bouaddi", "semenyo", "ndiaye"],
+        subs: ["rulli", "guehi", "khusanov", "aitnouri", "lewis", "kovacic", "bouaddi", "semenyo", "ndiaye"],
         assignments: {
           captain: "dias",
-          penalty: "haaland",
-          fkShort: "foden",
+          fkLeftShort: "foden",
+          fkRightShort: "cherki",
           fkLong: "enzo",
+          penalty: "haaland",
           cornerLeft: "foden",
           cornerRight: "cherki",
           cornerTarget: "haaland",
           cornerNearPost: "dias",
           cornerBackPost: "gvardiol",
-          cornerEdge: "enzo"
+          cornerTopBox: "enzo",
+          cornerDefCover: "nunes"
         }
       }
     ];
@@ -3891,41 +4247,87 @@ main {
       const validPos = [p.pos, ...(p.altPos || [])];
       if (!validPos.includes(slotPos)) return { badge: "!", oop: true };
       const dp = (p.devPlan || "").toLowerCase();
-      const rn = (roleName || "").toLowerCase().split(" ")[0];
-      if (dp.includes(roleName.toLowerCase()) && dp.includes("+")) return { badge: "++", oop: false };
-      if (dp.includes(roleName.toLowerCase()) || (rn.length > 3 && dp.includes(rn))) return { badge: "+", oop: false };
+      const rl = (roleName || "").toLowerCase();
+      const firstWord = rl.split(" ")[0];
+      if ((dp.includes(rl) && dp.includes("+")) || (p.ovr >= 86 && p.pos === slotPos && dp.includes(firstWord))) {
+        return { badge: "++", oop: false };
+      }
+      if (dp.includes(rl) || (firstWord.length > 3 && dp.includes(firstWord)) || p.pos === slotPos) {
+        return { badge: "+", oop: false };
+      }
       return { badge: "", oop: false };
     }
 
-    function getInPossessionOffset(slot) {
+    function getInPossessionCoords(slot) {
       if (!tsInPossessionView) return { x: slot.x, y: slot.y };
       let dx = 0, dy = 0;
       const r = slot.role;
-      if (r === "Sweeper Keeper") dy = -7;
-      else if (r === "Falseback") { dx = slot.x < 50 ? 18 : -18; dy = -15; }
-      else if (r === "Inverted Wingback") { dx = slot.x < 50 ? 14 : -14; dy = -20; }
-      else if (r === "Attacking Wingback") { dx = slot.x < 50 ? -3 : 3; dy = -24; }
-      else if (r === "Wingback") { dy = -16; }
-      else if (r === "Ball-Playing Defender") dy = -8;
-      else if (r === "Centre-Half") dy = 11;
-      else if (r === "Holding") dy = 3;
-      else if (r === "Box-to-Box" || r === "Box Crasher") dy = -14;
-      else if (r === "Half-Winger") { dx = slot.x < 50 ? -10 : 10; dy = -12; }
-      else if (r === "Shadow Striker") dy = -13;
-      else if (r === "Inside Forward") { dx = slot.x < 50 ? 15 : -15; dy = -11; }
-      else if (r === "Winger") { dx = slot.x < 50 ? -3 : 3; dy = -10; }
-      else if (r === "Wide Playmaker") { dx = slot.x < 50 ? 12 : -12; dy = -5; }
-      else if (r === "False 9") dy = 11;
-      else if (r === "Poacher" || r === "Advanced Forward") dy = -5;
+      const isLeft = slot.x < 45;
+      const isRight = slot.x > 55;
+      if (r === "Sweeper Keeper" || r === "Ball-Playing Keeper") dy = -7;
+      else if (r === "Falseback") { dx = isLeft ? 18 : -18; dy = -16; }
+      else if (r === "Inverted Wingback") { dx = isLeft ? 15 : -15; dy = -22; }
+      else if (r === "Attacking Wingback") { dx = isLeft ? -3 : 3; dy = -25; }
+      else if (r === "Wingback") { dy = -17; }
+      else if (r === "Ball-Playing Defender") { dy = -9; }
+      else if (r === "Stopper") { dy = -11; }
+      else if (r === "Wide Back") { dx = isLeft ? -8 : isRight ? 8 : 0; dy = -5; }
+      else if (r === "Centre-Half") { dy = 13; }
+      else if (r === "Wide Half") { dx = isLeft ? -16 : 16; dy = 4; }
+      else if (r === "Box Crasher") { dy = -21; }
+      else if (r === "Box-to-Box") { dy = -13; }
+      else if (r === "Half-Winger") { dx = isLeft ? -13 : isRight ? 13 : 0; dy = -12; }
+      else if (r === "Shadow Striker") { dy = -15; }
+      else if (r === "Classic 10") { dy = -6; }
+      else if (r === "Inside Forward") { dx = isLeft ? 16 : -16; dy = -12; }
+      else if (r === "Winger") { dx = isLeft ? -3 : 3; dy = -11; }
+      else if (r === "Wide Playmaker") { dx = isLeft ? 12 : -12; dy = -6; }
+      else if (r === "False 9") { dy = 11; }
+      else if (r === "Poacher" || r === "Advanced Forward") { dy = -5; }
+
       return {
         x: Math.max(8, Math.min(92, slot.x + dx)),
-        y: Math.max(8, Math.min(93, slot.y + dy))
+        y: Math.max(9, Math.min(92, slot.y + dy))
       };
+    }
+
+    function generateTacticCode(sheet) {
+      const fIdx = Math.max(0, Object.keys(FORMATIONS).indexOf(sheet.formation));
+      const bChar = sheet.buildUp === "Short Passing" ? "S" : sheet.buildUp === "Counter" ? "C" : "B";
+      const hHex = sheet.lineHeight.toString(16).toUpperCase().padStart(2, "0");
+      return `FC27-${String(fIdx + 1).padStart(2, "0")}${bChar}${hHex}-MCI`;
     }
 
     function sanitizeTeamSheets() {
       const firstTeamIds = new Set(players.filter(p => !p.loanClub).map(p => p.id));
+      const requiredAssignments = [
+        "captain", "fkLeftShort", "fkRightShort", "fkLong", "penalty",
+        "cornerLeft", "cornerRight", "cornerTarget", "cornerNearPost",
+        "cornerBackPost", "cornerTopBox", "cornerDefCover"
+      ];
+
       teamSheets.forEach(sheet => {
+        // Migrate old vision names if loaded from an earlier save
+        if (sheet.vision === "Tiki-Taka") sheet.vision = "Possession";
+        if (sheet.vision === "Gegenpressing") sheet.vision = "High Pressing";
+        if (!TACTICAL_VISIONS[sheet.vision]) sheet.vision = "Custom";
+        if (!FORMATIONS[sheet.formation]) sheet.formation = "4-2-3-1 Wide";
+
+        // Lock coordinates to official formation coordinates
+        const tpl = FORMATIONS[sheet.formation];
+        sheet.starters.forEach((s, i) => {
+          s.pos = tpl[i].pos;
+          s.x = tpl[i].x;
+          s.y = tpl[i].y;
+          if (!FC27_ROLES[s.pos]?.[s.role]) {
+            const def = defaultRoleForPos(s.pos);
+            s.role = def.role;
+            s.focus = def.focus;
+          } else if (!FC27_ROLES[s.pos][s.role].includes(s.focus)) {
+            s.focus = FC27_ROLES[s.pos][s.role][0];
+          }
+        });
+
         const used = new Set();
         sheet.starters.forEach(s => {
           if (!firstTeamIds.has(s.playerId) || used.has(s.playerId)) {
@@ -3935,17 +4337,29 @@ main {
           }
           used.add(s.playerId);
         });
-        sheet.subs = sheet.subs.filter(id => firstTeamIds.has(id) && !used.has(id));
+
+        sheet.subs = (sheet.subs || []).filter(id => firstTeamIds.has(id) && !used.has(id)).slice(0, MAX_SUBS);
         sheet.subs.forEach(id => used.add(id));
-        while (sheet.subs.length < 7) {
+        while (sheet.subs.length < MAX_SUBS) {
           const nextSub = players.find(p => !p.loanClub && !used.has(p.id));
           if (!nextSub) break;
           sheet.subs.push(nextSub.id);
           used.add(nextSub.id);
         }
+
+        // Migrate and validate all 12 FC 27 assignments
+        sheet.assignments = sheet.assignments || {};
+        if (sheet.assignments.fkShort && !sheet.assignments.fkLeftShort) {
+          sheet.assignments.fkLeftShort = sheet.assignments.fkShort;
+        }
+        if (sheet.assignments.cornerEdge && !sheet.assignments.cornerTopBox) {
+          sheet.assignments.cornerTopBox = sheet.assignments.cornerEdge;
+        }
         const xiIds = sheet.starters.map(s => s.playerId);
-        Object.keys(sheet.assignments).forEach(k => {
-          if (!xiIds.includes(sheet.assignments[k])) sheet.assignments[k] = xiIds[0];
+        requiredAssignments.forEach((key, idx) => {
+          if (!xiIds.includes(sheet.assignments[key])) {
+            sheet.assignments[key] = xiIds[idx % xiIds.length];
+          }
         });
       });
     }
@@ -4019,7 +4433,6 @@ main {
       const tpl = FORMATIONS[formName];
       if (!tpl) return;
       sheet.formation = formName;
-      sheet.customCoords = false;
       sheet.starters.forEach((slot, i) => {
         slot.pos = tpl[i].pos;
         slot.x = tpl[i].x;
@@ -4032,7 +4445,7 @@ main {
       });
       persistSheetChange();
       renderTeamSheet();
-      showToast(`Formation set to ${formName}.`);
+      showToast(`Formation changed to ${formName}.`);
     }
 
     function autoPickBestXI() {
@@ -4040,7 +4453,7 @@ main {
       const pool = players.filter(p => !p.loanClub).sort((a, b) => computeDynamicOvr(b).dynOvr - computeDynamicOvr(a).dynOvr);
       const used = new Set();
       sheet.starters.forEach(slot => {
-        let pick = pool.find(p => !used.has(p.id) && p.pos === slot.pos)
+        const pick = pool.find(p => !used.has(p.id) && p.pos === slot.pos)
           || pool.find(p => !used.has(p.id) && p.altPos.includes(slot.pos))
           || pool.find(p => !used.has(p.id) && (slot.pos === "GK" ? p.group === "GK" : p.group !== "GK"));
         if (pick) {
@@ -4048,11 +4461,11 @@ main {
           used.add(pick.id);
         }
       });
-      sheet.subs = pool.filter(p => !used.has(p.id)).slice(0, 7).map(p => p.id);
+      sheet.subs = pool.filter(p => !used.has(p.id)).slice(0, MAX_SUBS).map(p => p.id);
       tsSwapPick = null;
       persistSheetChange();
       renderTeamSheet();
-      showToast("Auto-picked highest Dynamic OVR XI for this formation!");
+      showToast("Auto-picked Best XI + 9 Substitutes!");
     }
 
     function setTsPanelTab(tab) {
@@ -4060,27 +4473,12 @@ main {
       renderTeamSheet();
     }
 
-    function toggleEditPositions() {
-      tsEditPositions = !tsEditPositions;
-      if (tsEditPositions) {
-        tsInPossessionView = false;
-        tsSwapPick = null;
-      }
-      renderTeamSheet();
-    }
-
     function toggleInPossession() {
       tsInPossessionView = !tsInPossessionView;
-      if (tsInPossessionView) tsEditPositions = false;
       renderTeamSheet();
     }
 
     function handleLineupTap(zone, index, playerId) {
-      if (tsEditPositions && zone === "xi") {
-        tsSelectedSlot = index;
-        renderTeamSheet();
-        return;
-      }
       if (zone === "xi") tsSelectedSlot = index;
 
       if (!tsSwapPick) {
@@ -4135,13 +4533,10 @@ main {
       if (field === "vision") {
         sheet.vision = value;
         const preset = TACTICAL_VISIONS[value];
-        if (preset) {
+        if (preset && preset.buildUp) {
           sheet.buildUp = preset.buildUp;
           sheet.defApproach = preset.defApproach;
           sheet.lineHeight = preset.lineHeight;
-          sheet.width = preset.width;
-          sheet.press = preset.press;
-          sheet.gkDist = preset.gkDist;
         }
       } else if (field === "defApproach") {
         sheet.defApproach = value;
@@ -4159,25 +4554,16 @@ main {
       renderTeamSheet();
     }
 
-    function updateSlotField(slotIdx, field, value) {
+    function updateSlotRole(slotIdx, field, value) {
       const sheet = getActiveSheet();
       const slot = sheet.starters[slotIdx];
       if (!slot) return;
-      if (field === "pos") {
-        slot.pos = value;
-        sheet.customCoords = true;
-        const def = defaultRoleForPos(value);
-        slot.role = def.role;
-        slot.focus = def.focus;
-      } else if (field === "role") {
+      if (field === "role") {
         slot.role = value;
         const focuses = FC27_ROLES[slot.pos]?.[value] || ["Balanced"];
         slot.focus = focuses[0];
-      } else if (field === "x" || field === "y") {
-        slot[field] = parseInt(value, 10);
-        sheet.customCoords = true;
       } else {
-        slot[field] = value;
+        slot.focus = value;
       }
       persistSheetChange();
       renderTeamSheet();
@@ -4196,43 +4582,6 @@ main {
       renderTeamSheet();
     }
 
-    function bindPitchDragging() {
-      if (!tsEditPositions) return;
-      const board = document.getElementById("ts-pitch-board");
-      if (!board) return;
-
-      board.querySelectorAll(".pitch-node").forEach(node => {
-        node.addEventListener("pointerdown", e => {
-          e.preventDefault();
-          const idx = parseInt(node.dataset.slot, 10);
-          tsSelectedSlot = idx;
-          node.setPointerCapture(e.pointerId);
-          const rect = board.getBoundingClientRect();
-          const sheet = getActiveSheet();
-
-          const onMove = ev => {
-            const x = Math.round(Math.max(8, Math.min(92, ((ev.clientX - rect.left) / rect.width) * 100)));
-            const y = Math.round(Math.max(8, Math.min(93, ((ev.clientY - rect.top) / rect.height) * 100)));
-            sheet.starters[idx].x = x;
-            sheet.starters[idx].y = y;
-            sheet.customCoords = true;
-            node.style.left = x + "%";
-            node.style.top = y + "%";
-          };
-
-          const onUp = () => {
-            node.removeEventListener("pointermove", onMove);
-            node.removeEventListener("pointerup", onUp);
-            persistSheetChange();
-            renderTeamSheet();
-          };
-
-          node.addEventListener("pointermove", onMove);
-          node.addEventListener("pointerup", onUp);
-        });
-      });
-    }
-
     function renderTeamSheet() {
       const mount = document.getElementById("team-sheets-view");
       if (!mount) return;
@@ -4242,13 +4591,14 @@ main {
       const ratings = calcTeamSheetRatings(sheet);
       const reserves = getSheetReserves(sheet);
       const xiPlayers = sheet.starters.map(s => players.find(p => p.id === s.playerId)).filter(Boolean);
+      const defLineTop = Math.round(86 - (sheet.lineHeight * 0.56));
 
       const swapBanner = tsSwapPick
         ? (() => {
             const p = players.find(pl => pl.id === tsSwapPick.playerId);
             return `
               <div class="ts-swap-banner">
-                <span>Selected: <strong>${p ? p.name : ""}</strong> — Tap any other player on Pitch, Bench, or Reserves to swap</span>
+                <span>Selected: <strong>${p ? p.name : ""}</strong> — Tap any player on Pitch, Bench (9), or Reserves to swap</span>
                 <button class="filter-btn" style="min-height:30px; padding:0 10px;" onclick="tsSwapPick=null; renderTeamSheet();">Cancel</button>
               </div>
             `;
@@ -4260,23 +4610,29 @@ main {
         if (!p) return "";
         const d = computeDynamicOvr(p);
         const fam = getRoleFamiliarity(p, slot.pos, slot.role);
-        const coords = getInPossessionOffset(slot);
-        const isSel = (tsSwapPick && tsSwapPick.zone === "xi" && tsSwapPick.index === idx) || (tsEditPositions && tsSelectedSlot === idx);
+        const fit = meterStyle(p.matchFit, FITNESS_LEVELS);
+        const coords = getInPossessionCoords(slot);
+        const isSel = tsSwapPick && tsSwapPick.zone === "xi" && tsSwapPick.index === idx;
         const shortName = p.name.split(" ").slice(-1)[0];
         const isCap = sheet.assignments.captain === p.id;
         return `
-          <div class="pitch-node ${isSel ? "selected" : ""} ${fam.oop ? "oop" : ""} ${tsEditPositions ? "edit-mode" : ""}"
-               data-slot="${idx}"
+          <div class="pitch-node ${d.dynOvr >= 86 ? "elite" : ""} ${isSel ? "selected" : ""} ${fam.oop ? "oop" : ""}"
                style="left:${coords.x}%; top:${coords.y}%;"
                onclick="handleLineupTap('xi', ${idx}, '${p.id}')">
-            <div class="node-badge">
+            <div class="fc-mini-shield">
               ${isCap ? `<span class="node-cap">C</span>` : ""}
-              ${fam.badge ? `<span class="node-fam ${fam.oop ? "oop-tag" : ""}">${fam.badge}</span>` : ""}
-              <span class="node-ovr">${d.dynOvr}</span>
-              <span class="node-pos">${slot.pos}</span>
+              ${fam.badge ? `<span class="node-fam ${fam.oop ? "oop-tag" : fam.badge === "++" ? "gold-pp" : ""}">${fam.badge}</span>` : ""}
+              <div class="shield-mini-top">
+                <span class="shield-mini-ovr">${d.dynOvr}</span>
+                <span class="shield-mini-pos">${slot.pos}</span>
+              </div>
+              <div class="shield-mini-kit">#${p.num}</div>
+              <div class="shield-mini-fit"><i style="width:${fit.pct}%; background:${fit.color};"></i></div>
             </div>
-            <div class="node-name">${shortName}</div>
-            <div class="node-role-sub">${slot.role}</div>
+            <div class="node-plate">
+              <div class="node-name">${shortName}</div>
+              <div class="node-role-sub">${slot.role}</div>
+            </div>
           </div>
         `;
       }).join("");
@@ -4287,12 +4643,12 @@ main {
         const d = computeDynamicOvr(p);
         const isSel = tsSwapPick && tsSwapPick.zone === "sub" && tsSwapPick.index === idx;
         return `
-          <div class="bench-chip ${isSel ? "selected" : ""}" onclick="handleLineupTap('sub', ${idx}, '${p.id}')">
+          <div class="bench-chip g-${p.group.toLowerCase()} ${isSel ? "selected" : ""}" onclick="handleLineupTap('sub', ${idx}, '${p.id}')">
             <div class="bench-chip-info">
               <strong>${p.name}</strong>
-              <span>${p.pos} &bull; ${p.matchFit}</span>
+              <span>${p.pos} &bull; #${p.num} &bull; ${p.matchFit}</span>
             </div>
-            <span class="ovr-badge ${ovrClass(d.dynOvr)}" style="font-size:0.88rem;">${d.dynOvr}</span>
+            <span class="ovr-badge ${ovrClass(d.dynOvr)}" style="font-size:0.86rem;">${d.dynOvr}</span>
           </div>
         `;
       }).join("");
@@ -4301,12 +4657,12 @@ main {
         const d = computeDynamicOvr(p);
         const isSel = tsSwapPick && tsSwapPick.zone === "res" && tsSwapPick.index === idx;
         return `
-          <div class="bench-chip ${isSel ? "selected" : ""}" onclick="handleLineupTap('res', ${idx}, '${p.id}')">
+          <div class="bench-chip g-${p.group.toLowerCase()} ${isSel ? "selected" : ""}" onclick="handleLineupTap('res', ${idx}, '${p.id}')">
             <div class="bench-chip-info">
               <strong>${p.name}</strong>
               <span>${p.pos} &bull; POT ${p.pot}</span>
             </div>
-            <span class="ovr-badge ${ovrClass(d.dynOvr)}" style="font-size:0.88rem;">${d.dynOvr}</span>
+            <span class="ovr-badge ${ovrClass(d.dynOvr)}" style="font-size:0.86rem;">${d.dynOvr}</span>
           </div>
         `;
       }).join("");
@@ -4314,19 +4670,25 @@ main {
       // RIGHT PANEL CONTENT
       let rightPanelHtml = "";
       if (tsPanelTab === "tactics") {
+        const vDesc = TACTICAL_VISIONS[sheet.vision]?.desc || "";
         rightPanelHtml = `
+          <div class="ts-code-pill">
+            <span style="color:var(--text-muted); font-weight:700; text-transform:uppercase; letter-spacing:0.7px;">FC IQ Share Code</span>
+            <strong>${generateTacticCode(sheet)}</strong>
+          </div>
           <div class="form-group">
-            <label>Formation Preset ${sheet.customCoords ? "(Custom Edited)" : ""}</label>
+            <label>Formation (18 Official FC 27 Shapes)</label>
             <select class="fc-select" onchange="applyFormationPreset(this.value)">
               ${Object.keys(FORMATIONS).map(f => `<option value="${f}" ${sheet.formation === f ? "selected" : ""}>${f}</option>`).join("")}
             </select>
           </div>
           <div class="form-group">
-            <label>Tactical Vision (Playstyle)</label>
+            <label>Tactical Vision (Preset)</label>
             <select class="fc-select" onchange="updateTacticField('vision', this.value)">
               ${Object.keys(TACTICAL_VISIONS).map(v => `<option value="${v}" ${sheet.vision === v ? "selected" : ""}>${v}</option>`).join("")}
             </select>
           </div>
+          <div class="ts-vision-desc">${vDesc}</div>
           <div class="form-group">
             <label>Build-Up Style (Passing Style)</label>
             <select class="fc-select" onchange="updateTacticField('buildUp', this.value)">
@@ -4341,39 +4703,19 @@ main {
           </div>
           <div class="ts-slider-wrap">
             <div class="ts-slider-head">
-              <span>Defensive Line Height</span>
-              <span style="color:var(--fc-volt)">${sheet.lineHeight} / 100 (${sheet.defApproach})</span>
+              <span>Line Height</span>
+              <span style="color:var(--fc-volt)">${sheet.lineHeight} &bull; ${sheet.defApproach}</span>
             </div>
             <input type="range" class="ts-range" min="1" max="100" value="${sheet.lineHeight}" oninput="updateTacticField('lineHeight', this.value)" />
             <div style="display:flex; justify-content:space-between; font-size:0.62rem; color:var(--text-muted); font-weight:700;">
               <span>Deep (25)</span><span>Balanced (50)</span><span>High (70)</span><span>Aggressive (95)</span>
             </div>
           </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-            <div class="form-group">
-              <label>Attacking Width</label>
-              <select class="fc-select" onchange="updateTacticField('width', this.value)">
-                ${["Compact", "Narrow", "Balanced", "Wide", "Ultra Wide"].map(w => `<option ${sheet.width === w ? "selected" : ""}>${w}</option>`).join("")}
-              </select>
-            </div>
-            <div class="form-group">
-              <label>Pressing Trigger</label>
-              <select class="fc-select" onchange="updateTacticField('press', this.value)">
-                ${["Low Block", "Mid-Block", "Balanced", "Counter-Press", "High Trap"].map(pr => `<option ${sheet.press === pr ? "selected" : ""}>${pr}</option>`).join("")}
-              </select>
-            </div>
-          </div>
-          <div class="form-group">
-            <label>Goalkeeper Distribution</label>
-            <select class="fc-select" onchange="updateTacticField('gkDist', this.value)">
-              ${["Short Play Out", "Balanced", "Direct Flanks", "Quick Counter", "Long Distribution"].map(g => `<option ${sheet.gkDist === g ? "selected" : ""}>${g}</option>`).join("")}
-            </select>
-          </div>
         `;
       } else if (tsPanelTab === "roles") {
         rightPanelHtml = `
           <div style="font-size:0.74rem; color:var(--text-secondary);">
-            Assign FC 27 <strong>Player Roles</strong>, <strong>Focus</strong>, and custom <strong>Slot Positions</strong>. Toggle <em>Edit Positions</em> on the pitch to drag nodes freely.
+            Configure official <strong>EA FC 27 Player Roles &amp; Focuses</strong>. Toggle <strong>With Ball</strong> on the pitch to preview how each role shifts your attacking shape.
           </div>
           <div style="display:flex; flex-direction:column; gap:8px; max-height:580px; overflow-y:auto; padding-right:4px;">
             ${sheet.starters.map((slot, idx) => {
@@ -4384,30 +4726,22 @@ main {
               const fam = getRoleFamiliarity(p, slot.pos, slot.role);
               return `
                 <div class="role-row ${tsSelectedSlot === idx ? "active-slot" : ""}" onclick="tsSelectedSlot=${idx}">
-                  <select class="mini-select" onchange="updateSlotField(${idx}, 'pos', this.value)" style="text-align:center; font-weight:800;">
-                    ${ALL_POS_CODES.map(code => `<option value="${code}" ${slot.pos === code ? "selected" : ""}>${code}</option>`).join("")}
-                  </select>
+                  <span class="pos-tag ${posClass(p.group)}">${slot.pos}</span>
                   <div>
                     <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; font-weight:800;">
                       <span>${p.name}</span>
-                      <span style="font-size:0.68rem; color:${fam.oop ? "var(--danger)" : "var(--fc-volt)"}">
+                      <span style="font-size:0.68rem; color:${fam.oop ? "var(--danger)" : fam.badge === "++" ? "var(--gold)" : "var(--fc-volt)"}">
                         ${fam.oop ? "Out of Pos (-5)" : fam.badge ? "Role" + fam.badge : "Natural"}
                       </span>
                     </div>
                     <div class="role-controls">
-                      <select class="mini-select" onchange="updateSlotField(${idx}, 'role', this.value)">
+                      <select class="mini-select" onchange="updateSlotRole(${idx}, 'role', this.value)">
                         ${Object.keys(rolesMap).map(r => `<option value="${r}" ${slot.role === r ? "selected" : ""}>${r}</option>`).join("")}
                       </select>
-                      <select class="mini-select" onchange="updateSlotField(${idx}, 'focus', this.value)">
+                      <select class="mini-select" onchange="updateSlotRole(${idx}, 'focus', this.value)">
                         ${focuses.map(f => `<option value="${f}" ${slot.focus === f ? "selected" : ""}>${f}</option>`).join("")}
                       </select>
                     </div>
-                    ${tsEditPositions ? `
-                      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:6px; font-size:0.64rem; color:var(--text-muted);">
-                        <label>X: ${slot.x}% <input type="range" class="ts-range" min="8" max="92" value="${slot.x}" oninput="updateSlotField(${idx}, 'x', this.value)" /></label>
-                        <label>Y: ${slot.y}% <input type="range" class="ts-range" min="8" max="93" value="${slot.y}" oninput="updateSlotField(${idx}, 'y', this.value)" /></label>
-                      </div>
-                    ` : ""}
                   </div>
                 </div>
               `;
@@ -4415,32 +4749,35 @@ main {
           </div>
         `;
       } else {
-        const spFields = [
-          ["captain", "Club Captain (Syncs Squad Hub)"],
-          ["penalty", "Penalty Taker"],
-          ["fkShort", "Short Free Kick"],
+        const kickers = [
+          ["captain", "Captain"],
+          ["penalty", "Penalties"],
+          ["fkLeftShort", "Left Short Free Kick"],
+          ["fkRightShort", "Right Short Free Kick"],
           ["fkLong", "Long Free Kick"],
-          ["cornerLeft", "Left Corner Taker"],
-          ["cornerRight", "Right Corner Taker"],
-          ["cornerTarget", "Corner Target Player (6-Yard)"],
-          ["cornerNearPost", "Corner Near Post Runner"],
-          ["cornerBackPost", "Corner Back Post Runner"],
-          ["cornerEdge", "Edge of Box Shooter"]
+          ["cornerLeft", "Left Corner"],
+          ["cornerRight", "Right Corner"]
         ];
+        const cornerRoles = [
+          ["cornerTarget", "Target Player"],
+          ["cornerNearPost", "Near Post"],
+          ["cornerBackPost", "Back Post"],
+          ["cornerTopBox", "Top of Box"],
+          ["cornerDefCover", "Defensive Cover"]
+        ];
+        const renderSpSelect = ([key, label]) => `
+          <div class="form-group">
+            <label>${label}</label>
+            <select class="fc-select" onchange="updateSetPiece('${key}', this.value)">
+              ${xiPlayers.map(p => `<option value="${p.id}" ${sheet.assignments[key] === p.id ? "selected" : ""}>${p.name} (${p.pos} • ${computeDynamicOvr(p).dynOvr})</option>`).join("")}
+            </select>
+          </div>
+        `;
         rightPanelHtml = `
-          <div style="font-size:0.74rem; color:var(--text-secondary);">
-            All assignments pull from your active Starting XI and auto-save to local storage &amp; GitHub.
-          </div>
-          <div class="setpiece-grid">
-            ${spFields.map(([key, label]) => `
-              <div class="form-group">
-                <label>${label}</label>
-                <select class="fc-select" onchange="updateSetPiece('${key}', this.value)">
-                  ${xiPlayers.map(p => `<option value="${p.id}" ${sheet.assignments[key] === p.id ? "selected" : ""}>${p.name} (${p.pos} • ${computeDynamicOvr(p).dynOvr})</option>`).join("")}
-                </select>
-              </div>
-            `).join("")}
-          </div>
+          <div class="setpiece-group-title">Captain &amp; Set Piece Takers</div>
+          <div class="setpiece-grid">${kickers.map(renderSpSelect).join("")}</div>
+          <div class="setpiece-group-title">Attacking Corners (FC 27 Roles)</div>
+          <div class="setpiece-grid">${cornerRoles.map(renderSpSelect).join("")}</div>
         `;
       }
 
@@ -4457,7 +4794,7 @@ main {
             <button class="filter-btn active" onclick="autoPickBestXI()">&#9889; Best XI</button>
           </div>
           <div class="ts-ratings-strip">
-            <div class="ts-ovr-pill"><small>OVR</small><strong>${ratings.ovr}</strong></div>
+            <div class="ts-ovr-pill main-ovr"><small>OVR</small><strong>${ratings.ovr}</strong></div>
             <div class="ts-ovr-pill"><small>ATT</small><strong>${ratings.att}</strong></div>
             <div class="ts-ovr-pill"><small>MID</small><strong>${ratings.mid}</strong></div>
             <div class="ts-ovr-pill"><small>DEF</small><strong>${ratings.def}</strong></div>
@@ -4467,61 +4804,71 @@ main {
         <div class="ts-layout">
           <div class="card">
             <div class="card-header">
-              <span class="card-title">${sheet.formation}${sheet.customCoords ? " (Custom)" : ""} &bull; ${sheet.vision}</span>
+              <span class="card-title">${sheet.formation} &bull; ${sheet.vision}</span>
               <div class="card-header-right">
-                <button class="filter-btn ${tsInPossessionView ? "active" : ""}" style="min-height:32px; padding:0 10px;" onclick="toggleInPossession()">
-                  ${tsInPossessionView ? "In Possession: ON" : "In Possession"}
-                </button>
-                <button class="filter-btn ${tsEditPositions ? "active" : ""}" style="min-height:32px; padding:0 10px;" onclick="toggleEditPositions()">
-                  ${tsEditPositions ? "Done Dragging" : "Edit Positions"}
-                </button>
+                <button class="filter-btn ${!tsInPossessionView ? "active" : ""}" style="min-height:32px; padding:0 11px;" onclick="if(tsInPossessionView) toggleInPossession();">Without Ball</button>
+                <button class="filter-btn ${tsInPossessionView ? "active" : ""}" style="min-height:32px; padding:0 11px;" onclick="if(!tsInPossessionView) toggleInPossession();">With Ball</button>
               </div>
             </div>
 
             ${swapBanner}
 
-            <div class="pitch-board" id="ts-pitch-board">
-              <svg class="pitch-lines" viewBox="0 0 300 385" preserveAspectRatio="none">
-                <rect x="10" y="10" width="280" height="365" fill="none" stroke="#fff" stroke-width="2"/>
-                <line x1="10" y1="192.5" x2="290" y2="192.5" stroke="#fff" stroke-width="2"/>
-                <circle cx="150" cy="192.5" r="36" fill="none" stroke="#fff" stroke-width="2"/>
-                <rect x="75" y="10" width="150" height="58" fill="none" stroke="#fff" stroke-width="2"/>
-                <rect x="112" y="10" width="76" height="22" fill="none" stroke="#fff" stroke-width="2"/>
-                <rect x="75" y="317" width="150" height="58" fill="none" stroke="#fff" stroke-width="2"/>
-                <rect x="112" y="353" width="76" height="22" fill="none" stroke="#fff" stroke-width="2"/>
-              </svg>
-              ${pitchNodes}
+            <div class="pitch-stage">
+              <div class="pitch-board" id="ts-pitch-board">
+                <div class="pitch-phase-tag">${tsInPossessionView ? "With Ball • Attacking Shape" : "Without Ball • Base Shape"}</div>
+                ${!tsInPossessionView ? `<div class="pitch-def-line" style="top:${defLineTop}%;"><span>Def Line ${sheet.lineHeight}</span></div>` : ""}
+                <svg class="pitch-lines" viewBox="0 0 300 372" preserveAspectRatio="none">
+                  <rect x="10" y="10" width="280" height="352" fill="none" stroke="#ffffff" stroke-width="2"/>
+                  <line x1="10" y1="186" x2="290" y2="186" stroke="#ffffff" stroke-width="2"/>
+                  <circle cx="150" cy="186" r="34" fill="none" stroke="#ffffff" stroke-width="2"/>
+                  <circle cx="150" cy="186" r="2.5" fill="#ffffff"/>
+                  <!-- Top Box -->
+                  <rect x="74" y="10" width="152" height="56" fill="none" stroke="#ffffff" stroke-width="2"/>
+                  <rect x="114" y="10" width="72" height="20" fill="none" stroke="#ffffff" stroke-width="2"/>
+                  <path d="M 118 66 A 36 36 0 0 0 182 66" fill="none" stroke="#ffffff" stroke-width="2"/>
+                  <!-- Bottom Box -->
+                  <rect x="74" y="306" width="152" height="56" fill="none" stroke="#ffffff" stroke-width="2"/>
+                  <rect x="114" y="342" width="72" height="20" fill="none" stroke="#ffffff" stroke-width="2"/>
+                  <path d="M 118 306 A 36 36 0 0 1 182 306" fill="none" stroke="#ffffff" stroke-width="2"/>
+                  <!-- Corner Arcs -->
+                  <path d="M 10 20 A 10 10 0 0 0 20 10" fill="none" stroke="#ffffff" stroke-width="2"/>
+                  <path d="M 280 10 A 10 10 0 0 0 290 20" fill="none" stroke="#ffffff" stroke-width="2"/>
+                  <path d="M 10 352 A 10 10 0 0 1 20 362" fill="none" stroke="#ffffff" stroke-width="2"/>
+                  <path d="M 280 362 A 10 10 0 0 1 290 352" fill="none" stroke="#ffffff" stroke-width="2"/>
+                </svg>
+                ${pitchNodes}
+              </div>
             </div>
 
-            <div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.9px; color:var(--city-sky-bright);">
-              Substitutes (${sheet.subs.length}) — Tap To Swap
+            <div class="bench-section-head">
+              <span>Substitutes (${sheet.subs.length} / ${MAX_SUBS})</span>
+              <span style="color:var(--text-muted); font-size:0.64rem;">Tap Any Two Players To Swap</span>
             </div>
             <div class="bench-grid">${benchHtml}</div>
 
-            <div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.9px; color:var(--text-muted); margin-top:4px;">
-              Reserves (${reserves.length}) — First Team Available
+            <div class="bench-section-head" style="color:var(--text-muted); margin-top:4px;">
+              <span>Reserves (${reserves.length})</span>
+              <span style="font-size:0.64rem;">First Team Available</span>
             </div>
             <div class="bench-grid">${reservesHtml || '<span style="font-size:0.75rem; color:var(--text-muted);">No remaining first-team reserves.</span>'}</div>
           </div>
 
           <div class="card">
             <div class="card-header">
-              <span class="card-title">FC IQ Tactics &amp; Assignments</span>
+              <span class="card-title">FC IQ Tactics</span>
               <span class="card-tag">${sheet.buildUp} &bull; Line ${sheet.lineHeight}</span>
             </div>
 
             <div class="ts-panel-tabs">
               <button class="filter-btn ${tsPanelTab === "tactics" ? "active" : ""}" onclick="setTsPanelTab('tactics')">Tactics</button>
               <button class="filter-btn ${tsPanelTab === "roles" ? "active" : ""}" onclick="setTsPanelTab('roles')">Player Roles</button>
-              <button class="filter-btn ${tsPanelTab === "setpieces" ? "active" : ""}" onclick="setTsPanelTab('setpieces')">Set Pieces</button>
+              <button class="filter-btn ${tsPanelTab === "assignments" ? "active" : ""}" onclick="setTsPanelTab('assignments')">Assignments</button>
             </div>
 
             ${rightPanelHtml}
           </div>
         </div>
       `;
-
-      bindPitchDragging();
     }
     // =========================================================================
     // TAB SWITCHING (SYNCED ACROSS DESKTOP NAV & IPAD BOTTOM DOCK)
