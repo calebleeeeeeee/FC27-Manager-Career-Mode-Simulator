@@ -1989,10 +1989,66 @@
       </div>
     </section>
 
-    <section id="settings" class="tab-section">
-      <div class="card empty-tab">
-        <h2>Settings</h2>
-        <p>Simulation difficulty, match speed, and career save controls will be built when requested.</p>
+<section id="settings" class="tab-section">
+      <div class="fs-fixtures-grid">
+
+        <!-- LOCAL AUTO-SAVE & BACKUP -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Local Auto-Save &amp; Backups</span>
+            <span class="card-tag" id="save-status-tag">Auto-Save Ready</span>
+          </div>
+          <div class="modal-note">
+            Progress auto-saves in your iPad browser after every action. Use Export/Import to move saves between devices.
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button class="btn-fc confirm" onclick="saveCareerLocal(false)">Save Now</button>
+            <button class="btn-fc cancel" onclick="exportSaveFile()">Export .JSON</button>
+            <label class="btn-fc cancel" style="display:inline-flex; align-items:center; cursor:pointer;">
+              Import .JSON
+              <input type="file" accept=".json" style="display:none;" onchange="importSaveFile(event)" />
+            </label>
+            <button class="btn-fc danger" onclick="resetCareerSave()">Reset Career</button>
+          </div>
+        </div>
+
+        <!-- GITHUB CLOUD SYNC -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">GitHub Cloud Save</span>
+            <span class="card-tag" id="gh-status-tag">Not Connected</span>
+          </div>
+          <div class="modal-note">
+            Syncs a <strong>save.json</strong> file directly to your GitHub repo. Your token is saved privately on this iPad only (never put your token inside <code>index.html</code> or GitHub will revoke it).
+          </div>
+          <div class="form-group">
+            <label>GitHub Username</label>
+            <input type="text" id="gh-owner" class="fc-input" placeholder="e.g. your-username" />
+          </div>
+          <div class="form-group">
+            <label>Repository Name</label>
+            <input type="text" id="gh-repo" class="fc-input" placeholder="e.g. fc27-career" />
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div class="form-group">
+              <label>Branch</label>
+              <input type="text" id="gh-branch" class="fc-input" value="main" />
+            </div>
+            <div class="form-group">
+              <label>Save File Path</label>
+              <input type="text" id="gh-path" class="fc-input" value="save.json" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>GitHub Personal Access Token (Fine-Grained: Contents Read &amp; Write)</label>
+            <input type="password" id="gh-token" class="fc-input" placeholder="github_pat_..." />
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button class="btn-fc confirm" onclick="saveToGitHub()">Save to GitHub</button>
+            <button class="btn-fc cancel" onclick="loadFromGitHub()">Load from GitHub</button>
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -3341,11 +3397,259 @@
       renderInspector();
     });
 
+   // =========================================================================
+    // SAVE ENGINE (LOCAL AUTO-SAVE + JSON BACKUP + GITHUB CLOUD SYNC)
+    // =========================================================================
+    const LOCAL_SAVE_KEY = "fc27_mancity_career_v1";
+    const GH_CFG_KEY = "fc27_mancity_gh_cfg";
+    let isHydrating = true;
+
+    function getCareerSnapshot() {
+      return {
+        version: 1,
+        savedAt: new Date().toISOString(),
+        transferBudget,
+        newManagerBoostActive,
+        selectedPlayerId,
+        players,
+        messagesData,
+        fixtures2627,
+        plClubs2627
+      };
+    }
+
+    function applyCareerSnapshot(data) {
+      if (!data || !Array.isArray(data.players)) throw new Error("Invalid save file.");
+      if (typeof data.transferBudget === "number") transferBudget = data.transferBudget;
+      if (typeof data.newManagerBoostActive === "boolean") newManagerBoostActive = data.newManagerBoostActive;
+      if (data.selectedPlayerId) selectedPlayerId = data.selectedPlayerId;
+
+      players.splice(0, players.length, ...data.players);
+      if (Array.isArray(data.messagesData)) messagesData.splice(0, messagesData.length, ...data.messagesData);
+      if (Array.isArray(data.fixtures2627)) fixtures2627.splice(0, fixtures2627.length, ...data.fixtures2627);
+      if (Array.isArray(data.plClubs2627)) plClubs2627.splice(0, plClubs2627.length, ...data.plClubs2627);
+
+      // Sync Manager Boost button UI
+      const boostBtn = document.getElementById("toggle-mgr-boost");
+      const homeBoost = document.getElementById("home-mgr-boost");
+      if (boostBtn) {
+        boostBtn.textContent = newManagerBoostActive ? "New Mgr Boost: ON (+1)" : "New Mgr Boost: OFF";
+        boostBtn.classList.toggle("off", !newManagerBoostActive);
+      }
+      if (homeBoost) {
+        homeBoost.textContent = newManagerBoostActive
+          ? "⚡ New Manager Boost (+1 Dynamic OVR)"
+          : "New Manager Boost Inactive";
+      }
+
+      isHydrating = true;
+      computeSummaries();
+      renderHomeWidgets();
+      renderSquad();
+      renderInspector();
+      isHydrating = false;
+    }
+
+    function saveCareerLocal(silent = false) {
+      try {
+        const snap = getCareerSnapshot();
+        localStorage.setItem(LOCAL_SAVE_KEY, JSON.stringify(snap));
+        const tag = document.getElementById("save-status-tag");
+        if (tag) tag.textContent = "Saved " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        if (!silent) showToast("Career saved locally on this device.");
+      } catch (err) {
+        if (!silent) showToast("Local save failed (check Safari Private Mode).");
+      }
+    }
+
+    function loadCareerLocal() {
+      try {
+        const raw = localStorage.getItem(LOCAL_SAVE_KEY);
+        if (!raw) return false;
+        applyCareerSnapshot(JSON.parse(raw));
+        const tag = document.getElementById("save-status-tag");
+        if (tag) tag.textContent = "Loaded Local Save";
+        return true;
+      } catch (err) {
+        console.warn("Could not load local save:", err);
+        return false;
+      }
+    }
+
+    function resetCareerSave() {
+      if (!confirm("Reset all career progress back to August 1, 2026?")) return;
+      localStorage.removeItem(LOCAL_SAVE_KEY);
+      location.reload();
+    }
+
+    function exportSaveFile() {
+      const blob = new Blob([JSON.stringify(getCareerSnapshot(), null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "fc27-mancity-save.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Exported fc27-mancity-save.json");
+    }
+
+    function importSaveFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          applyCareerSnapshot(JSON.parse(e.target.result));
+          saveCareerLocal(true);
+          showToast("Save file imported successfully!");
+        } catch (err) {
+          showToast("Import failed: invalid JSON save file.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    // UTF-8 safe Base64 helpers (handles accents like Rúben, Kovačić, £)
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      bytes.forEach(b => bin += String.fromCharCode(b));
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const bin = atob(b64.replace(/\s/g, ""));
+      const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
+    }
+
+    function getGitHubConfig() {
+      const cfg = {
+        owner: document.getElementById("gh-owner").value.trim(),
+        repo: document.getElementById("gh-repo").value.trim(),
+        branch: document.getElementById("gh-branch").value.trim() || "main",
+        path: document.getElementById("gh-path").value.trim() || "save.json",
+        token: document.getElementById("gh-token").value.trim()
+      };
+      localStorage.setItem(GH_CFG_KEY, JSON.stringify(cfg));
+      return cfg;
+    }
+
+    function loadGitHubConfigUI() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(GH_CFG_KEY) || "null");
+        if (!saved) return;
+        document.getElementById("gh-owner").value = saved.owner || "";
+        document.getElementById("gh-repo").value = saved.repo || "";
+        document.getElementById("gh-branch").value = saved.branch || "main";
+        document.getElementById("gh-path").value = saved.path || "save.json";
+        document.getElementById("gh-token").value = saved.token || "";
+        if (saved.owner && saved.repo && saved.token) {
+          document.getElementById("gh-status-tag").textContent = `${saved.owner}/${saved.repo}`;
+        }
+      } catch (_) {}
+    }
+
+    async function saveToGitHub() {
+      const cfg = getGitHubConfig();
+      const tag = document.getElementById("gh-status-tag");
+      if (!cfg.owner || !cfg.repo || !cfg.token) {
+        return showToast("Fill in GitHub Username, Repo, and Token first.");
+      }
+      tag.textContent = "Syncing...";
+      const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.path}`;
+      const headers = {
+        "Authorization": `Bearer ${cfg.token}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      };
+
+      try {
+        // Check if save.json already exists so we can pass its SHA
+        let sha = undefined;
+        const checkRes = await fetch(`${url}?ref=${encodeURIComponent(cfg.branch)}`, { headers, cache: "no-store" });
+        if (checkRes.ok) {
+          const existing = await checkRes.json();
+          sha = existing.sha;
+        } else if (checkRes.status !== 404) {
+          throw new Error(`GitHub returned ${checkRes.status} (check repo/token).`);
+        }
+
+        const payload = {
+          message: `FC 27 Career Save (${new Date().toLocaleString()})`,
+          content: utf8ToBase64(JSON.stringify(getCareerSnapshot(), null, 2)),
+          branch: cfg.branch
+        };
+        if (sha) payload.sha = sha;
+
+        const putRes = await fetch(url, { method: "PUT", headers, body: JSON.stringify(payload) });
+        if (!putRes.ok) {
+          const errData = await putRes.json().catch(() => ({}));
+          throw new Error(errData.message || `HTTP ${putRes.status}`);
+        }
+
+        saveCareerLocal(true);
+        tag.textContent = "Synced " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        showToast(`Saved to GitHub (${cfg.owner}/${cfg.repo}/${cfg.path})!`);
+      } catch (err) {
+        tag.textContent = "Sync Failed";
+        showToast("GitHub Save Error: " + err.message);
+      }
+    }
+
+    async function loadFromGitHub() {
+      const cfg = getGitHubConfig();
+      const tag = document.getElementById("gh-status-tag");
+      if (!cfg.owner || !cfg.repo || !cfg.token) {
+        return showToast("Fill in GitHub Username, Repo, and Token first.");
+      }
+      tag.textContent = "Loading...";
+      const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.path}?ref=${encodeURIComponent(cfg.branch)}`;
+
+      try {
+        const res = await fetch(url, {
+          headers: {
+            "Authorization": `Bearer ${cfg.token}`,
+            "Accept": "application/vnd.github+json"
+          },
+          cache: "no-store"
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status} — make sure ${cfg.path} exists in the repo.`);
+        const fileData = await res.json();
+        const parsed = JSON.parse(base64ToUtf8(fileData.content));
+        applyCareerSnapshot(parsed);
+        saveCareerLocal(true);
+        tag.textContent = "Loaded from GitHub";
+        showToast("Career progress loaded from GitHub!");
+      } catch (err) {
+        tag.textContent = "Load Failed";
+        showToast("GitHub Load Error: " + err.message);
+      }
+    }
+
+    // Hook UI updates to auto-save silently (debounced)
+    let _saveTimer = null;
+    function scheduleAutoSave() {
+      if (isHydrating) return;
+      clearTimeout(_saveTimer);
+      _saveTimer = setTimeout(() => saveCareerLocal(true), 300);
+    }
+
+    const _origRenderSquad = renderSquad;
+    renderSquad = function () { _origRenderSquad(); scheduleAutoSave(); };
+    const _origRenderHome = renderHomeWidgets;
+    renderHomeWidgets = function () { _origRenderHome(); scheduleAutoSave(); };
+
     // INIT
-    computeSummaries();
-    renderHomeWidgets();
-    renderSquad();
-    renderInspector();
+    loadGitHubConfigUI();
+    if (!loadCareerLocal()) {
+      computeSummaries();
+      renderHomeWidgets();
+      renderSquad();
+      renderInspector();
+      isHydrating = false;
+    }
   </script>
   <script>
   const SAVE_KEY = "fc27_career_save";
