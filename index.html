@@ -3397,16 +3397,68 @@
       renderInspector();
     });
 
-   // =========================================================================
-    // SAVE ENGINE (LOCAL AUTO-SAVE + JSON BACKUP + GITHUB CLOUD SYNC)
+// =========================================================================
+    // SAVE ENGINE v2 (INSTANT IPAD AUTO-SAVE + DIAGNOSTICS + GITHUB SYNC)
     // =========================================================================
     const LOCAL_SAVE_KEY = "fc27_mancity_career_v1";
     const GH_CFG_KEY = "fc27_mancity_gh_cfg";
     let isHydrating = true;
 
+    const _origComputeSummaries = computeSummaries;
+    const _origRenderHome = renderHomeWidgets;
+    const _origRenderSquad = renderSquad;
+
+    function testStorageSupport() {
+      try {
+        const k = "__fc27_test__";
+        localStorage.setItem(k, "1");
+        const ok = localStorage.getItem(k) === "1";
+        localStorage.removeItem(k);
+        return { ok, reason: ok ? "OK" : "Read failed" };
+      } catch (e) {
+        return { ok: false, reason: e.message || "Blocked" };
+      }
+    }
+
+    function updateSaveDiagnostics() {
+      const tag = document.getElementById("save-status-tag");
+      if (!tag) return;
+      const proto = window.location.protocol;
+      const diag = testStorageSupport();
+
+      if (proto === "file:") {
+        tag.textContent = "Local file:// — Use GitHub Pages URL";
+        tag.style.color = "var(--danger)";
+        return;
+      }
+      if (!diag.ok) {
+        tag.textContent = "Storage Blocked (Exit Private Mode)";
+        tag.style.color = "var(--danger)";
+        return;
+      }
+
+      const raw = localStorage.getItem(LOCAL_SAVE_KEY);
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          const t = parsed.savedAt
+            ? new Date(parsed.savedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })
+            : "Active";
+          tag.textContent = "Saved " + t;
+          tag.style.color = "var(--fc-volt)";
+        } catch (_) {
+          tag.textContent = "Save Corrupted";
+          tag.style.color = "var(--danger)";
+        }
+      } else {
+        tag.textContent = "Auto-Save Ready";
+        tag.style.color = "var(--city-sky-bright)";
+      }
+    }
+
     function getCareerSnapshot() {
       return {
-        version: 1,
+        version: 2,
         savedAt: new Date().toISOString(),
         transferBudget,
         newManagerBoostActive,
@@ -3420,6 +3472,8 @@
 
     function applyCareerSnapshot(data) {
       if (!data || !Array.isArray(data.players)) throw new Error("Invalid save file.");
+      isHydrating = true;
+
       if (typeof data.transferBudget === "number") transferBudget = data.transferBudget;
       if (typeof data.newManagerBoostActive === "boolean") newManagerBoostActive = data.newManagerBoostActive;
       if (data.selectedPlayerId) selectedPlayerId = data.selectedPlayerId;
@@ -3429,7 +3483,6 @@
       if (Array.isArray(data.fixtures2627)) fixtures2627.splice(0, fixtures2627.length, ...data.fixtures2627);
       if (Array.isArray(data.plClubs2627)) plClubs2627.splice(0, plClubs2627.length, ...data.plClubs2627);
 
-      // Sync Manager Boost button UI
       const boostBtn = document.getElementById("toggle-mgr-boost");
       const homeBoost = document.getElementById("home-mgr-boost");
       if (boostBtn) {
@@ -3442,23 +3495,25 @@
           : "New Manager Boost Inactive";
       }
 
-      isHydrating = true;
-      computeSummaries();
-      renderHomeWidgets();
-      renderSquad();
+      _origComputeSummaries();
+      _origRenderHome();
+      _origRenderSquad();
       renderInspector();
       isHydrating = false;
+      updateSaveDiagnostics();
     }
 
     function saveCareerLocal(silent = false) {
+      if (isHydrating) return false;
       try {
-        const snap = getCareerSnapshot();
-        localStorage.setItem(LOCAL_SAVE_KEY, JSON.stringify(snap));
-        const tag = document.getElementById("save-status-tag");
-        if (tag) tag.textContent = "Saved " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        localStorage.setItem(LOCAL_SAVE_KEY, JSON.stringify(getCareerSnapshot()));
+        updateSaveDiagnostics();
         if (!silent) showToast("Career saved locally on this device.");
+        return true;
       } catch (err) {
-        if (!silent) showToast("Local save failed (check Safari Private Mode).");
+        updateSaveDiagnostics();
+        if (!silent) showToast("Save blocked: exit Safari Private Mode or use GitHub Pages URL.");
+        return false;
       }
     }
 
@@ -3466,9 +3521,12 @@
       try {
         const raw = localStorage.getItem(LOCAL_SAVE_KEY);
         if (!raw) return false;
-        applyCareerSnapshot(JSON.parse(raw));
-        const tag = document.getElementById("save-status-tag");
-        if (tag) tag.textContent = "Loaded Local Save";
+        const parsed = JSON.parse(raw);
+        applyCareerSnapshot(parsed);
+        const t = parsed.savedAt
+          ? new Date(parsed.savedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+          : "";
+        showToast(t ? `Loaded saved career (${t})` : "Loaded saved career.");
         return true;
       } catch (err) {
         console.warn("Could not load local save:", err);
@@ -3478,7 +3536,7 @@
 
     function resetCareerSave() {
       if (!confirm("Reset all career progress back to August 1, 2026?")) return;
-      localStorage.removeItem(LOCAL_SAVE_KEY);
+      try { localStorage.removeItem(LOCAL_SAVE_KEY); } catch (_) {}
       location.reload();
     }
 
@@ -3501,7 +3559,7 @@
         try {
           applyCareerSnapshot(JSON.parse(e.target.result));
           saveCareerLocal(true);
-          showToast("Save file imported successfully!");
+          showToast("Save file imported and saved!");
         } catch (err) {
           showToast("Import failed: invalid JSON save file.");
         }
@@ -3510,7 +3568,6 @@
       event.target.value = "";
     }
 
-    // UTF-8 safe Base64 helpers (handles accents like Rúben, Kovačić, £)
     function utf8ToBase64(str) {
       const bytes = new TextEncoder().encode(str);
       let bin = "";
@@ -3526,29 +3583,33 @@
 
     function getGitHubConfig() {
       const cfg = {
-        owner: document.getElementById("gh-owner").value.trim(),
-        repo: document.getElementById("gh-repo").value.trim(),
-        branch: document.getElementById("gh-branch").value.trim() || "main",
-        path: document.getElementById("gh-path").value.trim() || "save.json",
-        token: document.getElementById("gh-token").value.trim()
+        owner: (document.getElementById("gh-owner")?.value || "").trim(),
+        repo: (document.getElementById("gh-repo")?.value || "").trim(),
+        branch: (document.getElementById("gh-branch")?.value || "").trim() || "main",
+        path: (document.getElementById("gh-path")?.value || "").trim() || "save.json",
+        token: (document.getElementById("gh-token")?.value || "").trim()
       };
-      localStorage.setItem(GH_CFG_KEY, JSON.stringify(cfg));
+      try { localStorage.setItem(GH_CFG_KEY, JSON.stringify(cfg)); } catch (_) {}
       return cfg;
     }
 
     function loadGitHubConfigUI() {
       try {
         const saved = JSON.parse(localStorage.getItem(GH_CFG_KEY) || "null");
-        if (!saved) return;
-        document.getElementById("gh-owner").value = saved.owner || "";
-        document.getElementById("gh-repo").value = saved.repo || "";
-        document.getElementById("gh-branch").value = saved.branch || "main";
-        document.getElementById("gh-path").value = saved.path || "save.json";
-        document.getElementById("gh-token").value = saved.token || "";
+        if (!saved) return null;
+        if (document.getElementById("gh-owner")) document.getElementById("gh-owner").value = saved.owner || "";
+        if (document.getElementById("gh-repo")) document.getElementById("gh-repo").value = saved.repo || "";
+        if (document.getElementById("gh-branch")) document.getElementById("gh-branch").value = saved.branch || "main";
+        if (document.getElementById("gh-path")) document.getElementById("gh-path").value = saved.path || "save.json";
+        if (document.getElementById("gh-token")) document.getElementById("gh-token").value = saved.token || "";
         if (saved.owner && saved.repo && saved.token) {
-          document.getElementById("gh-status-tag").textContent = `${saved.owner}/${saved.repo}`;
+          const tag = document.getElementById("gh-status-tag");
+          if (tag) tag.textContent = `${saved.owner}/${saved.repo}`;
         }
-      } catch (_) {}
+        return saved;
+      } catch (_) {
+        return null;
+      }
     }
 
     async function saveToGitHub() {
@@ -3557,7 +3618,7 @@
       if (!cfg.owner || !cfg.repo || !cfg.token) {
         return showToast("Fill in GitHub Username, Repo, and Token first.");
       }
-      tag.textContent = "Syncing...";
+      if (tag) tag.textContent = "Syncing...";
       const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.path}`;
       const headers = {
         "Authorization": `Bearer ${cfg.token}`,
@@ -3566,7 +3627,6 @@
       };
 
       try {
-        // Check if save.json already exists so we can pass its SHA
         let sha = undefined;
         const checkRes = await fetch(`${url}?ref=${encodeURIComponent(cfg.branch)}`, { headers, cache: "no-store" });
         if (checkRes.ok) {
@@ -3590,21 +3650,22 @@
         }
 
         saveCareerLocal(true);
-        tag.textContent = "Synced " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        if (tag) tag.textContent = "Synced " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
         showToast(`Saved to GitHub (${cfg.owner}/${cfg.repo}/${cfg.path})!`);
       } catch (err) {
-        tag.textContent = "Sync Failed";
+        if (tag) tag.textContent = "Sync Failed";
         showToast("GitHub Save Error: " + err.message);
       }
     }
 
-    async function loadFromGitHub() {
+    async function loadFromGitHub(silent = false) {
       const cfg = getGitHubConfig();
       const tag = document.getElementById("gh-status-tag");
       if (!cfg.owner || !cfg.repo || !cfg.token) {
-        return showToast("Fill in GitHub Username, Repo, and Token first.");
+        if (!silent) showToast("Fill in GitHub Username, Repo, and Token first.");
+        return false;
       }
-      tag.textContent = "Loading...";
+      if (tag) tag.textContent = "Loading...";
       const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.path}?ref=${encodeURIComponent(cfg.branch)}`;
 
       try {
@@ -3620,58 +3681,40 @@
         const parsed = JSON.parse(base64ToUtf8(fileData.content));
         applyCareerSnapshot(parsed);
         saveCareerLocal(true);
-        tag.textContent = "Loaded from GitHub";
+        if (tag) tag.textContent = "Loaded from GitHub";
         showToast("Career progress loaded from GitHub!");
+        return true;
       } catch (err) {
-        tag.textContent = "Load Failed";
-        showToast("GitHub Load Error: " + err.message);
+        if (tag) tag.textContent = "Load Failed";
+        if (!silent) showToast("GitHub Load Error: " + err.message);
+        return false;
       }
     }
 
-    // Hook UI updates to auto-save silently (debounced)
-    let _saveTimer = null;
-    function scheduleAutoSave() {
-      if (isHydrating) return;
-      clearTimeout(_saveTimer);
-      _saveTimer = setTimeout(() => saveCareerLocal(true), 300);
-    }
+    // Save synchronously on every state update + iPad Safari background/reload events
+    computeSummaries = function () { _origComputeSummaries(); saveCareerLocal(true); };
+    renderHomeWidgets = function () { _origRenderHome(); saveCareerLocal(true); };
+    renderSquad = function () { _origRenderSquad(); saveCareerLocal(true); };
 
-    const _origRenderSquad = renderSquad;
-    renderSquad = function () { _origRenderSquad(); scheduleAutoSave(); };
-    const _origRenderHome = renderHomeWidgets;
-    renderHomeWidgets = function () { _origRenderHome(); scheduleAutoSave(); };
+    window.addEventListener("pagehide", () => saveCareerLocal(true));
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") saveCareerLocal(true);
+    });
 
     // INIT
-    loadGitHubConfigUI();
-    if (!loadCareerLocal()) {
-      computeSummaries();
-      renderHomeWidgets();
-      renderSquad();
+    const ghSavedCfg = loadGitHubConfigUI();
+    const loadedLocal = loadCareerLocal();
+    if (!loadedLocal) {
+      _origComputeSummaries();
+      _origRenderHome();
+      _origRenderSquad();
       renderInspector();
       isHydrating = false;
+      updateSaveDiagnostics();
+      if (ghSavedCfg && ghSavedCfg.owner && ghSavedCfg.repo && ghSavedCfg.token) {
+        loadFromGitHub(true);
+      }
     }
   </script>
-  <script>
-  const SAVE_KEY = "fc27_career_save";
-
-  let gameData = {
-    points: 0,
-    budget: 100,
-    week: 1
-  };
-
-  function saveNow() {
-    localStorage.setItem(SAVE_KEY, JSON.stringify(gameData));
-  }
-
-  function loadNow() {
-    const raw = localStorage.getItem(SAVE_KEY);
-    if (raw) {
-      gameData = { ...gameData, ...JSON.parse(raw) };
-    }
-  }
-
-  loadNow();
-</script>
 </body>
 </html>
