@@ -1719,6 +1719,354 @@ main {
       .fs-body { padding: 16px; }
       .fs-fixtures-grid { grid-template-columns: 1fr; }
     }
+    /* ============================================================
+       TEAM SHEETS & FC IQ TACTICS
+       ============================================================ */
+    .squad-subtabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .ts-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      background: linear-gradient(160deg, rgba(18, 28, 48, 0.9), rgba(10, 15, 26, 0.94));
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+
+    .ts-topbar-left, .ts-topbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ts-ratings-strip {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ts-ovr-pill {
+      background: rgba(6, 10, 19, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 11px;
+      text-align: center;
+      min-width: 64px;
+    }
+
+    .ts-ovr-pill small {
+      display: block;
+      font-size: 0.58rem;
+      color: var(--text-muted);
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .ts-ovr-pill strong {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--fc-volt);
+    }
+
+    .ts-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .ts-swap-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(0, 255, 135, 0.14);
+      border: 1px solid var(--border-volt);
+      border-radius: 9px;
+      padding: 9px 13px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--fc-volt);
+    }
+
+    /* INTERACTIVE STADIUM PITCH */
+    .pitch-board {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 3.85;
+      max-height: 680px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid rgba(0, 255, 135, 0.35);
+      background:
+        repeating-linear-gradient(
+          180deg,
+          rgba(14, 62, 42, 0.92) 0%,
+          rgba(14, 62, 42, 0.92) 10%,
+          rgba(10, 50, 34, 0.94) 10%,
+          rgba(10, 50, 34, 0.94) 20%
+        );
+      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.55), 0 18px 38px rgba(0, 0, 0, 0.45);
+      user-select: none;
+    }
+
+    .pitch-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.35;
+    }
+
+    .pitch-node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 82px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      z-index: 2;
+      transition: left 0.25s ease, top 0.25s ease, transform 0.15s ease;
+    }
+
+    .pitch-node.edit-mode {
+      touch-action: none;
+      cursor: grab;
+      transition: none;
+    }
+
+    .pitch-node.edit-mode:active {
+      cursor: grabbing;
+      z-index: 20;
+    }
+
+    .node-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #1b3664, #0c172b);
+      border: 2px solid var(--city-sky-bright);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+      position: relative;
+    }
+
+    .pitch-node.selected .node-badge {
+      border-color: var(--fc-volt);
+      box-shadow: 0 0 0 4px rgba(0, 255, 135, 0.28), 0 8px 18px rgba(0, 0, 0, 0.6);
+      transform: scale(1.08);
+    }
+
+    .pitch-node.oop .node-badge {
+      border-color: var(--danger);
+      background: linear-gradient(145deg, #4b1525, #1b0a12);
+    }
+
+    .node-ovr {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 0.95;
+      color: #fff;
+    }
+
+    .node-pos {
+      font-size: 0.55rem;
+      font-weight: 800;
+      color: var(--city-sky-bright);
+      letter-spacing: 0.5px;
+    }
+
+    .node-fam {
+      position: absolute;
+      top: -5px;
+      right: -7px;
+      font-size: 0.56rem;
+      font-weight: 900;
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: var(--fc-volt);
+      color: #04090e;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    .node-fam.oop-tag {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .node-cap {
+      position: absolute;
+      top: -5px;
+      left: -6px;
+      font-size: 0.55rem;
+      font-weight: 900;
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: var(--gold);
+      color: #090c10;
+    }
+
+    .node-name {
+      background: rgba(5, 9, 18, 0.88);
+      border: 1px solid rgba(148, 182, 232, 0.25);
+      border-radius: 5px;
+      padding: 2px 6px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: #fff;
+      max-width: 86px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .node-role-sub {
+      font-size: 0.56rem;
+      font-weight: 700;
+      color: var(--fc-cyan);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+      max-width: 88px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* BENCH & RESERVES STRIP */
+    .bench-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 8px;
+    }
+
+    .bench-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(7, 11, 20, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .bench-chip:hover { border-color: var(--border-hi); }
+    .bench-chip.selected {
+      border-color: var(--fc-volt);
+      background: rgba(0, 255, 135, 0.14);
+    }
+
+    .bench-chip-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bench-chip-info strong {
+      font-size: 0.76rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bench-chip-info span {
+      font-size: 0.64rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    /* RIGHT-SIDE FC IQ TACTICS PANEL */
+    .ts-panel-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .ts-slider-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: rgba(7, 11, 20, 0.76);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .ts-slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+    }
+
+    .ts-range {
+      width: 100%;
+      accent-color: var(--fc-volt);
+      cursor: pointer;
+    }
+
+    .role-row {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 10px;
+      align-items: center;
+      background: rgba(7, 11, 20, 0.76);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px;
+    }
+
+    .role-row.active-slot {
+      border-color: var(--fc-volt);
+      background: rgba(0, 255, 135, 0.08);
+    }
+
+    .role-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .setpiece-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 1240px) {
+      .ts-layout { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .setpiece-grid, .role-controls { grid-template-columns: 1fr; }
+      .pitch-node { width: 68px; }
+      .node-badge { width: 38px; height: 38px; }
+    }
   </style>
 </head>
 <body>
@@ -1886,6 +2234,12 @@ main {
          SQUAD TAB
          ================================================================ -->
     <section id="squad" class="tab-section">
+      <div class="squad-subtabs">
+        <button class="filter-btn active" id="subtab-hub-btn" onclick="switchSquadSubtab('hub')">Squad Hub</button>
+        <button class="filter-btn" id="subtab-sheets-btn" onclick="switchSquadSubtab('sheets')">Team Sheets &amp; FC IQ</button>
+      </div>
+
+      <div id="squad-hub-view">
       <div class="squad-summary-bar">
         <div class="summary-tile sky">
           <span>First Team Squad</span>
@@ -1976,6 +2330,10 @@ main {
         <!-- FC 27 HOLOGRAPHIC INSPECTOR + ACTIONS -->
         <aside class="inspector-card" id="player-inspector"></aside>
       </div>
+      </div>
+
+      <!-- TEAM SHEETS & FC IQ WORKSPACE -->
+      <div id="team-sheets-view" style="display:none;"></div>
     </section>
 
     <!-- PLACEHOLDER TABS -->
@@ -3369,7 +3727,802 @@ main {
       closeModal(); closeInspectorDrawer(); computeSummaries(); renderSquad(); renderInspector();
       showToast(`${removed.name} released (${formatMoney(comp)} paid).`);
     }
+    // =========================================================================
+    // EA SPORTS FC 27 TEAM SHEETS, CUSTOM FORMATIONS & FC IQ ENGINE
+    // =========================================================================
+    const FORMATIONS = {
+      "4-2-3-1 Wide": [
+        { pos: "GK", x: 50, y: 90 },
+        { pos: "LB", x: 15, y: 73 }, { pos: "CB", x: 38, y: 77 }, { pos: "CB", x: 62, y: 77 }, { pos: "RB", x: 85, y: 73 },
+        { pos: "CDM", x: 37, y: 57 }, { pos: "CDM", x: 63, y: 57 },
+        { pos: "LM", x: 15, y: 36 }, { pos: "CAM", x: 50, y: 37 }, { pos: "RM", x: 85, y: 36 },
+        { pos: "ST", x: 50, y: 15 }
+      ],
+      "4-3-3 Holding": [
+        { pos: "GK", x: 50, y: 90 },
+        { pos: "LB", x: 15, y: 73 }, { pos: "CB", x: 38, y: 77 }, { pos: "CB", x: 62, y: 77 }, { pos: "RB", x: 85, y: 73 },
+        { pos: "CDM", x: 50, y: 59 }, { pos: "CM", x: 30, y: 46 }, { pos: "CM", x: 70, y: 46 },
+        { pos: "LW", x: 17, y: 24 }, { pos: "ST", x: 50, y: 15 }, { pos: "RW", x: 83, y: 24 }
+      ],
+      "4-2-1-3": [
+        { pos: "GK", x: 50, y: 90 },
+        { pos: "LB", x: 15, y: 73 }, { pos: "CB", x: 38, y: 77 }, { pos: "CB", x: 62, y: 77 }, { pos: "RB", x: 85, y: 73 },
+        { pos: "CDM", x: 36, y: 57 }, { pos: "CDM", x: 64, y: 57 },
+        { pos: "CAM", x: 50, y: 38 },
+        { pos: "LW", x: 18, y: 23 }, { pos: "ST", x: 50, y: 14 }, { pos: "RW", x: 82, y: 23 }
+      ],
+      "3-2-4-1": [
+        { pos: "GK", x: 50, y: 90 },
+        { pos: "CB", x: 24, y: 76 }, { pos: "CB", x: 50, y: 78 }, { pos: "CB", x: 76, y: 76 },
+        { pos: "CDM", x: 37, y: 59 }, { pos: "CDM", x: 63, y: 59 },
+        { pos: "LM", x: 14, y: 38 }, { pos: "CAM", x: 38, y: 38 }, { pos: "CAM", x: 62, y: 38 }, { pos: "RM", x: 86, y: 38 },
+        { pos: "ST", x: 50, y: 15 }
+      ],
+      "4-1-4-1": [
+        { pos: "GK", x: 50, y: 90 },
+        { pos: "LB", x: 15, y: 73 }, { pos: "CB", x: 38, y: 77 }, { pos: "CB", x: 62, y: 77 }, { pos: "RB", x: 85, y: 73 },
+        { pos: "CDM", x: 50, y: 60 },
+        { pos: "LM", x: 14, y: 40 }, { pos: "CM", x: 37, y: 43 }, { pos: "CM", x: 63, y: 43 }, { pos: "RM", x: 86, y: 40 },
+        { pos: "ST", x: 50, y: 15 }
+      ],
+      "4-4-2 Flat": [
+        { pos: "GK", x: 50, y: 90 },
+        { pos: "LB", x: 15, y: 73 }, { pos: "CB", x: 38, y: 77 }, { pos: "CB", x: 62, y: 77 }, { pos: "RB", x: 85, y: 73 },
+        { pos: "LM", x: 15, y: 46 }, { pos: "CM", x: 38, y: 50 }, { pos: "CM", x: 62, y: 50 }, { pos: "RM", x: 85, y: 46 },
+        { pos: "ST", x: 38, y: 17 }, { pos: "ST", x: 62, y: 17 }
+      ],
+      "3-4-2-1": [
+        { pos: "GK", x: 50, y: 90 },
+        { pos: "CB", x: 24, y: 76 }, { pos: "CB", x: 50, y: 78 }, { pos: "CB", x: 76, y: 76 },
+        { pos: "LM", x: 14, y: 52 }, { pos: "CM", x: 38, y: 54 }, { pos: "CM", x: 62, y: 54 }, { pos: "RM", x: 86, y: 52 },
+        { pos: "CAM", x: 35, y: 31 }, { pos: "CAM", x: 65, y: 31 },
+        { pos: "ST", x: 50, y: 14 }
+      ],
+      "5-3-2": [
+        { pos: "GK", x: 50, y: 90 },
+        { pos: "LB", x: 13, y: 67 }, { pos: "CB", x: 32, y: 76 }, { pos: "CB", x: 50, y: 78 }, { pos: "CB", x: 68, y: 76 }, { pos: "RB", x: 87, y: 67 },
+        { pos: "CM", x: 28, y: 47 }, { pos: "CDM", x: 50, y: 53 }, { pos: "CM", x: 72, y: 47 },
+        { pos: "ST", x: 38, y: 17 }, { pos: "ST", x: 62, y: 17 }
+      ]
+    };
 
+    const ALL_POS_CODES = ["GK", "CB", "LB", "RB", "CDM", "CM", "CAM", "LM", "RM", "LW", "RW", "ST"];
+
+    const FC27_ROLES = {
+      GK:  { "Goalkeeper": ["Defend", "Balanced"], "Sweeper Keeper": ["Balanced", "Build-Up"] },
+      CB:  { "Defender": ["Defend", "Balanced"], "Ball-Playing Defender": ["Defend", "Build-Up", "Aggressive"], "Stopper": ["Balanced", "Aggressive"], "Wide Back": ["Defend", "Support"] },
+      LB:  { "Fullback": ["Defend", "Balanced"], "Falseback": ["Defend", "Balanced"], "Wingback": ["Balanced", "Support"], "Attacking Wingback": ["Balanced", "Attack"], "Inverted Wingback": ["Balanced", "Attack"] },
+      RB:  { "Fullback": ["Defend", "Balanced"], "Falseback": ["Defend", "Balanced"], "Wingback": ["Balanced", "Support"], "Attacking Wingback": ["Balanced", "Attack"], "Inverted Wingback": ["Balanced", "Attack"] },
+      CDM: { "Holding": ["Defend", "Ball-Winning", "Roaming"], "Deep-Lying Playmaker": ["Defend", "Build-Up", "Roaming"], "Centre-Half": ["Defend"], "Wide Half": ["Defend"] },
+      CM:  { "Box-to-Box": ["Balanced", "Ball-Winning"], "Deep-Lying Playmaker": ["Defend", "Build-Up"], "Holding": ["Defend", "Ball-Winning"], "Playmaker": ["Attack", "Roaming"], "Half-Winger": ["Balanced", "Attack"], "Box Crasher": ["Attack"] },
+      CAM: { "Playmaker": ["Balanced", "Build-Up", "Roaming"], "Shadow Striker": ["Attack"], "Half-Winger": ["Balanced", "Attack"], "Classic 10": ["Attack", "Wide"] },
+      LM:  { "Winger": ["Balanced", "Attack"], "Wide Midfielder": ["Defend", "Balanced"], "Inside Forward": ["Balanced", "Attack", "Roaming"], "Wide Playmaker": ["Build-Up", "Attack"] },
+      RM:  { "Winger": ["Balanced", "Attack"], "Wide Midfielder": ["Defend", "Balanced"], "Inside Forward": ["Balanced", "Attack", "Roaming"], "Wide Playmaker": ["Build-Up", "Attack"] },
+      LW:  { "Winger": ["Balanced", "Attack"], "Inside Forward": ["Balanced", "Attack", "Roaming"], "Wide Playmaker": ["Build-Up", "Attack"] },
+      RW:  { "Winger": ["Balanced", "Attack"], "Inside Forward": ["Balanced", "Attack", "Roaming"], "Wide Playmaker": ["Build-Up", "Attack"] },
+      ST:  { "Advanced Forward": ["Attack", "Complete", "Support"], "Poacher": ["Attack"], "False 9": ["Build-Up"], "Target Forward": ["Balanced", "Attack", "Wide"] }
+    };
+
+    const TACTICAL_VISIONS = {
+      "Tiki-Taka":      { buildUp: "Short Passing", defApproach: "High",       lineHeight: 70, width: "Balanced",   press: "Counter-Press",    gkDist: "Short Play Out" },
+      "Gegenpressing":  { buildUp: "Balanced",      defApproach: "Aggressive", lineHeight: 92, width: "Narrow",     press: "High Trap",        gkDist: "Quick Counter" },
+      "Wing Play":      { buildUp: "Balanced",      defApproach: "Balanced",   lineHeight: 55, width: "Wide",       press: "Balanced",         gkDist: "Direct Flanks" },
+      "Counter-Attack": { buildUp: "Counter",       defApproach: "Deep",       lineHeight: 32, width: "Narrow",     press: "Mid-Block",        gkDist: "Long Distribution" },
+      "Park the Bus":   { buildUp: "Counter",       defApproach: "Deep",       lineHeight: 20, width: "Compact",    press: "Low Block",        gkDist: "Long Distribution" },
+      "Custom":         null
+    };
+
+    const DEF_APPROACH_HEIGHT = { "Deep": 25, "Balanced": 50, "High": 70, "Aggressive": 95 };
+
+    let activeTeamSheetId = "ts_default";
+    let tsPanelTab = "tactics"; // tactics | roles | setpieces
+    let tsSelectedSlot = 8;
+    let tsSwapPick = null;      // { zone: "xi"|"sub"|"res", index, playerId }
+    let tsEditPositions = false;
+    let tsInPossessionView = false;
+
+    const teamSheets = [
+      {
+        id: "ts_default",
+        name: "Maresca Default XI",
+        formation: "4-2-3-1 Wide",
+        customCoords: false,
+        vision: "Tiki-Taka",
+        buildUp: "Short Passing",
+        defApproach: "High",
+        lineHeight: 70,
+        width: "Balanced",
+        press: "Counter-Press",
+        gkDist: "Short Play Out",
+        starters: [
+          { pos: "GK",  x: 50, y: 90, playerId: "donnarumma", role: "Sweeper Keeper",        focus: "Build-Up" },
+          { pos: "LB",  x: 15, y: 73, playerId: "oreilly",    role: "Falseback",             focus: "Balanced" },
+          { pos: "CB",  x: 38, y: 77, playerId: "gvardiol",   role: "Ball-Playing Defender", focus: "Build-Up" },
+          { pos: "CB",  x: 62, y: 77, playerId: "dias",       role: "Defender",              focus: "Defend" },
+          { pos: "RB",  x: 85, y: 73, playerId: "nunes",      role: "Attacking Wingback",    focus: "Balanced" },
+          { pos: "CDM", x: 37, y: 57, playerId: "anderson",   role: "Holding",               focus: "Ball-Winning" },
+          { pos: "CDM", x: 63, y: 57, playerId: "enzo",       role: "Deep-Lying Playmaker",  focus: "Build-Up" },
+          { pos: "LM",  x: 15, y: 36, playerId: "doku",       role: "Winger",                focus: "Attack" },
+          { pos: "CAM", x: 50, y: 37, playerId: "foden",      role: "Playmaker",             focus: "Roaming" },
+          { pos: "RM",  x: 85, y: 36, playerId: "cherki",     role: "Inside Forward",        focus: "Attack" },
+          { pos: "ST",  x: 50, y: 15, playerId: "haaland",    role: "Advanced Forward",      focus: "Attack" }
+        ],
+        subs: ["rulli", "guehi", "khusanov", "aitnouri", "bouaddi", "semenyo", "ndiaye"],
+        assignments: {
+          captain: "dias",
+          penalty: "haaland",
+          fkShort: "foden",
+          fkLong: "enzo",
+          cornerLeft: "foden",
+          cornerRight: "cherki",
+          cornerTarget: "haaland",
+          cornerNearPost: "dias",
+          cornerBackPost: "gvardiol",
+          cornerEdge: "enzo"
+        }
+      }
+    ];
+
+    function getActiveSheet() {
+      return teamSheets.find(s => s.id === activeTeamSheetId) || teamSheets[0];
+    }
+
+    function persistSheetChange() {
+      if (typeof saveCareerLocal === "function") saveCareerLocal(true);
+    }
+
+    function switchSquadSubtab(view) {
+      document.getElementById("subtab-hub-btn").classList.toggle("active", view === "hub");
+      document.getElementById("subtab-sheets-btn").classList.toggle("active", view === "sheets");
+      document.getElementById("squad-hub-view").style.display = view === "hub" ? "block" : "none";
+      document.getElementById("team-sheets-view").style.display = view === "sheets" ? "block" : "none";
+      closeInspectorDrawer();
+      if (view === "sheets") renderTeamSheet();
+    }
+
+    function defaultRoleForPos(pos) {
+      const rolesObj = FC27_ROLES[pos] || FC27_ROLES.CM;
+      const role = Object.keys(rolesObj)[0];
+      return { role, focus: rolesObj[role][0] };
+    }
+
+    function getRoleFamiliarity(p, slotPos, roleName) {
+      if (!p) return { badge: "", oop: false };
+      const validPos = [p.pos, ...(p.altPos || [])];
+      if (!validPos.includes(slotPos)) return { badge: "!", oop: true };
+      const dp = (p.devPlan || "").toLowerCase();
+      const rn = (roleName || "").toLowerCase().split(" ")[0];
+      if (dp.includes(roleName.toLowerCase()) && dp.includes("+")) return { badge: "++", oop: false };
+      if (dp.includes(roleName.toLowerCase()) || (rn.length > 3 && dp.includes(rn))) return { badge: "+", oop: false };
+      return { badge: "", oop: false };
+    }
+
+    function getInPossessionOffset(slot) {
+      if (!tsInPossessionView) return { x: slot.x, y: slot.y };
+      let dx = 0, dy = 0;
+      const r = slot.role;
+      if (r === "Sweeper Keeper") dy = -7;
+      else if (r === "Falseback") { dx = slot.x < 50 ? 18 : -18; dy = -15; }
+      else if (r === "Inverted Wingback") { dx = slot.x < 50 ? 14 : -14; dy = -20; }
+      else if (r === "Attacking Wingback") { dx = slot.x < 50 ? -3 : 3; dy = -24; }
+      else if (r === "Wingback") { dy = -16; }
+      else if (r === "Ball-Playing Defender") dy = -8;
+      else if (r === "Centre-Half") dy = 11;
+      else if (r === "Holding") dy = 3;
+      else if (r === "Box-to-Box" || r === "Box Crasher") dy = -14;
+      else if (r === "Half-Winger") { dx = slot.x < 50 ? -10 : 10; dy = -12; }
+      else if (r === "Shadow Striker") dy = -13;
+      else if (r === "Inside Forward") { dx = slot.x < 50 ? 15 : -15; dy = -11; }
+      else if (r === "Winger") { dx = slot.x < 50 ? -3 : 3; dy = -10; }
+      else if (r === "Wide Playmaker") { dx = slot.x < 50 ? 12 : -12; dy = -5; }
+      else if (r === "False 9") dy = 11;
+      else if (r === "Poacher" || r === "Advanced Forward") dy = -5;
+      return {
+        x: Math.max(8, Math.min(92, slot.x + dx)),
+        y: Math.max(8, Math.min(93, slot.y + dy))
+      };
+    }
+
+    function sanitizeTeamSheets() {
+      const firstTeamIds = new Set(players.filter(p => !p.loanClub).map(p => p.id));
+      teamSheets.forEach(sheet => {
+        const used = new Set();
+        sheet.starters.forEach(s => {
+          if (!firstTeamIds.has(s.playerId) || used.has(s.playerId)) {
+            const replacement = players.find(p => !p.loanClub && !used.has(p.id) && (p.pos === s.pos || p.altPos.includes(s.pos)))
+              || players.find(p => !p.loanClub && !used.has(p.id));
+            if (replacement) s.playerId = replacement.id;
+          }
+          used.add(s.playerId);
+        });
+        sheet.subs = sheet.subs.filter(id => firstTeamIds.has(id) && !used.has(id));
+        sheet.subs.forEach(id => used.add(id));
+        while (sheet.subs.length < 7) {
+          const nextSub = players.find(p => !p.loanClub && !used.has(p.id));
+          if (!nextSub) break;
+          sheet.subs.push(nextSub.id);
+          used.add(nextSub.id);
+        }
+        const xiIds = sheet.starters.map(s => s.playerId);
+        Object.keys(sheet.assignments).forEach(k => {
+          if (!xiIds.includes(sheet.assignments[k])) sheet.assignments[k] = xiIds[0];
+        });
+      });
+    }
+
+    function calcTeamSheetRatings(sheet) {
+      const att = [], mid = [], def = [], all = [];
+      sheet.starters.forEach(s => {
+        const p = players.find(pl => pl.id === s.playerId);
+        if (!p) return;
+        const fam = getRoleFamiliarity(p, s.pos, s.role);
+        const eff = Math.max(45, computeDynamicOvr(p).dynOvr - (fam.oop ? 5 : 0));
+        all.push(eff);
+        if (["ST", "LW", "RW"].includes(s.pos)) att.push(eff);
+        else if (["CAM", "CM", "CDM", "LM", "RM"].includes(s.pos)) mid.push(eff);
+        else def.push(eff);
+      });
+      const avg = arr => arr.length ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : 0;
+      return { ovr: avg(all), att: avg(att), mid: avg(mid), def: avg(def) };
+    }
+
+    function getSheetReserves(sheet) {
+      const used = new Set([...sheet.starters.map(s => s.playerId), ...sheet.subs]);
+      return players.filter(p => !p.loanClub && !used.has(p.id));
+    }
+
+    // SHEET ACTIONS
+    function selectTeamSheet(id) {
+      activeTeamSheetId = id;
+      tsSwapPick = null;
+      persistSheetChange();
+      renderTeamSheet();
+    }
+
+    function createTeamSheet(duplicate = false) {
+      const base = getActiveSheet();
+      const name = prompt(duplicate ? "Name for duplicated Team Sheet:" : "Name for new Team Sheet:", duplicate ? base.name + " Copy" : "UCL Away XI");
+      if (!name || !name.trim()) return;
+      const clone = JSON.parse(JSON.stringify(base));
+      clone.id = "ts_" + Date.now();
+      clone.name = name.trim();
+      teamSheets.push(clone);
+      activeTeamSheetId = clone.id;
+      persistSheetChange();
+      renderTeamSheet();
+      showToast(`Created Team Sheet: ${clone.name}`);
+    }
+
+    function renameTeamSheet() {
+      const sheet = getActiveSheet();
+      const name = prompt("Rename Team Sheet:", sheet.name);
+      if (!name || !name.trim()) return;
+      sheet.name = name.trim();
+      persistSheetChange();
+      renderTeamSheet();
+    }
+
+    function deleteTeamSheet() {
+      if (teamSheets.length <= 1) return showToast("You must keep at least 1 Team Sheet.");
+      const sheet = getActiveSheet();
+      if (!confirm(`Delete Team Sheet "${sheet.name}"?`)) return;
+      const idx = teamSheets.findIndex(s => s.id === sheet.id);
+      teamSheets.splice(idx, 1);
+      activeTeamSheetId = teamSheets[0].id;
+      persistSheetChange();
+      renderTeamSheet();
+      showToast(`Deleted "${sheet.name}".`);
+    }
+
+    function applyFormationPreset(formName) {
+      const sheet = getActiveSheet();
+      const tpl = FORMATIONS[formName];
+      if (!tpl) return;
+      sheet.formation = formName;
+      sheet.customCoords = false;
+      sheet.starters.forEach((slot, i) => {
+        slot.pos = tpl[i].pos;
+        slot.x = tpl[i].x;
+        slot.y = tpl[i].y;
+        if (!FC27_ROLES[slot.pos]?.[slot.role]) {
+          const def = defaultRoleForPos(slot.pos);
+          slot.role = def.role;
+          slot.focus = def.focus;
+        }
+      });
+      persistSheetChange();
+      renderTeamSheet();
+      showToast(`Formation set to ${formName}.`);
+    }
+
+    function autoPickBestXI() {
+      const sheet = getActiveSheet();
+      const pool = players.filter(p => !p.loanClub).sort((a, b) => computeDynamicOvr(b).dynOvr - computeDynamicOvr(a).dynOvr);
+      const used = new Set();
+      sheet.starters.forEach(slot => {
+        let pick = pool.find(p => !used.has(p.id) && p.pos === slot.pos)
+          || pool.find(p => !used.has(p.id) && p.altPos.includes(slot.pos))
+          || pool.find(p => !used.has(p.id) && (slot.pos === "GK" ? p.group === "GK" : p.group !== "GK"));
+        if (pick) {
+          slot.playerId = pick.id;
+          used.add(pick.id);
+        }
+      });
+      sheet.subs = pool.filter(p => !used.has(p.id)).slice(0, 7).map(p => p.id);
+      tsSwapPick = null;
+      persistSheetChange();
+      renderTeamSheet();
+      showToast("Auto-picked highest Dynamic OVR XI for this formation!");
+    }
+
+    function setTsPanelTab(tab) {
+      tsPanelTab = tab;
+      renderTeamSheet();
+    }
+
+    function toggleEditPositions() {
+      tsEditPositions = !tsEditPositions;
+      if (tsEditPositions) {
+        tsInPossessionView = false;
+        tsSwapPick = null;
+      }
+      renderTeamSheet();
+    }
+
+    function toggleInPossession() {
+      tsInPossessionView = !tsInPossessionView;
+      if (tsInPossessionView) tsEditPositions = false;
+      renderTeamSheet();
+    }
+
+    function handleLineupTap(zone, index, playerId) {
+      if (tsEditPositions && zone === "xi") {
+        tsSelectedSlot = index;
+        renderTeamSheet();
+        return;
+      }
+      if (zone === "xi") tsSelectedSlot = index;
+
+      if (!tsSwapPick) {
+        tsSwapPick = { zone, index, playerId };
+        renderTeamSheet();
+        return;
+      }
+      if (tsSwapPick.zone === zone && tsSwapPick.index === index) {
+        tsSwapPick = null;
+        renderTeamSheet();
+        return;
+      }
+
+      const sheet = getActiveSheet();
+      const a = tsSwapPick;
+      const b = { zone, index, playerId };
+
+      if (a.zone === "xi" && b.zone === "xi") {
+        const tmp = sheet.starters[a.index].playerId;
+        sheet.starters[a.index].playerId = sheet.starters[b.index].playerId;
+        sheet.starters[b.index].playerId = tmp;
+      } else if (a.zone === "xi" && b.zone === "sub") {
+        const tmp = sheet.starters[a.index].playerId;
+        sheet.starters[a.index].playerId = sheet.subs[b.index];
+        sheet.subs[b.index] = tmp;
+      } else if (a.zone === "sub" && b.zone === "xi") {
+        const tmp = sheet.subs[a.index];
+        sheet.subs[a.index] = sheet.starters[b.index].playerId;
+        sheet.starters[b.index].playerId = tmp;
+      } else if (a.zone === "xi" && b.zone === "res") {
+        sheet.starters[a.index].playerId = b.playerId;
+      } else if (a.zone === "res" && b.zone === "xi") {
+        sheet.starters[b.index].playerId = a.playerId;
+      } else if (a.zone === "sub" && b.zone === "res") {
+        sheet.subs[a.index] = b.playerId;
+      } else if (a.zone === "res" && b.zone === "sub") {
+        sheet.subs[b.index] = a.playerId;
+      } else if (a.zone === "sub" && b.zone === "sub") {
+        const tmp = sheet.subs[a.index];
+        sheet.subs[a.index] = sheet.subs[b.index];
+        sheet.subs[b.index] = tmp;
+      }
+
+      tsSwapPick = null;
+      persistSheetChange();
+      renderTeamSheet();
+      showToast("Lineup updated.");
+    }
+
+    function updateTacticField(field, value) {
+      const sheet = getActiveSheet();
+      if (field === "vision") {
+        sheet.vision = value;
+        const preset = TACTICAL_VISIONS[value];
+        if (preset) {
+          sheet.buildUp = preset.buildUp;
+          sheet.defApproach = preset.defApproach;
+          sheet.lineHeight = preset.lineHeight;
+          sheet.width = preset.width;
+          sheet.press = preset.press;
+          sheet.gkDist = preset.gkDist;
+        }
+      } else if (field === "defApproach") {
+        sheet.defApproach = value;
+        if (DEF_APPROACH_HEIGHT[value]) sheet.lineHeight = DEF_APPROACH_HEIGHT[value];
+        sheet.vision = "Custom";
+      } else if (field === "lineHeight") {
+        sheet.lineHeight = parseInt(value, 10);
+        sheet.defApproach = sheet.lineHeight <= 35 ? "Deep" : sheet.lineHeight <= 60 ? "Balanced" : sheet.lineHeight <= 82 ? "High" : "Aggressive";
+        sheet.vision = "Custom";
+      } else {
+        sheet[field] = value;
+        sheet.vision = "Custom";
+      }
+      persistSheetChange();
+      renderTeamSheet();
+    }
+
+    function updateSlotField(slotIdx, field, value) {
+      const sheet = getActiveSheet();
+      const slot = sheet.starters[slotIdx];
+      if (!slot) return;
+      if (field === "pos") {
+        slot.pos = value;
+        sheet.customCoords = true;
+        const def = defaultRoleForPos(value);
+        slot.role = def.role;
+        slot.focus = def.focus;
+      } else if (field === "role") {
+        slot.role = value;
+        const focuses = FC27_ROLES[slot.pos]?.[value] || ["Balanced"];
+        slot.focus = focuses[0];
+      } else if (field === "x" || field === "y") {
+        slot[field] = parseInt(value, 10);
+        sheet.customCoords = true;
+      } else {
+        slot[field] = value;
+      }
+      persistSheetChange();
+      renderTeamSheet();
+    }
+
+    function updateSetPiece(key, playerId) {
+      const sheet = getActiveSheet();
+      sheet.assignments[key] = playerId;
+      if (key === "captain") {
+        players.forEach(pl => { if (pl.captain === "C") pl.captain = null; });
+        const cap = players.find(pl => pl.id === playerId);
+        if (cap) cap.captain = "C";
+        renderSquad();
+      }
+      persistSheetChange();
+      renderTeamSheet();
+    }
+
+    function bindPitchDragging() {
+      if (!tsEditPositions) return;
+      const board = document.getElementById("ts-pitch-board");
+      if (!board) return;
+
+      board.querySelectorAll(".pitch-node").forEach(node => {
+        node.addEventListener("pointerdown", e => {
+          e.preventDefault();
+          const idx = parseInt(node.dataset.slot, 10);
+          tsSelectedSlot = idx;
+          node.setPointerCapture(e.pointerId);
+          const rect = board.getBoundingClientRect();
+          const sheet = getActiveSheet();
+
+          const onMove = ev => {
+            const x = Math.round(Math.max(8, Math.min(92, ((ev.clientX - rect.left) / rect.width) * 100)));
+            const y = Math.round(Math.max(8, Math.min(93, ((ev.clientY - rect.top) / rect.height) * 100)));
+            sheet.starters[idx].x = x;
+            sheet.starters[idx].y = y;
+            sheet.customCoords = true;
+            node.style.left = x + "%";
+            node.style.top = y + "%";
+          };
+
+          const onUp = () => {
+            node.removeEventListener("pointermove", onMove);
+            node.removeEventListener("pointerup", onUp);
+            persistSheetChange();
+            renderTeamSheet();
+          };
+
+          node.addEventListener("pointermove", onMove);
+          node.addEventListener("pointerup", onUp);
+        });
+      });
+    }
+
+    function renderTeamSheet() {
+      const mount = document.getElementById("team-sheets-view");
+      if (!mount) return;
+      sanitizeTeamSheets();
+
+      const sheet = getActiveSheet();
+      const ratings = calcTeamSheetRatings(sheet);
+      const reserves = getSheetReserves(sheet);
+      const xiPlayers = sheet.starters.map(s => players.find(p => p.id === s.playerId)).filter(Boolean);
+
+      const swapBanner = tsSwapPick
+        ? (() => {
+            const p = players.find(pl => pl.id === tsSwapPick.playerId);
+            return `
+              <div class="ts-swap-banner">
+                <span>Selected: <strong>${p ? p.name : ""}</strong> — Tap any other player on Pitch, Bench, or Reserves to swap</span>
+                <button class="filter-btn" style="min-height:30px; padding:0 10px;" onclick="tsSwapPick=null; renderTeamSheet();">Cancel</button>
+              </div>
+            `;
+          })()
+        : "";
+
+      const pitchNodes = sheet.starters.map((slot, idx) => {
+        const p = players.find(pl => pl.id === slot.playerId);
+        if (!p) return "";
+        const d = computeDynamicOvr(p);
+        const fam = getRoleFamiliarity(p, slot.pos, slot.role);
+        const coords = getInPossessionOffset(slot);
+        const isSel = (tsSwapPick && tsSwapPick.zone === "xi" && tsSwapPick.index === idx) || (tsEditPositions && tsSelectedSlot === idx);
+        const shortName = p.name.split(" ").slice(-1)[0];
+        const isCap = sheet.assignments.captain === p.id;
+        return `
+          <div class="pitch-node ${isSel ? "selected" : ""} ${fam.oop ? "oop" : ""} ${tsEditPositions ? "edit-mode" : ""}"
+               data-slot="${idx}"
+               style="left:${coords.x}%; top:${coords.y}%;"
+               onclick="handleLineupTap('xi', ${idx}, '${p.id}')">
+            <div class="node-badge">
+              ${isCap ? `<span class="node-cap">C</span>` : ""}
+              ${fam.badge ? `<span class="node-fam ${fam.oop ? "oop-tag" : ""}">${fam.badge}</span>` : ""}
+              <span class="node-ovr">${d.dynOvr}</span>
+              <span class="node-pos">${slot.pos}</span>
+            </div>
+            <div class="node-name">${shortName}</div>
+            <div class="node-role-sub">${slot.role}</div>
+          </div>
+        `;
+      }).join("");
+
+      const benchHtml = sheet.subs.map((pid, idx) => {
+        const p = players.find(pl => pl.id === pid);
+        if (!p) return "";
+        const d = computeDynamicOvr(p);
+        const isSel = tsSwapPick && tsSwapPick.zone === "sub" && tsSwapPick.index === idx;
+        return `
+          <div class="bench-chip ${isSel ? "selected" : ""}" onclick="handleLineupTap('sub', ${idx}, '${p.id}')">
+            <div class="bench-chip-info">
+              <strong>${p.name}</strong>
+              <span>${p.pos} &bull; ${p.matchFit}</span>
+            </div>
+            <span class="ovr-badge ${ovrClass(d.dynOvr)}" style="font-size:0.88rem;">${d.dynOvr}</span>
+          </div>
+        `;
+      }).join("");
+
+      const reservesHtml = reserves.map((p, idx) => {
+        const d = computeDynamicOvr(p);
+        const isSel = tsSwapPick && tsSwapPick.zone === "res" && tsSwapPick.index === idx;
+        return `
+          <div class="bench-chip ${isSel ? "selected" : ""}" onclick="handleLineupTap('res', ${idx}, '${p.id}')">
+            <div class="bench-chip-info">
+              <strong>${p.name}</strong>
+              <span>${p.pos} &bull; POT ${p.pot}</span>
+            </div>
+            <span class="ovr-badge ${ovrClass(d.dynOvr)}" style="font-size:0.88rem;">${d.dynOvr}</span>
+          </div>
+        `;
+      }).join("");
+
+      // RIGHT PANEL CONTENT
+      let rightPanelHtml = "";
+      if (tsPanelTab === "tactics") {
+        rightPanelHtml = `
+          <div class="form-group">
+            <label>Formation Preset ${sheet.customCoords ? "(Custom Edited)" : ""}</label>
+            <select class="fc-select" onchange="applyFormationPreset(this.value)">
+              ${Object.keys(FORMATIONS).map(f => `<option value="${f}" ${sheet.formation === f ? "selected" : ""}>${f}</option>`).join("")}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tactical Vision (Playstyle)</label>
+            <select class="fc-select" onchange="updateTacticField('vision', this.value)">
+              ${Object.keys(TACTICAL_VISIONS).map(v => `<option value="${v}" ${sheet.vision === v ? "selected" : ""}>${v}</option>`).join("")}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Build-Up Style (Passing Style)</label>
+            <select class="fc-select" onchange="updateTacticField('buildUp', this.value)">
+              ${["Balanced", "Short Passing", "Counter"].map(b => `<option value="${b}" ${sheet.buildUp === b ? "selected" : ""}>${b}</option>`).join("")}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Defensive Approach</label>
+            <select class="fc-select" onchange="updateTacticField('defApproach', this.value)">
+              ${["Deep", "Balanced", "High", "Aggressive"].map(a => `<option value="${a}" ${sheet.defApproach === a ? "selected" : ""}>${a}</option>`).join("")}
+            </select>
+          </div>
+          <div class="ts-slider-wrap">
+            <div class="ts-slider-head">
+              <span>Defensive Line Height</span>
+              <span style="color:var(--fc-volt)">${sheet.lineHeight} / 100 (${sheet.defApproach})</span>
+            </div>
+            <input type="range" class="ts-range" min="1" max="100" value="${sheet.lineHeight}" oninput="updateTacticField('lineHeight', this.value)" />
+            <div style="display:flex; justify-content:space-between; font-size:0.62rem; color:var(--text-muted); font-weight:700;">
+              <span>Deep (25)</span><span>Balanced (50)</span><span>High (70)</span><span>Aggressive (95)</span>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div class="form-group">
+              <label>Attacking Width</label>
+              <select class="fc-select" onchange="updateTacticField('width', this.value)">
+                ${["Compact", "Narrow", "Balanced", "Wide", "Ultra Wide"].map(w => `<option ${sheet.width === w ? "selected" : ""}>${w}</option>`).join("")}
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Pressing Trigger</label>
+              <select class="fc-select" onchange="updateTacticField('press', this.value)">
+                ${["Low Block", "Mid-Block", "Balanced", "Counter-Press", "High Trap"].map(pr => `<option ${sheet.press === pr ? "selected" : ""}>${pr}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Goalkeeper Distribution</label>
+            <select class="fc-select" onchange="updateTacticField('gkDist', this.value)">
+              ${["Short Play Out", "Balanced", "Direct Flanks", "Quick Counter", "Long Distribution"].map(g => `<option ${sheet.gkDist === g ? "selected" : ""}>${g}</option>`).join("")}
+            </select>
+          </div>
+        `;
+      } else if (tsPanelTab === "roles") {
+        rightPanelHtml = `
+          <div style="font-size:0.74rem; color:var(--text-secondary);">
+            Assign FC 27 <strong>Player Roles</strong>, <strong>Focus</strong>, and custom <strong>Slot Positions</strong>. Toggle <em>Edit Positions</em> on the pitch to drag nodes freely.
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px; max-height:580px; overflow-y:auto; padding-right:4px;">
+            ${sheet.starters.map((slot, idx) => {
+              const p = players.find(pl => pl.id === slot.playerId);
+              if (!p) return "";
+              const rolesMap = FC27_ROLES[slot.pos] || FC27_ROLES.CM;
+              const focuses = rolesMap[slot.role] || ["Balanced"];
+              const fam = getRoleFamiliarity(p, slot.pos, slot.role);
+              return `
+                <div class="role-row ${tsSelectedSlot === idx ? "active-slot" : ""}" onclick="tsSelectedSlot=${idx}">
+                  <select class="mini-select" onchange="updateSlotField(${idx}, 'pos', this.value)" style="text-align:center; font-weight:800;">
+                    ${ALL_POS_CODES.map(code => `<option value="${code}" ${slot.pos === code ? "selected" : ""}>${code}</option>`).join("")}
+                  </select>
+                  <div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; font-weight:800;">
+                      <span>${p.name}</span>
+                      <span style="font-size:0.68rem; color:${fam.oop ? "var(--danger)" : "var(--fc-volt)"}">
+                        ${fam.oop ? "Out of Pos (-5)" : fam.badge ? "Role" + fam.badge : "Natural"}
+                      </span>
+                    </div>
+                    <div class="role-controls">
+                      <select class="mini-select" onchange="updateSlotField(${idx}, 'role', this.value)">
+                        ${Object.keys(rolesMap).map(r => `<option value="${r}" ${slot.role === r ? "selected" : ""}>${r}</option>`).join("")}
+                      </select>
+                      <select class="mini-select" onchange="updateSlotField(${idx}, 'focus', this.value)">
+                        ${focuses.map(f => `<option value="${f}" ${slot.focus === f ? "selected" : ""}>${f}</option>`).join("")}
+                      </select>
+                    </div>
+                    ${tsEditPositions ? `
+                      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:6px; font-size:0.64rem; color:var(--text-muted);">
+                        <label>X: ${slot.x}% <input type="range" class="ts-range" min="8" max="92" value="${slot.x}" oninput="updateSlotField(${idx}, 'x', this.value)" /></label>
+                        <label>Y: ${slot.y}% <input type="range" class="ts-range" min="8" max="93" value="${slot.y}" oninput="updateSlotField(${idx}, 'y', this.value)" /></label>
+                      </div>
+                    ` : ""}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else {
+        const spFields = [
+          ["captain", "Club Captain (Syncs Squad Hub)"],
+          ["penalty", "Penalty Taker"],
+          ["fkShort", "Short Free Kick"],
+          ["fkLong", "Long Free Kick"],
+          ["cornerLeft", "Left Corner Taker"],
+          ["cornerRight", "Right Corner Taker"],
+          ["cornerTarget", "Corner Target Player (6-Yard)"],
+          ["cornerNearPost", "Corner Near Post Runner"],
+          ["cornerBackPost", "Corner Back Post Runner"],
+          ["cornerEdge", "Edge of Box Shooter"]
+        ];
+        rightPanelHtml = `
+          <div style="font-size:0.74rem; color:var(--text-secondary);">
+            All assignments pull from your active Starting XI and auto-save to local storage &amp; GitHub.
+          </div>
+          <div class="setpiece-grid">
+            ${spFields.map(([key, label]) => `
+              <div class="form-group">
+                <label>${label}</label>
+                <select class="fc-select" onchange="updateSetPiece('${key}', this.value)">
+                  ${xiPlayers.map(p => `<option value="${p.id}" ${sheet.assignments[key] === p.id ? "selected" : ""}>${p.name} (${p.pos} • ${computeDynamicOvr(p).dynOvr})</option>`).join("")}
+                </select>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      mount.innerHTML = `
+        <div class="ts-topbar">
+          <div class="ts-topbar-left">
+            <select class="fc-select" onchange="selectTeamSheet(this.value)" style="font-weight:800;">
+              ${teamSheets.map(s => `<option value="${s.id}" ${s.id === sheet.id ? "selected" : ""}>${s.name} (${s.formation})</option>`).join("")}
+            </select>
+            <button class="filter-btn" onclick="createTeamSheet(false)">+ New Sheet</button>
+            <button class="filter-btn" onclick="createTeamSheet(true)">Duplicate</button>
+            <button class="filter-btn" onclick="renameTeamSheet()">Rename</button>
+            <button class="filter-btn" onclick="deleteTeamSheet()" style="color:#ff8ea0;">Delete</button>
+            <button class="filter-btn active" onclick="autoPickBestXI()">&#9889; Best XI</button>
+          </div>
+          <div class="ts-ratings-strip">
+            <div class="ts-ovr-pill"><small>OVR</small><strong>${ratings.ovr}</strong></div>
+            <div class="ts-ovr-pill"><small>ATT</small><strong>${ratings.att}</strong></div>
+            <div class="ts-ovr-pill"><small>MID</small><strong>${ratings.mid}</strong></div>
+            <div class="ts-ovr-pill"><small>DEF</small><strong>${ratings.def}</strong></div>
+          </div>
+        </div>
+
+        <div class="ts-layout">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">${sheet.formation}${sheet.customCoords ? " (Custom)" : ""} &bull; ${sheet.vision}</span>
+              <div class="card-header-right">
+                <button class="filter-btn ${tsInPossessionView ? "active" : ""}" style="min-height:32px; padding:0 10px;" onclick="toggleInPossession()">
+                  ${tsInPossessionView ? "In Possession: ON" : "In Possession"}
+                </button>
+                <button class="filter-btn ${tsEditPositions ? "active" : ""}" style="min-height:32px; padding:0 10px;" onclick="toggleEditPositions()">
+                  ${tsEditPositions ? "Done Dragging" : "Edit Positions"}
+                </button>
+              </div>
+            </div>
+
+            ${swapBanner}
+
+            <div class="pitch-board" id="ts-pitch-board">
+              <svg class="pitch-lines" viewBox="0 0 300 385" preserveAspectRatio="none">
+                <rect x="10" y="10" width="280" height="365" fill="none" stroke="#fff" stroke-width="2"/>
+                <line x1="10" y1="192.5" x2="290" y2="192.5" stroke="#fff" stroke-width="2"/>
+                <circle cx="150" cy="192.5" r="36" fill="none" stroke="#fff" stroke-width="2"/>
+                <rect x="75" y="10" width="150" height="58" fill="none" stroke="#fff" stroke-width="2"/>
+                <rect x="112" y="10" width="76" height="22" fill="none" stroke="#fff" stroke-width="2"/>
+                <rect x="75" y="317" width="150" height="58" fill="none" stroke="#fff" stroke-width="2"/>
+                <rect x="112" y="353" width="76" height="22" fill="none" stroke="#fff" stroke-width="2"/>
+              </svg>
+              ${pitchNodes}
+            </div>
+
+            <div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.9px; color:var(--city-sky-bright);">
+              Substitutes (${sheet.subs.length}) — Tap To Swap
+            </div>
+            <div class="bench-grid">${benchHtml}</div>
+
+            <div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.9px; color:var(--text-muted); margin-top:4px;">
+              Reserves (${reserves.length}) — First Team Available
+            </div>
+            <div class="bench-grid">${reservesHtml || '<span style="font-size:0.75rem; color:var(--text-muted);">No remaining first-team reserves.</span>'}</div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">FC IQ Tactics &amp; Assignments</span>
+              <span class="card-tag">${sheet.buildUp} &bull; Line ${sheet.lineHeight}</span>
+            </div>
+
+            <div class="ts-panel-tabs">
+              <button class="filter-btn ${tsPanelTab === "tactics" ? "active" : ""}" onclick="setTsPanelTab('tactics')">Tactics</button>
+              <button class="filter-btn ${tsPanelTab === "roles" ? "active" : ""}" onclick="setTsPanelTab('roles')">Player Roles</button>
+              <button class="filter-btn ${tsPanelTab === "setpieces" ? "active" : ""}" onclick="setTsPanelTab('setpieces')">Set Pieces</button>
+            </div>
+
+            ${rightPanelHtml}
+          </div>
+        </div>
+      `;
+
+      bindPitchDragging();
+    }
     // =========================================================================
     // TAB SWITCHING (SYNCED ACROSS DESKTOP NAV & IPAD BOTTOM DOCK)
     // =========================================================================
@@ -3469,11 +4622,13 @@ main {
 
     function getCareerSnapshot() {
       return {
-        version: 2,
+        version: 3,
         savedAt: new Date().toISOString(),
         transferBudget,
         newManagerBoostActive,
         selectedPlayerId,
+        activeTeamSheetId,
+        teamSheets,
         players,
         messagesData,
         fixtures2627,
@@ -3493,6 +4648,10 @@ main {
       if (Array.isArray(data.messagesData)) messagesData.splice(0, messagesData.length, ...data.messagesData);
       if (Array.isArray(data.fixtures2627)) fixtures2627.splice(0, fixtures2627.length, ...data.fixtures2627);
       if (Array.isArray(data.plClubs2627)) plClubs2627.splice(0, plClubs2627.length, ...data.plClubs2627);
+      if (Array.isArray(data.teamSheets) && data.teamSheets.length) {
+        teamSheets.splice(0, teamSheets.length, ...data.teamSheets);
+      }
+      if (data.activeTeamSheetId) activeTeamSheetId = data.activeTeamSheetId;
 
       const boostBtn = document.getElementById("toggle-mgr-boost");
       const homeBoost = document.getElementById("home-mgr-boost");
@@ -3510,6 +4669,7 @@ main {
       _origRenderHome();
       _origRenderSquad();
       renderInspector();
+      renderTeamSheet();
       isHydrating = false;
       updateSaveDiagnostics();
     }
