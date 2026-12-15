@@ -1,0 +1,3351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>EA SPORTS FC 27 | Manager Career — Manchester City</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #04060b;
+      --bg-deep: #070b14;
+      --bg-card: rgba(14, 21, 36, 0.84);
+      --bg-card-solid: #0f1728;
+      --bg-elevated: rgba(23, 34, 56, 0.92);
+      --border: rgba(148, 182, 232, 0.14);
+      --border-hi: rgba(108, 171, 221, 0.45);
+      --border-volt: rgba(0, 255, 135, 0.48);
+
+      --text-primary: #f7faff;
+      --text-secondary: #bccbe2;
+      --text-muted: #7688a8;
+
+      --fc-volt: #00ff87;
+      --fc-cyan: #00d8ff;
+      --fc-volt-dim: rgba(0, 255, 135, 0.14);
+      --city-sky: #6cabdd;
+      --city-sky-bright: #9ad2ff;
+      --city-sky-dim: rgba(108, 171, 221, 0.16);
+      --city-navy: #1c2c5b;
+
+      --gold: #f6c953;
+      --gold-dim: rgba(246, 201, 83, 0.16);
+      --purple: #b98eff;
+      --purple-dim: rgba(185, 142, 255, 0.16);
+      --danger: #ff4b6a;
+      --danger-dim: rgba(255, 75, 106, 0.16);
+
+      /* Competition Colors */
+      --comp-pl: #a855f7;
+      --comp-ucl: #3b82f6;
+      --comp-efl: #06b6d4;
+      --comp-fa: #f43f5e;
+      --comp-cs: #f5c85b;
+      --comp-fr: #10b981;
+
+      --font-display: 'Rajdhani', 'Segoe UI', system-ui, sans-serif;
+      --font-ui: 'Outfit', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: var(--font-ui);
+    }
+
+    html, body {
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* AAA STADIUM FLOODLIGHT & TURF ATMOSPHERE */
+    body {
+      background-image:
+        radial-gradient(ellipse 68% 45% at 88% -8%, rgba(108, 171, 221, 0.30), transparent 64%),
+        radial-gradient(ellipse 52% 38% at 10% -6%, rgba(0, 255, 135, 0.16), transparent 60%),
+        radial-gradient(ellipse 60% 45% at 50% 108%, rgba(28, 44, 91, 0.48), transparent 72%),
+        linear-gradient(180deg, #0a1222 0%, #050811 58%, #04060b 100%);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* DIAGONAL FC 27 BROADCAST TELEMETRY MESH */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        repeating-linear-gradient(
+          -32deg,
+          rgba(255, 255, 255, 0.018) 0px,
+          rgba(255, 255, 255, 0.018) 1px,
+          transparent 1px,
+          transparent 28px
+        ),
+        linear-gradient(rgba(108, 171, 221, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(108, 171, 221, 0.028) 1px, transparent 1px);
+      background-size: auto, 64px 64px, 64px 64px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.72), transparent 88%);
+    }
+
+    /* ============================================================
+       TOP BROADCAST HEADER
+       ============================================================ */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 76px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: rgba(6, 10, 18, 0.88);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 420px;
+      max-width: 70%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--fc-volt), var(--fc-cyan), var(--city-sky), transparent);
+    }
+
+    .brand-club {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .fc-triangle-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, var(--fc-volt) 0%, var(--fc-cyan) 100%);
+      color: #03070b;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 1.4px;
+      padding: 5px 14px;
+      clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+      box-shadow: 0 0 24px rgba(0, 255, 135, 0.35);
+      flex-shrink: 0;
+    }
+
+    .crest-wrap {
+      width: 44px;
+      height: 44px;
+      filter: drop-shadow(0 0 12px rgba(108, 171, 221, 0.45));
+      flex-shrink: 0;
+    }
+
+    .club-meta h1 {
+      font-family: var(--font-display);
+      font-size: 1.22rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .club-meta p {
+      font-size: 0.7rem;
+      color: var(--city-sky-bright);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+      margin-top: 3px;
+      white-space: nowrap;
+    }
+
+    /* DESKTOP NAV */
+    nav.desktop-nav {
+      display: flex;
+      gap: 2px;
+      height: 100%;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      padding: 0 18px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.18s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--text-primary);
+      background: linear-gradient(180deg, transparent, rgba(108, 171, 221, 0.1));
+    }
+
+    .nav-btn.active {
+      color: #fff;
+      background: linear-gradient(180deg, transparent 22%, rgba(0, 255, 135, 0.13));
+    }
+
+    .nav-btn.active::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 8px;
+      right: 8px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--fc-volt), var(--fc-cyan));
+      box-shadow: 0 0 14px var(--fc-volt);
+    }
+
+    .header-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015));
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      text-align: right;
+    }
+
+    .status-pill span {
+      display: block;
+      font-size: 0.58rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      font-weight: 700;
+    }
+
+    .status-pill strong {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .status-pill.budget strong {
+      color: var(--fc-volt);
+      text-shadow: 0 0 14px rgba(0, 255, 135, 0.32);
+    }
+
+    /* IPAD & MOBILE BOTTOM DOCK NAVIGATION */
+    nav.mobile-dock {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      background: rgba(7, 11, 20, 0.94);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-top: 1px solid rgba(108, 171, 221, 0.25);
+      padding: 6px 8px calc(8px + var(--safe-bottom));
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .dock-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 50px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      transition: all 0.16s ease;
+    }
+
+    .dock-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .dock-btn.active {
+      color: var(--fc-volt);
+      background: rgba(0, 255, 135, 0.12);
+    }
+
+    /* ============================================================
+       MAIN WORKSPACE
+       ============================================================ */
+    main {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      max-width: 1580px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 22px 24px 64px;
+    }
+
+    .tab-section {
+      display: none;
+      animation: fadeSlide 0.22s ease;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* AAA FC 27 GLASS CARD */
+    .card {
+      background: linear-gradient(165deg, rgba(18, 28, 48, 0.86) 0%, rgba(10, 15, 27, 0.92) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(108, 171, 221, 0.7), rgba(0, 255, 135, 0.3), transparent 80%);
+    }
+
+    /* CLICKABLE EXPANDABLE HOME PANELS */
+    .card.clickable-panel {
+      cursor: pointer;
+    }
+
+    .card.clickable-panel:hover {
+      border-color: var(--border-hi);
+      transform: translateY(-2px);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0, 255, 135, 0.18);
+    }
+
+    .card.clickable-panel:active {
+      transform: scale(0.992);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 11px;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .card-title::before {
+      content: "";
+      width: 4px;
+      height: 16px;
+      background: linear-gradient(180deg, var(--fc-volt), var(--fc-cyan));
+      border-radius: 2px;
+      box-shadow: 0 0 8px var(--fc-volt);
+    }
+
+    .card-header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-tag {
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.85px;
+      padding: 4px 9px;
+      border-radius: 5px;
+      background: var(--city-sky-dim);
+      color: var(--city-sky-bright);
+      border: 1px solid rgba(108, 171, 221, 0.32);
+    }
+
+    .expand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.64rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      padding: 4px 9px;
+      border-radius: 5px;
+      background: rgba(0, 255, 135, 0.11);
+      color: var(--fc-volt);
+      border: 1px solid rgba(0, 255, 135, 0.32);
+    }
+
+    /* ============================================================
+       HOME TAB — STADIUM HERO + BROADCAST PANELS
+       ============================================================ */
+    .club-hero-strip {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background:
+        radial-gradient(circle at 84% 45%, rgba(0, 255, 135, 0.2), transparent 44%),
+        radial-gradient(circle at 12% 20%, rgba(108, 171, 221, 0.25), transparent 50%),
+        linear-gradient(110deg, rgba(24, 44, 92, 0.94) 0%, rgba(12, 19, 35, 0.96) 55%, rgba(10, 30, 44, 0.95) 100%);
+      border: 1px solid var(--border-hi);
+      border-radius: 16px;
+      padding: 20px 26px;
+      margin-bottom: 18px;
+      overflow: hidden;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .club-hero-strip::after {
+      content: "ETIHAD";
+      position: absolute;
+      right: 18px;
+      bottom: -24px;
+      font-family: var(--font-display);
+      font-size: 6.4rem;
+      font-weight: 700;
+      letter-spacing: 10px;
+      color: rgba(255, 255, 255, 0.035);
+      pointer-events: none;
+    }
+
+    .hero-left h2 {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      line-height: 1.05;
+    }
+
+    .hero-left p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .boost-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.69rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      padding: 5px 11px;
+      border-radius: 99px;
+      background: var(--fc-volt-dim);
+      color: var(--fc-volt);
+      border: 1px solid rgba(0, 255, 135, 0.38);
+    }
+
+    .season-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.69rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      padding: 5px 11px;
+      border-radius: 99px;
+      background: var(--city-sky-dim);
+      color: var(--city-sky-bright);
+      border: 1px solid rgba(108, 171, 221, 0.35);
+    }
+
+    .hero-kpis {
+      display: flex;
+      gap: 24px;
+      z-index: 1;
+    }
+
+    .kpi-box {
+      text-align: right;
+    }
+
+    .kpi-box small {
+      display: block;
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .kpi-box strong {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .kpi-box strong.accent {
+      color: var(--fc-volt);
+      text-shadow: 0 0 16px rgba(0, 255, 135, 0.35);
+    }
+
+    /* HOME GRID */
+    .home-grid {
+      display: grid;
+      grid-template-columns: 1.22fr 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 18px;
+    }
+
+    .events-card {
+      grid-column: 1 / 2;
+      grid-row: 1 / 3;
+    }
+
+    .events-card::before {
+      background: linear-gradient(90deg, var(--fc-volt), var(--fc-cyan));
+    }
+
+    /* NEXT MATCH BROADCAST TICKET */
+    .next-match-hero {
+      position: relative;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(108, 171, 221, 0.25), transparent 65%),
+        linear-gradient(150deg, #132544 0%, #09101f 100%);
+      border: 1px solid rgba(108, 171, 221, 0.42);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    .nm-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+    }
+
+    .comp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.64rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .comp-pl { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.45); }
+    .comp-ucl { background: rgba(59, 130, 246, 0.22); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.5); }
+    .comp-efl { background: rgba(6, 182, 212, 0.2); color: #67e8f9; border: 1px solid rgba(6, 182, 212, 0.45); }
+    .comp-fa { background: rgba(244, 63, 94, 0.2); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.45); }
+    .comp-cs { background: rgba(245, 200, 91, 0.2); color: #fde68a; border: 1px solid rgba(245, 200, 91, 0.45); }
+    .comp-fr { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); }
+
+    .nm-versus {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 0;
+    }
+
+    .nm-team {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .team-crest-mini {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.6px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    .nm-team strong {
+      font-size: 0.84rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .nm-vs-badge {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--fc-volt);
+      background: rgba(0, 255, 135, 0.12);
+      border: 1px solid rgba(0, 255, 135, 0.4);
+      padding: 4px 12px;
+      border-radius: 6px;
+      letter-spacing: 1px;
+    }
+
+    .nm-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 10px;
+    }
+
+    /* UPCOMING FIXTURE MINI LIST */
+    .upcoming-mini-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .fix-row {
+      display: grid;
+      grid-template-columns: 62px 1fr auto;
+      align-items: center;
+      gap: 10px;
+      background: rgba(7, 11, 20, 0.74);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+
+    .fix-date {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 6px;
+      padding: 5px 4px;
+    }
+
+    .fix-date small {
+      display: block;
+      font-size: 0.58rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+
+    .fix-date strong {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .fix-info strong {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .fix-info span {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .ha-pill {
+      font-size: 0.62rem;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-right: 5px;
+    }
+
+    .ha-home { background: var(--city-sky-dim); color: var(--city-sky-bright); }
+    .ha-away { background: rgba(255, 255, 255, 0.08); color: var(--text-secondary); }
+    .ha-neut { background: var(--gold-dim); color: var(--gold); }
+
+    /* MESSAGES & NEWS */
+    .msg-list, .news-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .msg-item {
+      background: rgba(7, 11, 20, 0.76);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--fc-volt);
+      border-radius: 9px;
+      padding: 11px 13px;
+    }
+
+    .msg-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .msg-sender { font-weight: 800; font-size: 0.84rem; }
+    .msg-role { font-size: 0.64rem; color: var(--city-sky-bright); font-weight: 800; text-transform: uppercase; margin-left: 6px; }
+    .msg-time { color: var(--text-muted); font-size: 0.68rem; font-weight: 700; }
+    .msg-preview { font-size: 0.79rem; color: var(--text-secondary); line-height: 1.42; }
+
+    .news-item {
+      background: rgba(7, 11, 20, 0.76);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+
+    .news-source {
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: var(--city-sky-bright);
+      text-transform: uppercase;
+      letter-spacing: 0.85px;
+      margin-bottom: 4px;
+    }
+
+    .news-headline { font-size: 0.88rem; font-weight: 800; margin-bottom: 4px; }
+    .news-body { font-size: 0.77rem; color: var(--text-muted); line-height: 1.44; }
+
+    /* MINI STANDINGS */
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+
+    .mini-table th, .mini-table td {
+      padding: 8px 6px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mini-table th {
+      color: var(--text-muted);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .mini-table tr.highlight-club {
+      background: rgba(108, 171, 221, 0.18);
+      font-weight: 800;
+    }
+
+    /* MANAGER RATING */
+    .rating-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .rating-score {
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--fc-volt);
+      text-shadow: 0 0 20px rgba(0, 255, 135, 0.4);
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 11px;
+      background: rgba(6, 10, 18, 0.9);
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .bar-fill {
+      width: 84%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--city-sky), var(--fc-volt));
+    }
+
+    /* ============================================================
+       FULLSCREEN PANEL OVERLAY (CLICK ANY HOME PANEL)
+       ============================================================ */
+    .fs-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 600;
+      background: rgba(4, 7, 14, 0.94);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .fs-overlay.open {
+      display: flex;
+      animation: fsZoom 0.2s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    @keyframes fsZoom {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .fs-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 26px;
+      background: rgba(10, 16, 29, 0.95);
+      border-bottom: 1px solid var(--border-hi);
+      flex-shrink: 0;
+    }
+
+    .fs-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .fs-title-wrap h2 {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .fs-close-btn {
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-hi);
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+
+    .fs-close-btn:hover {
+      background: var(--fc-volt);
+      color: #04080e;
+      border-color: var(--fc-volt);
+    }
+
+    .fs-body {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 24px 26px calc(36px + var(--safe-bottom));
+      max-width: 1480px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* FULLSCREEN FIXTURES TABLE & FILTERS */
+    .fs-filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+
+    .fs-filter-bar::-webkit-scrollbar { display: none; }
+
+    .fs-pill {
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 40, 0.9);
+      color: var(--text-secondary);
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .fs-pill.active {
+      background: linear-gradient(135deg, var(--fc-volt), var(--fc-cyan));
+      color: #04080e;
+      border-color: transparent;
+    }
+
+    .fs-fixtures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 12px;
+    }
+
+    .fs-match-card {
+      background: linear-gradient(155deg, rgba(18, 28, 48, 0.92), rgba(9, 14, 26, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fs-match-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fs-match-teams {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .fs-match-foot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+    }
+
+    /* FULLSCREEN STANDINGS */
+    .full-standings-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    .full-standings-table th, .full-standings-table td {
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .full-standings-table th:nth-child(2), .full-standings-table td:nth-child(2) {
+      text-align: left;
+    }
+
+    .full-standings-table th {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--text-muted);
+      background: rgba(8, 12, 22, 0.9);
+    }
+
+    .zone-ucl { border-left: 3px solid var(--comp-ucl); }
+    .zone-uel { border-left: 3px solid var(--gold); }
+    .zone-rel { border-left: 3px solid var(--danger); }
+
+    /* FULLSCREEN INBOX */
+    .inbox-split {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 18px;
+    }
+
+    .inbox-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .inbox-item {
+      background: rgba(16, 24, 42, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      cursor: pointer;
+    }
+
+    .inbox-item.active {
+      border-color: var(--fc-volt);
+      background: rgba(0, 255, 135, 0.09);
+    }
+
+    .inbox-reader {
+      background: rgba(14, 21, 37, 0.95);
+      border: 1px solid var(--border-hi);
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .reply-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* ============================================================
+       SQUAD HUB — AAA BROADCAST + IPAD DRAWER
+       ============================================================ */
+    .squad-summary-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .summary-tile {
+      background: linear-gradient(160deg, rgba(18, 28, 48, 0.9), rgba(10, 15, 26, 0.94));
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .summary-tile::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--border);
+    }
+
+    .summary-tile.volt::after { background: var(--fc-volt); }
+    .summary-tile.sky::after { background: var(--city-sky); }
+    .summary-tile.purple::after { background: var(--purple); }
+    .summary-tile.gold::after { background: var(--gold); }
+
+    .summary-tile span {
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--text-muted);
+      font-weight: 800;
+    }
+
+    .summary-tile strong {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .summary-tile.volt strong { color: var(--fc-volt); }
+    .summary-tile.sky strong { color: var(--city-sky-bright); }
+    .summary-tile.purple strong { color: var(--purple); }
+    .summary-tile.gold strong { color: var(--gold); }
+
+    .squad-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      max-width: 100%;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .filter-pills::-webkit-scrollbar { display: none; }
+
+    .filter-btn {
+      min-height: 40px;
+      background: rgba(13, 20, 34, 0.92);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 0 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--fc-volt), var(--fc-cyan));
+      color: #04090e;
+      border-color: transparent;
+      box-shadow: 0 0 18px rgba(0, 255, 135, 0.28);
+    }
+
+    .filter-btn.loan-filter.active {
+      background: var(--purple);
+      color: #0a0614;
+    }
+
+    .search-sort {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .fc-input, .fc-select {
+      min-height: 40px;
+      background: rgba(9, 14, 25, 0.95);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 0 12px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      outline: none;
+    }
+
+    .fc-input:focus, .fc-select:focus { border-color: var(--fc-volt); }
+
+    .toggle-boost-btn {
+      min-height: 40px;
+      background: rgba(0, 255, 135, 0.12);
+      border: 1px solid rgba(0, 255, 135, 0.42);
+      color: var(--fc-volt);
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      padding: 0 12px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .toggle-boost-btn.off {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border);
+      color: var(--text-muted);
+    }
+
+    /* SQUAD SPLIT */
+    .squad-layout {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .squad-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+
+    .squad-table th, .squad-table td {
+      padding: 12px 7px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .squad-table th {
+      font-size: 0.64rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.85px;
+      background: rgba(7, 11, 20, 0.86);
+    }
+
+    .squad-table th:nth-child(2),
+    .squad-table td:nth-child(2),
+    .squad-table th:nth-child(3),
+    .squad-table td:nth-child(3) { text-align: left; }
+
+    .squad-table tbody tr {
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+
+    .squad-table tbody tr:hover { background: rgba(108, 171, 221, 0.12); }
+
+    .squad-table tbody tr.selected-row {
+      background: linear-gradient(90deg, rgba(0, 255, 135, 0.16), rgba(108, 171, 221, 0.07));
+      box-shadow: inset 3px 0 0 var(--fc-volt);
+    }
+
+    .kit-num { font-family: var(--font-display); font-weight: 700; color: var(--text-muted); font-size: 0.98rem; }
+    .player-name-cell { display: flex; flex-direction: column; gap: 3px; }
+    .player-name-top { display: flex; align-items: center; gap: 5px; font-weight: 800; font-size: 0.86rem; }
+    .player-sub { font-size: 0.69rem; color: var(--text-muted); display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+
+    /* POSITION & STATUS BADGES */
+    .pos-tag {
+      display: inline-block;
+      min-width: 38px;
+      text-align: center;
+      padding: 3px 6px;
+      border-radius: 5px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.6px;
+    }
+
+    .pos-gk { background: rgba(246, 201, 83, 0.18); color: var(--gold); border: 1px solid rgba(246, 201, 83, 0.4); }
+    .pos-def { background: rgba(108, 171, 221, 0.18); color: var(--city-sky-bright); border: 1px solid rgba(108, 171, 221, 0.42); }
+    .pos-mid { background: rgba(0, 255, 135, 0.14); color: var(--fc-volt); border: 1px solid rgba(0, 255, 135, 0.36); }
+    .pos-fwd { background: rgba(255, 75, 106, 0.18); color: #ff8297; border: 1px solid rgba(255, 75, 106, 0.4); }
+
+    .cap-badge { font-size: 0.6rem; font-weight: 900; padding: 1px 5px; border-radius: 3px; background: var(--gold); color: #090c10; }
+    .vc-badge { font-size: 0.6rem; font-weight: 900; padding: 1px 5px; border-radius: 3px; background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(246, 201, 83, 0.45); }
+    .new-badge { font-size: 0.58rem; font-weight: 900; padding: 1px 5px; border-radius: 3px; background: var(--city-sky-dim); color: var(--city-sky-bright); border: 1px solid rgba(108, 171, 221, 0.45); }
+    .list-badge { font-size: 0.58rem; font-weight: 900; padding: 1px 5px; border-radius: 3px; background: var(--danger-dim); color: var(--danger); border: 1px solid rgba(255, 75, 106, 0.45); }
+    .loanlist-badge { font-size: 0.58rem; font-weight: 900; padding: 1px 5px; border-radius: 3px; background: var(--purple-dim); color: var(--purple); border: 1px solid rgba(185, 142, 255, 0.45); }
+    .block-badge { font-size: 0.58rem; font-weight: 900; padding: 1px 5px; border-radius: 3px; background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+
+    .loan-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--purple-dim);
+      color: var(--purple);
+      border: 1px solid rgba(185, 142, 255, 0.42);
+    }
+
+    .expiring-badge { color: var(--danger); font-weight: 900; }
+
+    .ovr-wrap { display: inline-flex; align-items: center; gap: 4px; }
+
+    .ovr-badge {
+      display: inline-block;
+      min-width: 32px;
+      padding: 3px 6px;
+      border-radius: 5px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .ovr-elite { background: linear-gradient(135deg, rgba(0, 255, 135, 0.28), rgba(0, 216, 255, 0.2)); color: var(--fc-volt); border: 1px solid rgba(0, 255, 135, 0.52); }
+    .ovr-high { background: rgba(108, 171, 221, 0.22); color: #a7d9ff; border: 1px solid rgba(108, 171, 221, 0.42); }
+    .ovr-mid { background: rgba(246, 201, 83, 0.16); color: var(--gold); border: 1px solid rgba(246, 201, 83, 0.36); }
+    .ovr-low { background: rgba(145, 175, 220, 0.13); color: var(--text-secondary); border: 1px solid var(--border); }
+
+    .dyn-pill { font-size: 0.68rem; font-weight: 800; padding: 2px 5px; border-radius: 4px; }
+    .dyn-pos { background: var(--fc-volt-dim); color: var(--fc-volt); }
+    .dyn-neg { background: var(--danger-dim); color: var(--danger); }
+    .dyn-zero { background: rgba(255,255,255,0.05); color: var(--text-muted); }
+
+    .mini-meter { display: inline-flex; flex-direction: column; align-items: center; gap: 3px; }
+    .meter-bar { width: 46px; height: 4px; border-radius: 99px; background: rgba(255,255,255,0.1); overflow: hidden; }
+    .meter-fill { height: 100%; border-radius: 99px; }
+
+    .pill-good { color: var(--fc-volt); font-weight: 800; font-size: 0.72rem; }
+    .pill-mid { color: var(--gold); font-weight: 800; font-size: 0.72rem; }
+    .pill-low { color: var(--danger); font-weight: 800; font-size: 0.72rem; }
+
+    .stat-num { font-weight: 700; color: var(--text-secondary); }
+    .stat-hi { color: var(--fc-volt); font-weight: 900; }
+    .stat-boosted { color: var(--fc-cyan); font-weight: 900; }
+
+    .rank-tag {
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    /* ============================================================
+       HOLOGRAPHIC FC 27 INSPECTOR & IPAD SLIDE-OVER DRAWER
+       ============================================================ */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 12, 0.72);
+      backdrop-filter: blur(6px);
+      z-index: 440;
+    }
+
+    .drawer-backdrop.open { display: block; }
+
+    .inspector-card {
+      position: sticky;
+      top: 94px;
+      background: linear-gradient(170deg, rgba(19, 31, 54, 0.97) 0%, rgba(8, 13, 24, 0.99) 100%);
+      border: 1px solid var(--border-hi);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .drawer-close-bar {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-close-bar span {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--fc-volt);
+    }
+
+    .fc-shield-card {
+      position: relative;
+      background:
+        radial-gradient(circle at 92% 8%, rgba(0, 255, 135, 0.34), transparent 46%),
+        radial-gradient(circle at 8% 92%, rgba(108, 171, 221, 0.28), transparent 52%),
+        linear-gradient(142deg, #1d3a66 0%, #0d162a 50%, #112645 100%);
+      border: 1px solid rgba(138, 198, 246, 0.6);
+      border-radius: 16px;
+      padding: 16px;
+      overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 14px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .fc-shield-card.elite-card {
+      border-color: rgba(0, 255, 135, 0.65);
+      background:
+        radial-gradient(circle at 92% 8%, rgba(0, 255, 135, 0.4), transparent 48%),
+        radial-gradient(circle at 10% 90%, rgba(246, 201, 83, 0.26), transparent 52%),
+        linear-gradient(142deg, #1c4164 0%, #0b162a 54%, #123149 100%);
+    }
+
+    .fc-shield-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 25%, rgba(255, 255, 255, 0.06) 45%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .shield-top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .shield-ovr-row { display: flex; align-items: baseline; gap: 8px; }
+
+    .shield-ovr {
+      font-family: var(--font-display);
+      font-size: 3.1rem;
+      font-weight: 700;
+      line-height: 0.88;
+      color: #fff;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+    }
+
+    .shield-pot {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--gold);
+      background: rgba(246, 201, 83, 0.16);
+      border: 1px solid rgba(246, 201, 83, 0.4);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .shield-dyn-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.71rem;
+      font-weight: 800;
+      margin-top: 6px;
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .shield-pos-nat { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .shield-kit { font-family: var(--font-display); font-size: 2.3rem; font-weight: 700; color: rgba(255, 255, 255, 0.2); line-height: 0.9; }
+    .shield-name { margin-top: 10px; font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.9px; line-height: 1.05; }
+    .shield-meta { font-size: 0.72rem; color: var(--city-sky-bright); font-weight: 700; margin-top: 2px; }
+
+    .shield-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .shield-stat {
+      background: rgba(5, 8, 15, 0.56);
+      border-radius: 7px;
+      padding: 6px 7px;
+      text-align: center;
+    }
+
+    .shield-stat small { display: block; font-size: 0.58rem; color: var(--text-muted); font-weight: 800; letter-spacing: 0.7px; }
+    .shield-stat strong { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; }
+    .stat-mod { font-size: 0.66rem; font-weight: 800; margin-left: 2px; }
+    .stat-mini-bar { width: 100%; height: 3px; background: rgba(255,255,255,0.12); border-radius: 99px; margin-top: 4px; overflow: hidden; }
+    .stat-mini-fill { height: 100%; background: linear-gradient(90deg, var(--city-sky), var(--fc-volt)); }
+
+    /* DYNAMIC OVR BREAKDOWN */
+    .dyn-box {
+      background: rgba(6, 10, 19, 0.82);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .dyn-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.69rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--city-sky-bright);
+    }
+
+    .dyn-pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .pillar-chip { background: rgba(255,255,255,0.035); border: 1px solid var(--border); border-radius: 7px; padding: 6px 4px; text-align: center; }
+    .pillar-chip small { display: block; font-size: 0.57rem; color: var(--text-muted); text-transform: uppercase; font-weight: 800; }
+    .pillar-chip strong { font-family: var(--font-display); font-size: 1rem; font-weight: 700; }
+
+    .dyn-tester-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .mini-select-wrap label { display: block; font-size: 0.58rem; color: var(--text-muted); text-transform: uppercase; font-weight: 800; margin-bottom: 3px; }
+    .mini-select { width: 100%; min-height: 34px; background: #0c1425; border: 1px solid var(--border); color: var(--text-primary); font-size: 0.7rem; font-weight: 700; padding: 4px 5px; border-radius: 6px; }
+
+    /* PLAYER ACTIONS */
+    .actions-section-title {
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--fc-volt);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+
+    .action-btn {
+      min-height: 42px;
+      background: rgba(18, 28, 48, 0.94);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .action-btn:hover { border-color: var(--fc-volt); background: rgba(0, 255, 135, 0.12); }
+    .action-btn.primary { grid-column: 1 / -1; background: linear-gradient(135deg, rgba(0, 255, 135, 0.22), rgba(0, 216, 255, 0.15)); border-color: rgba(0, 255, 135, 0.55); color: var(--fc-volt); }
+    .action-btn.danger { border-color: rgba(255, 75, 106, 0.38); color: #ff8ea0; }
+    .action-btn.danger:hover { border-color: var(--danger); background: var(--danger-dim); color: #fff; }
+    .action-btn.purple { grid-column: 1 / -1; border-color: rgba(185, 142, 255, 0.5); background: var(--purple-dim); color: var(--purple); }
+    .action-btn.active-state { border-color: var(--gold); background: var(--gold-dim); color: var(--gold); }
+
+    .inspector-rows { display: flex; flex-direction: column; gap: 7px; font-size: 0.76rem; }
+    .insp-row { display: flex; justify-content: space-between; align-items: center; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .insp-row span { color: var(--text-muted); font-weight: 600; }
+    .insp-row strong { color: var(--text-primary); font-weight: 800; text-align: right; }
+
+    .playstyle-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+    .ps-chip { font-size: 0.65rem; font-weight: 800; padding: 4px 8px; border-radius: 5px; background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(246, 201, 83, 0.42); }
+
+    /* ACTION MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 10, 0.8);
+      backdrop-filter: blur(10px);
+      z-index: 900;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open { display: flex; animation: fadeSlide 0.16s ease; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 500px;
+      background: linear-gradient(165deg, #132038 0%, #090f1c 100%);
+      border: 1px solid var(--border-hi);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.78);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .modal-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    .modal-head h3 { font-family: var(--font-display); font-size: 1.18rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: var(--fc-volt); }
+    .close-modal { background: transparent; border: 1px solid var(--border); color: var(--text-secondary); width: 36px; height: 36px; border-radius: 8px; cursor: pointer; font-size: 1.1rem; font-weight: 800; }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-secondary); font-weight: 800; }
+    .modal-note { background: rgba(108, 171, 221, 0.12); border: 1px solid rgba(108, 171, 221, 0.35); border-radius: 9px; padding: 11px 13px; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.46; }
+    .modal-feedback { border-radius: 8px; padding: 10px 12px; font-size: 0.8rem; font-weight: 700; display: none; }
+    .modal-feedback.ok { display: block; background: var(--fc-volt-dim); color: var(--fc-volt); border: 1px solid rgba(0,255,135,0.4); }
+    .modal-feedback.warn { display: block; background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(246,201,83,0.4); }
+    .modal-feedback.err { display: block; background: var(--danger-dim); color: var(--danger); border: 1px solid rgba(255,75,106,0.4); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 4px; }
+
+    .btn-fc {
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 8px;
+      font-family: var(--font-display);
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-fc.confirm { background: linear-gradient(135deg, var(--fc-volt), var(--fc-cyan)); color: #04090e; }
+    .btn-fc.cancel { background: rgba(255, 255, 255, 0.07); color: var(--text-secondary); border: 1px solid var(--border); }
+    .btn-fc.danger { background: var(--danger); color: #fff; }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 26px;
+      right: 24px;
+      z-index: 1200;
+      background: rgba(9, 16, 29, 0.97);
+      border: 1px solid var(--fc-volt);
+      border-left: 4px solid var(--fc-volt);
+      color: #fff;
+      padding: 13px 18px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .empty-tab { text-align: center; padding: 90px 20px; color: var(--text-muted); }
+    .empty-tab h2 { font-family: var(--font-display); font-size: 1.8rem; color: var(--text-primary); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
+
+    /* ============================================================
+       IPAD & MOBILE RESPONSIVE BREAKPOINTS
+       ============================================================ */
+    @media (max-width: 1240px) {
+      .squad-layout { grid-template-columns: 1fr; }
+
+      /* Transform Inspector into an iPad Slide-Over Drawer */
+      .inspector-card {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(420px, 92vw);
+        max-height: 100vh;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        border-radius: 18px 0 0 18px;
+        z-index: 500;
+        transform: translateX(105%);
+        transition: transform 0.24s cubic-bezier(0.2, 0.9, 0.3, 1);
+        padding-bottom: calc(28px + var(--safe-bottom));
+      }
+
+      .inspector-card.drawer-open {
+        transform: translateX(0);
+      }
+
+      .drawer-close-bar { display: flex; }
+      .squad-summary-bar { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 1024px) {
+      nav.desktop-nav { display: none; }
+      nav.mobile-dock { display: grid; }
+      main { padding: 16px 16px calc(92px + var(--safe-bottom)); }
+      header { height: 68px; padding: 0 16px; }
+
+      .home-grid { grid-template-columns: 1fr 1fr; }
+      .events-card { grid-column: 1 / -1; grid-row: auto; }
+      .inbox-split { grid-template-columns: 1fr; }
+      .toast { bottom: calc(84px + var(--safe-bottom)); right: 16px; left: 16px; }
+    }
+
+    @media (max-width: 720px) {
+      .home-grid { grid-template-columns: 1fr; }
+      .club-hero-strip { flex-direction: column; align-items: flex-start; padding: 16px 18px; }
+      .hero-kpis { width: 100%; justify-content: space-between; }
+      .kpi-box { text-align: left; }
+      .squad-summary-bar { grid-template-columns: repeat(2, 1fr); }
+      .header-status .status-pill:first-child { display: none; }
+      .fc-triangle-badge { padding: 4px 10px; font-size: 0.95rem; }
+      .fs-header { padding: 14px 16px; }
+      .fs-body { padding: 16px; }
+      .fs-fixtures-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <header>
+    <div class="brand-club">
+      <div class="fc-triangle-badge">FC 27</div>
+      <svg class="crest-wrap" viewBox="0 0 100 100" aria-label="Manchester City Crest">
+        <defs>
+          <linearGradient id="cityGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#a5d8fa"/>
+            <stop offset="100%" stop-color="#4e94cc"/>
+          </linearGradient>
+        </defs>
+        <circle cx="50" cy="50" r="46" fill="#1c2c5b" stroke="#ffffff" stroke-width="4"/>
+        <circle cx="50" cy="50" r="37" fill="url(#cityGrad)" stroke="#1c2c5b" stroke-width="2"/>
+        <path d="M31 32 H69 V55 C69 68 50 77 50 77 C50 77 31 68 31 55 Z" fill="#1c2c5b" stroke="#ffffff" stroke-width="2.5"/>
+        <path d="M37 46 H63 L59 52 H41 Z" fill="#f6c953"/>
+        <path d="M50 35 L58 44 H42 Z" fill="#f6c953"/>
+        <path d="M36 58 L45 70 M45 58 L54 71 M54 58 L62 68" stroke="#6cabdd" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="50" cy="60" r="4.5" fill="#e11d48" stroke="#ffffff" stroke-width="1"/>
+      </svg>
+      <div class="club-meta">
+        <h1>Manchester City</h1>
+        <p>Enzo Maresca &bull; Manager</p>
+      </div>
+    </div>
+
+    <nav class="desktop-nav">
+      <button class="nav-btn active" data-tab="home">Home</button>
+      <button class="nav-btn" data-tab="squad">Squad</button>
+      <button class="nav-btn" data-tab="transfers">Transfers</button>
+      <button class="nav-btn" data-tab="academy">Academy</button>
+      <button class="nav-btn" data-tab="office">Office</button>
+      <button class="nav-btn" data-tab="settings">Settings</button>
+    </nav>
+
+    <div class="header-status">
+      <div class="status-pill">
+        <span>Season 2026/27</span>
+        <strong>AUG 1, 2026</strong>
+      </div>
+      <div class="status-pill budget">
+        <span>Transfer Budget</span>
+        <strong id="header-budget">£185,000,000</strong>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================================================================
+         HOME TAB (ALL PANELS CLICKABLE TO OPEN FULLSCREEN)
+         ================================================================ -->
+    <section id="home" class="tab-section active">
+      <div class="club-hero-strip">
+        <div class="hero-left">
+          <h2>Etihad Stadium — Manager Central Hub</h2>
+          <p>Tap any dashboard panel below to inspect it fullscreen &bull; 54 Real 2026/27 Fixtures Imported</p>
+          <div class="hero-badges">
+            <span class="boost-pill" id="home-mgr-boost">&#9889; New Manager Boost (+1 Dynamic OVR)</span>
+            <span class="season-pill">PL &bull; UCL &bull; FA Cup &bull; Carabao Cup &bull; Shield &bull; Friendlies</span>
+          </div>
+        </div>
+        <div class="hero-kpis">
+          <div class="kpi-box">
+            <small>First Team</small>
+            <strong id="kpi-first-team">26</strong>
+          </div>
+          <div class="kpi-box">
+            <small>Loaned Out</small>
+            <strong id="kpi-loaned">21</strong>
+          </div>
+          <div class="kpi-box">
+            <small>Best XI Base / Dyn</small>
+            <strong class="accent" id="kpi-avg-ovr">86 / 88</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-grid">
+
+        <!-- PANEL 1: UPCOMING EVENTS & REAL 2026-27 FIXTURES -->
+        <div class="card events-card clickable-panel" onclick="openFullscreen('fixtures')">
+          <div class="card-header">
+            <span class="card-title">Upcoming Events &amp; Fixtures</span>
+            <div class="card-header-right">
+              <span class="card-tag">54 Matches</span>
+              <span class="expand-pill">&#8599; Fullscreen</span>
+            </div>
+          </div>
+
+          <!-- Next Match Hero -->
+          <div id="home-next-match"></div>
+
+          <!-- Upcoming 5 Fixtures Preview -->
+          <div style="font-size:0.68rem; font-weight:800; text-transform:uppercase; letter-spacing:0.9px; color:var(--text-muted); margin-top:2px;">
+            Next On Schedule (Tap Panel For All 54 Season Fixtures)
+          </div>
+          <div class="upcoming-mini-list" id="home-upcoming-list"></div>
+        </div>
+
+        <!-- PANEL 2: PLAYER MESSAGES -->
+        <div class="card clickable-panel" onclick="openFullscreen('messages')">
+          <div class="card-header">
+            <span class="card-title">Player Messages</span>
+            <div class="card-header-right">
+              <span class="card-tag" id="msg-count-tag">3 Unread</span>
+              <span class="expand-pill">&#8599; Open</span>
+            </div>
+          </div>
+          <div class="msg-list" id="home-msg-list"></div>
+        </div>
+
+        <!-- PANEL 3: NEWS & SOCIAL FEED -->
+        <div class="card clickable-panel" onclick="openFullscreen('news')">
+          <div class="card-header">
+            <span class="card-title">News &amp; Social Feed</span>
+            <div class="card-header-right">
+              <span class="card-tag">FC 27 Live</span>
+              <span class="expand-pill">&#8599; Open</span>
+            </div>
+          </div>
+          <div class="news-list" id="home-news-list"></div>
+        </div>
+
+        <!-- PANEL 4: PREMIER LEAGUE STANDINGS -->
+        <div class="card clickable-panel" onclick="openFullscreen('standings')">
+          <div class="card-header">
+            <span class="card-title">Premier League Standings</span>
+            <div class="card-header-right">
+              <span class="card-tag">20 Clubs</span>
+              <span class="expand-pill">&#8599; Full Table</span>
+            </div>
+          </div>
+          <table class="mini-table">
+            <thead>
+              <tr><th>#</th><th>Club</th><th>P</th><th>GD</th><th>PTS</th></tr>
+            </thead>
+            <tbody id="home-standings-mini"></tbody>
+          </table>
+        </div>
+
+        <!-- PANEL 5: MANAGER RATING & BOARD CONFIDENCE -->
+        <div class="card clickable-panel" onclick="openFullscreen('board')">
+          <div class="card-header">
+            <span class="card-title">Manager Rating</span>
+            <div class="card-header-right">
+              <span class="card-tag">Board Hub</span>
+              <span class="expand-pill">&#8599; Objectives</span>
+            </div>
+          </div>
+          <div class="rating-bar-wrap">
+            <div class="rating-score">84</div>
+            <div class="bar-track"><div class="bar-fill"></div></div>
+          </div>
+          <p class="news-body">Critical Objectives: Win the Premier League title, reach the UEFA Champions League Semi-Finals, and manage Match Fitness across 54+ fixtures.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SQUAD TAB
+         ================================================================ -->
+    <section id="squad" class="tab-section">
+      <div class="squad-summary-bar">
+        <div class="summary-tile sky">
+          <span>First Team Squad</span>
+          <strong id="sum-first">26 Players</strong>
+        </div>
+        <div class="summary-tile purple">
+          <span>Loaned Out</span>
+          <strong id="sum-loan">21 Players</strong>
+        </div>
+        <div class="summary-tile volt">
+          <span>Club Value (xTV)</span>
+          <strong id="sum-xtv">£0M</strong>
+        </div>
+        <div class="summary-tile">
+          <span>Weekly Wage Bill</span>
+          <strong id="sum-wages">£0K</strong>
+        </div>
+        <div class="summary-tile gold">
+          <span>Contracts Ending 2027</span>
+          <strong id="sum-expiring">0 Players</strong>
+        </div>
+      </div>
+
+      <div class="squad-controls">
+        <div class="filter-pills">
+          <button class="filter-btn active" data-filter="FIRST" id="btn-f-first">First Team</button>
+          <button class="filter-btn" data-filter="GK">GK</button>
+          <button class="filter-btn" data-filter="DEF">DEF</button>
+          <button class="filter-btn" data-filter="MID">MID</button>
+          <button class="filter-btn" data-filter="FWD">FWD</button>
+          <button class="filter-btn loan-filter" data-filter="LOAN" id="btn-f-loan">Loaned Out</button>
+          <button class="filter-btn" data-filter="ALL" id="btn-f-all">All Club</button>
+        </div>
+
+        <div class="search-sort">
+          <button class="toggle-boost-btn" id="toggle-mgr-boost">New Mgr Boost: ON (+1)</button>
+          <input type="text" id="player-search" class="fc-input" placeholder="Search player, club, pos..." />
+          <select id="player-sort" class="fc-select">
+            <option value="dyn">Sort: Dynamic OVR</option>
+            <option value="ovr">Sort: Base OVR</option>
+            <option value="pot">Sort: Potential</option>
+            <option value="xtv">Sort: xTV Value</option>
+            <option value="wage">Sort: Weekly Wage</option>
+            <option value="num">Sort: Kit Number</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="squad-layout">
+        <div class="card" style="padding: 14px;">
+          <div class="card-header" style="padding: 0 6px 12px;">
+            <span class="card-title">FC 27 Squad Hub — Tap Any Player For Card &amp; Actions</span>
+            <span class="card-tag" id="table-count-tag">26 Shown</span>
+          </div>
+
+          <div class="table-scroll">
+            <table class="squad-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Pos</th>
+                  <th>Player &amp; Status</th>
+                  <th>Age</th>
+                  <th>Dyn / Base</th>
+                  <th>POT</th>
+                  <th>PAC</th>
+                  <th>SHO</th>
+                  <th>PAS</th>
+                  <th>DRI</th>
+                  <th>DEF</th>
+                  <th>PHY</th>
+                  <th>Morale</th>
+                  <th>Form</th>
+                  <th>Match Fit</th>
+                  <th>Role</th>
+                  <th>Wage</th>
+                  <th>Contract</th>
+                </tr>
+              </thead>
+              <tbody id="squad-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- BACKDROP FOR IPAD SLIDE-OVER DRAWER -->
+        <div class="drawer-backdrop" id="drawer-backdrop" onclick="closeInspectorDrawer()"></div>
+
+        <!-- FC 27 HOLOGRAPHIC INSPECTOR + ACTIONS -->
+        <aside class="inspector-card" id="player-inspector"></aside>
+      </div>
+    </section>
+
+    <!-- PLACEHOLDER TABS -->
+    <section id="transfers" class="tab-section">
+      <div class="card empty-tab">
+        <h2>Transfers</h2>
+        <p>TransferRoom xTV market, multi-stage negotiations, and shortlist will be built when requested.</p>
+      </div>
+    </section>
+
+    <section id="academy" class="tab-section">
+      <div class="card empty-tab">
+        <h2>Youth Academy</h2>
+        <p>Youth Scouts, Academy prospects, and promotion tools will be built when requested.</p>
+      </div>
+    </section>
+
+    <section id="office" class="tab-section">
+      <div class="card empty-tab">
+        <h2>Office</h2>
+        <p>Board Objectives, Finances, and 12-Coach Staff Hub will be built when requested.</p>
+      </div>
+    </section>
+
+    <section id="settings" class="tab-section">
+      <div class="card empty-tab">
+        <h2>Settings</h2>
+        <p>Simulation difficulty, match speed, and career save controls will be built when requested.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- IPAD / MOBILE BOTTOM DOCK NAVIGATION -->
+  <nav class="mobile-dock" aria-label="Primary Navigation">
+    <button class="dock-btn active" data-tab="home">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>
+      Home
+    </button>
+    <button class="dock-btn" data-tab="squad">
+      <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Squad
+    </button>
+    <button class="dock-btn" data-tab="transfers">
+      <svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+      Transfers
+    </button>
+    <button class="dock-btn" data-tab="academy">
+      <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      Academy
+    </button>
+    <button class="dock-btn" data-tab="office">
+      <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+      Office
+    </button>
+    <button class="dock-btn" data-tab="settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Settings
+    </button>
+  </nav>
+
+  <!-- FULLSCREEN PANEL OVERLAY -->
+  <div class="fs-overlay" id="fs-overlay">
+    <div class="fs-header">
+      <div class="fs-title-wrap">
+        <span class="fc-triangle-badge" style="font-size:0.85rem; padding:4px 10px;">FC 27</span>
+        <h2 id="fs-title">Panel View</h2>
+      </div>
+      <button class="fs-close-btn" onclick="closeFullscreen()">&times; Close Fullscreen</button>
+    </div>
+    <div class="fs-body" id="fs-body"></div>
+  </div>
+
+  <!-- FC 27 PLAYER ACTION MODAL -->
+  <div class="modal-backdrop" id="action-modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modal-title">Player Action</h3>
+        <button class="close-modal" id="close-modal-btn">&times;</button>
+      </div>
+      <div id="modal-body"></div>
+      <div class="modal-feedback" id="modal-feedback"></div>
+      <div class="modal-actions" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // CLUB STATE
+    // =========================================================================
+    let transferBudget = 185000000;
+    let newManagerBoostActive = true;
+
+    // =========================================================================
+    // COMPLETE REAL 2026-27 MANCHESTER CITY FIXTURES (54 SCHEDULED MATCHES)
+    // =========================================================================
+    const fixtures2627 = [
+      // PRE-SEASON CLUB FRIENDLIES (3)
+      { date: "2026-08-01", comp: "Club Friendly", code: "FR", round: "Pre-Season Tour", home: "Manchester City", away: "Inter Milan", ha: "N", venue: "Pre-Season Showcase", oppColor: "#1d4ed8", oppShort: "INT" },
+      { date: "2026-08-05", comp: "Club Friendly", code: "FR", round: "Pre-Season Tour", home: "Team K League", away: "Manchester City", ha: "A", venue: "Seoul World Cup Stadium", oppColor: "#dc2626", oppShort: "TKL" },
+      { date: "2026-08-09", comp: "Club Friendly", code: "FR", round: "Pre-Season Tour", home: "Manchester City", away: "Atlético Madrid", ha: "N", venue: "Pre-Season Showcase", oppColor: "#b91c1c", oppShort: "ATM" },
+
+      // FA COMMUNITY SHIELD (1)
+      { date: "2026-08-16", comp: "Community Shield", code: "CS", round: "Final", home: "Arsenal", away: "Manchester City", ha: "N", venue: "Principality Stadium, Cardiff", oppColor: "#ef4444", oppShort: "ARS" },
+
+      // AUGUST – SEPTEMBER 2026
+      { date: "2026-08-23", comp: "Premier League", code: "PL", round: "MD 1", home: "Manchester City", away: "AFC Bournemouth", ha: "H", venue: "Etihad Stadium", oppColor: "#b91c1c", oppShort: "BOU" },
+      { date: "2026-08-28", comp: "Premier League", code: "PL", round: "MD 2", home: "Crystal Palace", away: "Manchester City", ha: "A", venue: "Selhurst Park", oppColor: "#1d4ed8", oppShort: "CRY" },
+      { date: "2026-09-05", comp: "Premier League", code: "PL", round: "MD 3", home: "Manchester City", away: "Coventry City", ha: "H", venue: "Etihad Stadium", oppColor: "#0284c7", oppShort: "COV" },
+      { date: "2026-09-08", comp: "UEFA Champions League", code: "UCL", round: "League Phase MD 1", home: "FC Porto", away: "Manchester City", ha: "A", venue: "Estádio do Dragão, Porto", oppColor: "#1d4ed8", oppShort: "POR" },
+      { date: "2026-09-13", comp: "Premier League", code: "PL", round: "MD 4", home: "Manchester United", away: "Manchester City", ha: "A", venue: "Old Trafford", oppColor: "#dc2626", oppShort: "MUN" },
+      { date: "2026-09-17", comp: "Carabao Cup", code: "EFL", round: "Third Round", home: "Manchester City", away: "Norwich City", ha: "H", venue: "Etihad Stadium", oppColor: "#ca8a04", oppShort: "NOR" },
+      { date: "2026-09-20", comp: "Premier League", code: "PL", round: "MD 5", home: "Manchester City", away: "Sunderland", ha: "H", venue: "Etihad Stadium", oppColor: "#dc2626", oppShort: "SUN" },
+
+      // OCTOBER 2026
+      { date: "2026-10-11", comp: "Premier League", code: "PL", round: "MD 6", home: "Liverpool", away: "Manchester City", ha: "A", venue: "Anfield", oppColor: "#b91c1c", oppShort: "LIV" },
+      { date: "2026-10-14", comp: "UEFA Champions League", code: "UCL", round: "League Phase MD 2", home: "Manchester City", away: "Paris Saint-Germain", ha: "H", venue: "Etihad Stadium", oppColor: "#1e3a8a", oppShort: "PSG" },
+      { date: "2026-10-17", comp: "Premier League", code: "PL", round: "MD 7", home: "Manchester City", away: "Ipswich Town", ha: "H", venue: "Etihad Stadium", oppColor: "#2563eb", oppShort: "IPS" },
+      { date: "2026-10-20", comp: "UEFA Champions League", code: "UCL", round: "League Phase MD 3", home: "Manchester City", away: "AEK Athens", ha: "H", venue: "Etihad Stadium", oppColor: "#eab308", oppShort: "AEK" },
+      { date: "2026-10-24", comp: "Premier League", code: "PL", round: "MD 8", home: "Aston Villa", away: "Manchester City", ha: "A", venue: "Villa Park", oppColor: "#7f1d1d", oppShort: "AVL" },
+      { date: "2026-10-28", comp: "Carabao Cup", code: "EFL", round: "Fourth Round", home: "Manchester City", away: "Brighton & Hove Albion", ha: "H", venue: "Etihad Stadium", oppColor: "#2563eb", oppShort: "BHA" },
+      { date: "2026-10-31", comp: "Premier League", code: "PL", round: "MD 9", home: "Manchester City", away: "Brighton & Hove Albion", ha: "H", venue: "Etihad Stadium", oppColor: "#2563eb", oppShort: "BHA" },
+
+      // NOVEMBER 2026
+      { date: "2026-11-04", comp: "UEFA Champions League", code: "UCL", round: "League Phase MD 4", home: "RB Leipzig", away: "Manchester City", ha: "A", venue: "Red Bull Arena, Leipzig", oppColor: "#e11d48", oppShort: "RBL" },
+      { date: "2026-11-07", comp: "Premier League", code: "PL", round: "MD 10", home: "Nottingham Forest", away: "Manchester City", ha: "A", venue: "City Ground", oppColor: "#dc2626", oppShort: "NFO" },
+      { date: "2026-11-21", comp: "Premier League", code: "PL", round: "MD 11", home: "Manchester City", away: "Fulham", ha: "H", venue: "Etihad Stadium", oppColor: "#475569", oppShort: "FUL" },
+      { date: "2026-11-24", comp: "UEFA Champions League", code: "UCL", round: "League Phase MD 5", home: "Manchester City", away: "SSC Napoli", ha: "H", venue: "Etihad Stadium", oppColor: "#0284c7", oppShort: "NAP" },
+      { date: "2026-11-29", comp: "Premier League", code: "PL", round: "MD 12", home: "Arsenal", away: "Manchester City", ha: "A", venue: "Emirates Stadium", oppColor: "#ef4444", oppShort: "ARS" },
+
+      // DECEMBER 2026
+      { date: "2026-12-02", comp: "Premier League", code: "PL", round: "MD 13", home: "Manchester City", away: "Leeds United", ha: "H", venue: "Etihad Stadium", oppColor: "#eab308", oppShort: "LEE" },
+      { date: "2026-12-05", comp: "Premier League", code: "PL", round: "MD 14", home: "Brentford", away: "Manchester City", ha: "A", venue: "Gtech Community Stadium", oppColor: "#dc2626", oppShort: "BRE" },
+      { date: "2026-12-08", comp: "UEFA Champions League", code: "UCL", round: "League Phase MD 6", home: "FC Barcelona", away: "Manchester City", ha: "A", venue: "Spotify Camp Nou, Barcelona", oppColor: "#991b1b", oppShort: "BAR" },
+      { date: "2026-12-12", comp: "Premier League", code: "PL", round: "MD 15", home: "Manchester City", away: "Chelsea", ha: "H", venue: "Etihad Stadium", oppColor: "#1d4ed8", oppShort: "CHE" },
+      { date: "2026-12-15", comp: "Carabao Cup", code: "EFL", round: "Quarter-Final", home: "Manchester City", away: "Bradford City", ha: "H", venue: "Etihad Stadium", oppColor: "#9a3412", oppShort: "BRA" },
+      { date: "2026-12-19", comp: "Premier League", code: "PL", round: "MD 16", home: "Manchester City", away: "Hull City", ha: "H", venue: "Etihad Stadium", oppColor: "#d97706", oppShort: "HUL" },
+      { date: "2026-12-26", comp: "Premier League", code: "PL", round: "MD 17", home: "Newcastle United", away: "Manchester City", ha: "A", venue: "St. James' Park", oppColor: "#334155", oppShort: "NEW" },
+      { date: "2026-12-29", comp: "Premier League", code: "PL", round: "MD 18", home: "Everton", away: "Manchester City", ha: "A", venue: "Hill Dickinson Stadium", oppColor: "#1d4ed8", oppShort: "EVE" },
+
+      // JANUARY 2027
+      { date: "2027-01-03", comp: "Premier League", code: "PL", round: "MD 19", home: "Manchester City", away: "Tottenham Hotspur", ha: "H", venue: "Etihad Stadium", oppColor: "#334155", oppShort: "TOT" },
+      { date: "2027-01-06", comp: "Premier League", code: "PL", round: "MD 20", home: "Leeds United", away: "Manchester City", ha: "A", venue: "Elland Road", oppColor: "#eab308", oppShort: "LEE" },
+      { date: "2027-01-09", comp: "FA Cup", code: "FA", round: "Third Round", home: "Exeter City", away: "Manchester City", ha: "A", venue: "St James Park, Exeter", oppColor: "#b91c1c", oppShort: "EXE" },
+      { date: "2027-01-16", comp: "Premier League", code: "PL", round: "MD 21", home: "Manchester City", away: "Nottingham Forest", ha: "H", venue: "Etihad Stadium", oppColor: "#dc2626", oppShort: "NFO" },
+      { date: "2027-01-20", comp: "UEFA Champions League", code: "UCL", round: "League Phase MD 7", home: "RC Lens", away: "Manchester City", ha: "A", venue: "Stade Bollaert-Delelis, Lens", oppColor: "#ca8a04", oppShort: "LEN" },
+      { date: "2027-01-23", comp: "Premier League", code: "PL", round: "MD 22", home: "Brighton & Hove Albion", away: "Manchester City", ha: "A", venue: "American Express Stadium", oppColor: "#2563eb", oppShort: "BHA" },
+      { date: "2027-01-27", comp: "UEFA Champions League", code: "UCL", round: "League Phase MD 8", home: "Manchester City", away: "Sporting CP", ha: "H", venue: "Etihad Stadium", oppColor: "#15803d", oppShort: "SCP" },
+      { date: "2027-01-31", comp: "Premier League", code: "PL", round: "MD 23", home: "Manchester City", away: "Arsenal", ha: "H", venue: "Etihad Stadium", oppColor: "#ef4444", oppShort: "ARS" },
+
+      // FEBRUARY 2027
+      { date: "2027-02-06", comp: "Premier League", code: "PL", round: "MD 24", home: "Fulham", away: "Manchester City", ha: "A", venue: "Craven Cottage", oppColor: "#475569", oppShort: "FUL" },
+      { date: "2027-02-10", comp: "Premier League", code: "PL", round: "MD 25", home: "Tottenham Hotspur", away: "Manchester City", ha: "A", venue: "Tottenham Hotspur Stadium", oppColor: "#334155", oppShort: "TOT" },
+      { date: "2027-02-20", comp: "Premier League", code: "PL", round: "MD 26", home: "Manchester City", away: "Newcastle United", ha: "H", venue: "Etihad Stadium", oppColor: "#334155", oppShort: "NEW" },
+      { date: "2027-02-27", comp: "Premier League", code: "PL", round: "MD 27", home: "Hull City", away: "Manchester City", ha: "A", venue: "MKM Stadium", oppColor: "#d97706", oppShort: "HUL" },
+
+      // MARCH 2027
+      { date: "2027-03-03", comp: "Premier League", code: "PL", round: "MD 28", home: "Manchester City", away: "Everton", ha: "H", venue: "Etihad Stadium", oppColor: "#1d4ed8", oppShort: "EVE" },
+      { date: "2027-03-13", comp: "Premier League", code: "PL", round: "MD 29", home: "Coventry City", away: "Manchester City", ha: "A", venue: "CBS Arena", oppColor: "#0284c7", oppShort: "COV" },
+      { date: "2027-03-20", comp: "Premier League", code: "PL", round: "MD 30", home: "Manchester City", away: "Manchester United", ha: "H", venue: "Etihad Stadium", oppColor: "#dc2626", oppShort: "MUN" },
+
+      // APRIL 2027
+      { date: "2027-04-10", comp: "Premier League", code: "PL", round: "MD 31", home: "AFC Bournemouth", away: "Manchester City", ha: "A", venue: "Vitality Stadium", oppColor: "#b91c1c", oppShort: "BOU" },
+      { date: "2027-04-17", comp: "Premier League", code: "PL", round: "MD 32", home: "Manchester City", away: "Crystal Palace", ha: "H", venue: "Etihad Stadium", oppColor: "#1d4ed8", oppShort: "CRY" },
+      { date: "2027-04-24", comp: "Premier League", code: "PL", round: "MD 33", home: "Chelsea", away: "Manchester City", ha: "A", venue: "Stamford Bridge", oppColor: "#1d4ed8", oppShort: "CHE" },
+
+      // MAY 2027
+      { date: "2027-05-01", comp: "Premier League", code: "PL", round: "MD 34", home: "Manchester City", away: "Brentford", ha: "H", venue: "Etihad Stadium", oppColor: "#dc2626", oppShort: "BRE" },
+      { date: "2027-05-08", comp: "Premier League", code: "PL", round: "MD 35", home: "Manchester City", away: "Liverpool", ha: "H", venue: "Etihad Stadium", oppColor: "#b91c1c", oppShort: "LIV" },
+      { date: "2027-05-15", comp: "Premier League", code: "PL", round: "MD 36", home: "Ipswich Town", away: "Manchester City", ha: "A", venue: "Portman Road", oppColor: "#2563eb", oppShort: "IPS" },
+      { date: "2027-05-23", comp: "Premier League", code: "PL", round: "MD 37", home: "Manchester City", away: "Aston Villa", ha: "H", venue: "Etihad Stadium", oppColor: "#7f1d1d", oppShort: "AVL" },
+      { date: "2027-05-30", comp: "Premier League", code: "PL", round: "MD 38", home: "Sunderland", away: "Manchester City", ha: "A", venue: "Stadium of Light", oppColor: "#dc2626", oppShort: "SUN" }
+    ];
+
+    // ALL 20 REAL 2026-27 PREMIER LEAGUE CLUBS (START OF SEASON)
+    const plClubs2627 = [
+      "AFC Bournemouth", "Arsenal", "Aston Villa", "Brentford", "Brighton & Hove Albion",
+      "Chelsea", "Coventry City", "Crystal Palace", "Everton", "Fulham",
+      "Hull City", "Ipswich Town", "Leeds United", "Liverpool", "Manchester City",
+      "Manchester United", "Newcastle United", "Nottingham Forest", "Sunderland", "Tottenham Hotspur"
+    ].map(name => ({ name, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 }));
+
+    // PLAYER MESSAGES DATA (INTERACTIVE INBOX)
+    const messagesData = [
+      {
+        id: "m1", playerId: "dias", sender: "Rúben Dias", role: "Captain", time: "Today", unread: true, replied: false,
+        preview: "Welcome to the Etihad, Boss. The dressing room is focused and ready to chase every trophy this year.",
+        body: "Welcome to Manchester City, Boss. We know the expectations are massive across the Premier League, Champions League, and domestic cups. The senior leaders are right behind your philosophy—let us know how you want us to set the tone in pre-season against Inter."
+      },
+      {
+        id: "m2", playerId: "enzo", sender: "Enzo Fernández", role: "New Signing", time: "Today", unread: true, replied: false,
+        preview: "Great to work with you again, Mister. Excited to anchor this midfield with Elliot and Phil.",
+        body: "Mister! Reuniting with you here at the Etihad feels special. I've been studying our midfield spacing with Elliot Anderson and Ayyoub Bouaddi in training. Ready to dictate tempo from day one."
+      },
+      {
+        id: "m3", playerId: "haaland", sender: "Erling Haaland", role: "Vice-Captain", time: "Yesterday", unread: true, replied: false,
+        preview: "Match fitness feels sharp after pre-season. Feed me service from Cherki and Doku and I'll handle the rest.",
+        body: "Boss, legs feel fresh and Match Fitness is already at Peak. With Rayan Cherki, Antoine Semenyo, and Jérémy Doku supplying crosses and through-balls, I'm aiming to break my own Golden Boot record this season."
+      },
+      {
+        id: "m4", playerId: "kovacic", sender: "Mateo Kovačić", role: "Rotation • Expiring 2027", time: "2d ago", unread: false, replied: false,
+        preview: "My contract enters its final year this season. Would appreciate a quick chat about my role when you have time.",
+        body: "Hi Boss, just wanted to flag that my current deal expires in June 2027. I'm happy to mentor the younger midfielders like Bouaddi, and I'd love clarity on whether we'll discuss a contract extension soon."
+      }
+    ];
+
+    // NEWS FEED DATA
+    const newsData = [
+      {
+        source: "Premier League Official", tag: "Headline", time: "1h ago",
+        headline: "Enzo Maresca Leads New-Look Manchester City Into 2026/27",
+        body: "With Enzo Fernández, Elliot Anderson, Iliman Ndiaye, and Ayyoub Bouaddi arriving at the Etihad, City begin pre-season against Inter Milan before facing Arsenal in the FA Community Shield at Principality Stadium."
+      },
+      {
+        source: "UEFA Champions League", tag: "Draw", time: "3h ago",
+        headline: "Blockbuster Champions League League Phase Awaits City",
+        body: "Manchester City's 8-match League Phase features home clashes with Paris Saint-Germain, SSC Napoli, AEK Athens, and Sporting CP, alongside away trips to FC Barcelona, FC Porto, RB Leipzig, and RC Lens."
+      },
+      {
+        source: "TransferRoom xTV Watch", tag: "Loans", time: "5h ago",
+        headline: "City Loan Army Spread Across Europe & EFL",
+        body: "21 Manchester City players—including Omar Marmoush (Tottenham), Jack Grealish (Everton), Claudio Echeverri (Benfica), and Mathys Detourbet (AS Monaco)—head out for 2026/27 loan spells."
+      },
+      {
+        source: "Domestic Cups", tag: "Schedule", time: "1d ago",
+        headline: "Carabao Cup & FA Cup Dates Confirmed",
+        body: "City open their Carabao Cup defense at home to Norwich City in Round 3, while January brings a Third Round FA Cup visit to Exeter City."
+      }
+    ];
+
+    // =========================================================================
+    // VERIFIED EA FC 27 MANCHESTER CITY 2026-27 SQUAD DATA (47 PLAYERS)
+    // =========================================================================
+    const players = [
+      // GOALKEEPERS
+      { id: "donnarumma", num: 1, name: "Gianluigi Donnarumma", nat: "Italy", pos: "GK", altPos: [], group: "GK", age: 27, ovr: 88, pot: 89, stats: [90, 85, 75, 90, 54, 87], sm: 1, wf: 3, morale: "Very Happy", form: "Excellent", matchFit: "Peak", rank: "Crucial", growth: "Peak Prime", xtv: 66, wage: 135, contract: 2030, captain: "VC", isNew: false, loanClub: null, devPlan: "Sweeper Keeper (Balanced)", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Footwork+", "Cross Claimer", "Far Reach"] },
+      { id: "rulli", num: 28, name: "Gerónimo Rulli", nat: "Argentina", pos: "GK", altPos: [], group: "GK", age: 34, ovr: 80, pot: 83, stats: [81, 78, 79, 82, 52, 79], sm: 1, wf: 3, morale: "Happy", form: "Good", matchFit: "Match Ready", rank: "Rotation", growth: "Veteran", xtv: 6.8, wage: 75, contract: 2028, captain: null, isNew: true, loanClub: null, devPlan: "Shot Stopper", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Rush Out", "Sweeper Keeper"] },
+      { id: "bettinelli", num: 13, name: "Marcus Bettinelli", nat: "England", pos: "GK", altPos: [], group: "GK", age: 34, ovr: 72, pot: 72, stats: [72, 71, 69, 73, 44, 72], sm: 1, wf: 2, morale: "Content", form: "Okay", matchFit: "Match Ready", rank: "Sporadic", growth: "Veteran", xtv: 0.9, wage: 35, contract: 2027, captain: null, isNew: false, loanClub: null, devPlan: "Balanced", energyPlan: "Energy Focused", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Long Throw"] },
+
+      // DEFENDERS
+      { id: "dias", num: 3, name: "Rúben Dias", nat: "Portugal", pos: "CB", altPos: [], group: "DEF", age: 29, ovr: 86, pot: 89, stats: [66, 41, 71, 69, 87, 86], sm: 2, wf: 4, morale: "Very Happy", form: "Good", matchFit: "Peak", rank: "Crucial", growth: "Peak Prime", xtv: 61, wage: 190, contract: 2029, captain: "C", isNew: false, loanClub: null, devPlan: "Ball-Playing Defender", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Bruiser+", "Block", "Leadership", "Intercept"] },
+      { id: "gvardiol", num: 24, name: "Joško Gvardiol", nat: "Croatia", pos: "CB", altPos: ["LB"], group: "DEF", age: 24, ovr: 85, pot: 88, stats: [78, 70, 76, 77, 85, 82], sm: 3, wf: 5, morale: "Happy", form: "Good", matchFit: "Peak", rank: "Crucial", growth: "World Class", xtv: 56, wage: 145, contract: 2031, captain: null, isNew: false, loanClub: null, devPlan: "Stopper / Wide Back", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Block+", "Jockey", "Aerial Fortress"] },
+      { id: "guehi", num: 6, name: "Marc Guéhi", nat: "England", pos: "CB", altPos: [], group: "DEF", age: 25, ovr: 85, pot: 86, stats: [69, 46, 70, 72, 85, 82], sm: 2, wf: 5, morale: "Very Happy", form: "Excellent", matchFit: "Peak", rank: "Crucial", growth: "Peak Prime", xtv: 48, wage: 160, contract: 2031, captain: "VC", isNew: false, loanClub: null, devPlan: "Ball-Playing Defender", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Anticipate+", "Slide Tackle", "Composed"] },
+      { id: "oreilly", num: 33, name: "Nico O'Reilly", nat: "England", pos: "LB", altPos: ["CM", "LM", "CDM"], group: "DEF", age: 21, ovr: 83, pot: 87, stats: [82, 74, 81, 82, 79, 82], sm: 3, wf: 2, morale: "Very Happy", form: "Excellent", matchFit: "Peak", rank: "Important", growth: "Breakout Star", xtv: 42, wage: 100, contract: 2030, captain: null, isNew: false, loanClub: null, devPlan: "Falseback (Balanced)", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Technical", "Intercept", "Whipped Pass"] },
+      { id: "nunes", num: 27, name: "Matheus Nunes", nat: "Portugal", pos: "RB", altPos: ["CM", "RM"], group: "DEF", age: 27, ovr: 83, pot: 84, stats: [86, 72, 80, 83, 77, 81], sm: 3, wf: 3, morale: "Happy", form: "Good", matchFit: "Sharp", rank: "Important", growth: "Peak Prime", xtv: 32, wage: 140, contract: 2028, captain: null, isNew: false, loanClub: null, devPlan: "Attacking Wingback", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Rapid", "Relentless", "Press Proven"] },
+      { id: "khusanov", num: 45, name: "Abdukodir Khusanov", nat: "Uzbekistan", pos: "CB", altPos: ["RB"], group: "DEF", age: 22, ovr: 82, pot: 87, stats: [84, 42, 68, 69, 82, 83], sm: 2, wf: 3, morale: "Happy", form: "Good", matchFit: "Sharp", rank: "Rotation", growth: "Wonderkid", xtv: 36, wage: 110, contract: 2031, captain: null, isNew: false, loanClub: null, devPlan: "Stopper", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Quick Step", "Slide Tackle", "Bruiser"] },
+      { id: "aitnouri", num: 21, name: "Rayan Aït-Nouri", nat: "Algeria", pos: "LB", altPos: ["LM"], group: "DEF", age: 25, ovr: 80, pot: 83, stats: [84, 67, 76, 83, 76, 73], sm: 5, wf: 3, morale: "Happy", form: "Good", matchFit: "Sharp", rank: "Rotation", growth: "Standard", xtv: 22, wage: 105, contract: 2030, captain: null, isNew: false, loanClub: null, devPlan: "Wingback (Attack)", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Technical", "Trickster", "Jockey"] },
+      { id: "lewis", num: 82, name: "Rico Lewis", nat: "England", pos: "RB", altPos: ["LB", "CM", "RM"], group: "DEF", age: 21, ovr: 77, pot: 83, stats: [77, 62, 78, 80, 74, 67], sm: 3, wf: 3, morale: "Happy", form: "Okay", matchFit: "Match Ready", rank: "Rotation", growth: "Early Peaker", xtv: 13.5, wage: 64, contract: 2030, captain: null, isNew: false, loanClub: null, devPlan: "Falseback (Defend)", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Tiki Taka", "Press Proven"] },
+      { id: "reis", num: 22, name: "Vitor Reis", nat: "Brazil", pos: "CB", altPos: [], group: "DEF", age: 20, ovr: 76, pot: 86, stats: [75, 44, 68, 69, 77, 75], sm: 2, wf: 3, morale: "Happy", form: "Good", matchFit: "Match Ready", rank: "Prospect", growth: "Wonderkid", xtv: 13, wage: 60, contract: 2029, captain: null, isNew: false, loanClub: null, devPlan: "Ball-Playing Defender", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Anticipate", "Long Ball Pass"] },
+      { id: "braithwaite", num: 61, name: "Kaden Braithwaite", nat: "England", pos: "CB", altPos: ["LB"], group: "DEF", age: 18, ovr: 65, pot: 83, stats: [71, 35, 58, 60, 66, 65], sm: 2, wf: 3, morale: "Content", form: "Okay", matchFit: "Match Ready", rank: "Prospect", growth: "Academy Graduate", xtv: 1.5, wage: 15, contract: 2030, captain: null, isNew: false, loanClub: null, devPlan: "Defender (Balanced)", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Jockey"] },
+
+      // MIDFIELDERS
+      { id: "enzo", num: 17, name: "Enzo Fernández", nat: "Argentina", pos: "CM", altPos: ["CDM", "CAM"], group: "MID", age: 25, ovr: 86, pot: 88, stats: [68, 78, 86, 83, 74, 76], sm: 3, wf: 4, morale: "Very Happy", form: "Excellent", matchFit: "Peak", rank: "Crucial", growth: "World Class", xtv: 72, wage: 180, contract: 2031, captain: null, isNew: true, loanClub: null, devPlan: "Deep-Lying Playmaker+", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Incisive Pass+", "Long Ball Pass", "Relentless", "Pinged Pass"] },
+      { id: "anderson", num: 5, name: "Elliot Anderson", nat: "England", pos: "CDM", altPos: ["CM"], group: "MID", age: 23, ovr: 85, pot: 88, stats: [75, 75, 83, 84, 81, 81], sm: 3, wf: 4, morale: "Very Happy", form: "Excellent", matchFit: "Peak", rank: "Crucial", growth: "Breakout Star", xtv: 56.5, wage: 145, contract: 2031, captain: null, isNew: true, loanClub: null, devPlan: "Holding / Box-to-Box", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Press Proven+", "Relentless", "Intercept"] },
+      { id: "foden", num: 47, name: "Phil Foden", nat: "England", pos: "CAM", altPos: ["CM", "RW", "RM"], group: "MID", age: 26, ovr: 84, pot: 88, stats: [77, 82, 82, 88, 57, 53], sm: 4, wf: 2, morale: "Happy", form: "Good", matchFit: "Sharp", rank: "Important", growth: "Peak Prime", xtv: 49.5, wage: 165, contract: 2030, captain: null, isNew: false, loanClub: null, devPlan: "Half-Winger / Playmaker", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Technical+", "First Touch", "Finesse Shot"] },
+      { id: "ndiaye", num: 7, name: "Iliman Ndiaye", nat: "Senegal", pos: "LM", altPos: ["RM", "LW", "RW"], group: "MID", age: 26, ovr: 82, pot: 83, stats: [84, 78, 77, 86, 48, 72], sm: 4, wf: 4, morale: "Very Happy", form: "Good", matchFit: "Sharp", rank: "Important", growth: "Peak Prime", xtv: 31, wage: 135, contract: 2031, captain: null, isNew: true, loanClub: null, devPlan: "Inside Forward", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Technical", "Flair", "First Touch"] },
+      { id: "kovacic", num: 8, name: "Mateo Kovačić", nat: "Croatia", pos: "CM", altPos: ["CDM", "CAM"], group: "MID", age: 32, ovr: 81, pot: 84, stats: [72, 69, 82, 85, 74, 72], sm: 3, wf: 4, morale: "Content", form: "Okay", matchFit: "Match Ready", rank: "Rotation", growth: "Veteran", xtv: 21.5, wage: 130, contract: 2027, captain: null, isNew: false, loanClub: null, devPlan: "Deep-Lying Playmaker", energyPlan: "Energy Focused", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Press Proven+", "Tiki Taka"] },
+      { id: "bouaddi", num: 32, name: "Ayyoub Bouaddi", nat: "France", pos: "CDM", altPos: ["CM"], group: "MID", age: 18, ovr: 80, pot: 88, stats: [77, 60, 77, 82, 78, 79], sm: 3, wf: 3, morale: "Very Happy", form: "Excellent", matchFit: "Sharp", rank: "Important", growth: "Wonderkid", xtv: 35.5, wage: 70, contract: 2031, captain: null, isNew: true, loanClub: null, devPlan: "Holding / Deep Playmaker", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Press Proven", "Intercept", "Tiki Taka"] },
+      { id: "samba", num: 75, name: "Floyd Samba", nat: "Germany", pos: "CM", altPos: ["ST", "CDM"], group: "MID", age: 17, ovr: 64, pot: 83, stats: [73, 63, 64, 69, 44, 58], sm: 3, wf: 3, morale: "Happy", form: "Okay", matchFit: "Match Ready", rank: "Prospect", growth: "Academy Graduate", xtv: 1.3, wage: 12, contract: 2031, captain: null, isNew: false, loanClub: null, devPlan: "Box-to-Box", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Flair"] },
+
+      // FORWARDS
+      { id: "haaland", num: 9, name: "Erling Haaland", nat: "Norway", pos: "ST", altPos: [], group: "FWD", age: 25, ovr: 91, pot: 93, stats: [87, 92, 71, 80, 47, 89], sm: 3, wf: 3, morale: "Very Happy", form: "Excellent", matchFit: "Peak", rank: "Crucial", growth: "World Class", xtv: 142, wage: 430, contract: 2034, captain: "VC", isNew: false, loanClub: null, devPlan: "Advanced Forward+", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Acrobatic+", "Power Shot+", "Quick Step", "Aerial Fortress"] },
+      { id: "cherki", num: 10, name: "Rayan Cherki", nat: "France", pos: "RW", altPos: ["RM", "CAM", "CM"], group: "FWD", age: 22, ovr: 86, pot: 90, stats: [74, 79, 85, 91, 41, 67], sm: 5, wf: 5, morale: "Very Happy", form: "Excellent", matchFit: "Peak", rank: "Crucial", growth: "World Class", xtv: 84, wage: 180, contract: 2030, captain: null, isNew: false, loanClub: null, devPlan: "Wide Playmaker / Shadow Striker", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Technical+", "Trickster+", "Flair", "Incisive Pass"] },
+      { id: "semenyo", num: 42, name: "Antoine Semenyo", nat: "Ghana", pos: "RW", altPos: ["LW", "RM", "LM"], group: "FWD", age: 26, ovr: 85, pot: 86, stats: [88, 84, 77, 84, 58, 85], sm: 3, wf: 5, morale: "Very Happy", form: "Good", matchFit: "Peak", rank: "Crucial", growth: "Peak Prime", xtv: 54, wage: 185, contract: 2031, captain: null, isNew: false, loanClub: null, devPlan: "Inside Forward+", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Low Driven Shot", "Press Proven", "Enforcer", "Aerial Fortress"] },
+      { id: "doku", num: 11, name: "Jérémy Doku", nat: "Belgium", pos: "LW", altPos: ["LM", "RW", "RM"], group: "FWD", age: 24, ovr: 84, pot: 87, stats: [91, 75, 78, 88, 40, 72], sm: 4, wf: 4, morale: "Happy", form: "Good", matchFit: "Peak", rank: "Important", growth: "Standard", xtv: 49, wage: 150, contract: 2031, captain: null, isNew: false, loanClub: null, devPlan: "Winger (Attack)", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Rapid+", "Quick Step", "Trickster"] },
+      { id: "allan", num: 37, name: "Allan", nat: "Brazil", pos: "RW", altPos: ["LW", "RB", "RM"], group: "FWD", age: 22, ovr: 77, pot: 84, stats: [85, 72, 74, 81, 63, 70], sm: 4, wf: 4, morale: "Happy", form: "Good", matchFit: "Sharp", rank: "Rotation", growth: "Wonderkid", xtv: 18.5, wage: 87, contract: 2031, captain: null, isNew: true, loanClub: null, devPlan: "Winger (Balanced)", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Rapid", "Whipped Pass"] },
+      { id: "mcaidoo", num: 56, name: "Ryan McAidoo", nat: "England", pos: "RW", altPos: ["RM"], group: "FWD", age: 18, ovr: 66, pot: 84, stats: [80, 62, 61, 72, 34, 56], sm: 3, wf: 3, morale: "Happy", form: "Okay", matchFit: "Match Ready", rank: "Prospect", growth: "Academy Graduate", xtv: 1.9, wage: 22, contract: 2030, captain: null, isNew: false, loanClub: null, devPlan: "Inside Forward", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Quick Step"] },
+
+      // LOANED OUT (21)
+      { id: "marmoush", num: "—", name: "Omar Marmoush", nat: "Egypt", pos: "ST", altPos: ["LW", "CAM"], group: "FWD", age: 27, ovr: 84, pot: 85, stats: [88, 84, 77, 85, 44, 75], sm: 4, wf: 4, morale: "Happy", form: "Good", matchFit: "Sharp", rank: "Important", growth: "Peak Prime", xtv: 49, wage: 160, contract: 2029, captain: null, isNew: false, loanClub: "Tottenham Hotspur", devPlan: "Poacher", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Finesse Shot", "Quick Step", "Dead Ball"] },
+      { id: "grealish", num: "—", name: "Jack Grealish", nat: "England", pos: "LW", altPos: ["CAM", "LM"], group: "MID", age: 30, ovr: 81, pot: 81, stats: [75, 74, 82, 86, 51, 72], sm: 4, wf: 3, morale: "Content", form: "Okay", matchFit: "Match Ready", rank: "Rotation", growth: "Veteran", xtv: 19, wage: 210, contract: 2027, captain: null, isNew: false, loanClub: "Everton", devPlan: "Wide Playmaker", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Technical", "Press Proven", "Flair"] },
+      { id: "echeverri", num: "—", name: "Claudio Echeverri", nat: "Argentina", pos: "CAM", altPos: ["LW", "RW"], group: "MID", age: 20, ovr: 78, pot: 87, stats: [82, 74, 77, 84, 42, 60], sm: 4, wf: 4, morale: "Very Happy", form: "Excellent", matchFit: "Sharp", rank: "Prospect", growth: "Wonderkid", xtv: 28, wage: 65, contract: 2030, captain: null, isNew: false, loanClub: "Benfica", devPlan: "Playmaker", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Trickster", "Incisive Pass", "Technical"] },
+      { id: "phillips", num: "—", name: "Kalvin Phillips", nat: "England", pos: "CDM", altPos: ["CM"], group: "MID", age: 30, ovr: 75, pot: 75, stats: [66, 65, 76, 73, 75, 76], sm: 3, wf: 3, morale: "Content", form: "Okay", matchFit: "Match Ready", rank: "Sporadic", growth: "Veteran", xtv: 7.2, wage: 110, contract: 2028, captain: null, isNew: false, loanClub: "Sheffield United", devPlan: "Holding", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Long Ball Pass"] },
+      { id: "nypan", num: "—", name: "Sverre Nypan", nat: "Norway", pos: "CM", altPos: ["CAM", "CDM"], group: "MID", age: 19, ovr: 75, pot: 86, stats: [75, 70, 76, 79, 68, 70], sm: 4, wf: 4, morale: "Happy", form: "Good", matchFit: "Sharp", rank: "Prospect", growth: "Wonderkid", xtv: 18, wage: 42, contract: 2030, captain: null, isNew: false, loanClub: "Lommel", devPlan: "Box-to-Box", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Incisive Pass", "First Touch"] },
+      { id: "bah", num: "—", name: "Juma Bah", nat: "Sierra Leone", pos: "CB", altPos: [], group: "DEF", age: 20, ovr: 75, pot: 84, stats: [77, 38, 63, 64, 76, 81], sm: 2, wf: 3, morale: "Happy", form: "Good", matchFit: "Sharp", rank: "Prospect", growth: "Wonderkid", xtv: 13.5, wage: 38, contract: 2030, captain: null, isNew: false, loanClub: "FC Augsburg", devPlan: "Stopper", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Aerial Fortress", "Bruiser"] },
+      { id: "detourbet", num: "—", name: "Mathys Detourbet", nat: "France", pos: "LW", altPos: ["RW"], group: "FWD", age: 19, ovr: 74, pot: 85, stats: [85, 70, 69, 78, 36, 64], sm: 4, wf: 3, morale: "Happy", form: "Good", matchFit: "Match Ready", rank: "Prospect", growth: "Wonderkid", xtv: 18.5, wage: 45, contract: 2031, captain: null, isNew: true, loanClub: "AS Monaco", devPlan: "Winger", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Quick Step", "Flair"] },
+      { id: "alleyne", num: "—", name: "Max Alleyne", nat: "England", pos: "CB", altPos: ["RB"], group: "DEF", age: 21, ovr: 72, pot: 82, stats: [74, 40, 65, 66, 73, 72], sm: 2, wf: 3, morale: "Happy", form: "Good", matchFit: "Match Ready", rank: "Prospect", growth: "Standard", xtv: 6.4, wage: 28, contract: 2029, captain: null, isNew: false, loanClub: "Burnley", devPlan: "Defender", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Intercept"] },
+      { id: "mubama", num: "—", name: "Divin Mubama", nat: "England", pos: "ST", altPos: [], group: "FWD", age: 21, ovr: 72, pot: 81, stats: [78, 72, 61, 70, 35, 76], sm: 3, wf: 3, morale: "Happy", form: "Good", matchFit: "Match Ready", rank: "Prospect", growth: "Standard", xtv: 6.8, wage: 30, contract: 2029, captain: null, isNew: false, loanClub: "Southampton", devPlan: "Poacher", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Power Header"] },
+      { id: "monga", num: "—", name: "Jeremy Monga", nat: "England", pos: "LW", altPos: ["RW"], group: "FWD", age: 17, ovr: 71, pot: 86, stats: [83, 66, 66, 77, 32, 56], sm: 4, wf: 3, morale: "Very Happy", form: "Excellent", matchFit: "Sharp", rank: "Prospect", growth: "Wonderkid", xtv: 10.5, wage: 24, contract: 2031, captain: null, isNew: true, loanClub: "Swansea City", devPlan: "Inside Forward", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Trickster", "Rapid"] },
+      { id: "charles", num: "—", name: "Pierce Charles", nat: "N. Ireland", pos: "GK", altPos: [], group: "GK", age: 21, ovr: 71, pot: 81, stats: [72, 70, 74, 73, 46, 70], sm: 1, wf: 3, morale: "Happy", form: "Good", matchFit: "Match Ready", rank: "Prospect", growth: "Late Bloomer", xtv: 3.6, wage: 22, contract: 2031, captain: null, isNew: true, loanClub: "QPR", devPlan: "Sweeper Keeper", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Long Ball Pass"] },
+      { id: "mukasa", num: "—", name: "Divine Mukasa", nat: "England", pos: "CAM", altPos: ["CM"], group: "MID", age: 18, ovr: 70, pot: 85, stats: [75, 67, 72, 74, 48, 63], sm: 4, wf: 3, morale: "Happy", form: "Good", matchFit: "Match Ready", rank: "Prospect", growth: "Wonderkid", xtv: 7.6, wage: 24, contract: 2030, captain: null, isNew: false, loanClub: "West Ham United", devPlan: "Playmaker", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Incisive Pass"] },
+      { id: "mcfarlane", num: "—", name: "Christian McFarlane", nat: "England", pos: "LB", altPos: ["LWB"], group: "DEF", age: 19, ovr: 70, pot: 82, stats: [81, 51, 64, 70, 67, 68], sm: 3, wf: 3, morale: "Happy", form: "Okay", matchFit: "Match Ready", rank: "Prospect", growth: "Standard", xtv: 4.7, wage: 20, contract: 2030, captain: null, isNew: false, loanClub: "Leicester City", devPlan: "Wingback", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Whipped Pass"] },
+      { id: "mfuni", num: "—", name: "Stephen Mfuni", nat: "England", pos: "CB", altPos: ["LB"], group: "DEF", age: 18, ovr: 68, pot: 83, stats: [74, 36, 61, 63, 69, 71], sm: 2, wf: 3, morale: "Happy", form: "Good", matchFit: "Match Ready", rank: "Prospect", growth: "Wonderkid", xtv: 4.1, wage: 16, contract: 2030, captain: null, isNew: false, loanClub: "Coventry City", devPlan: "Ball-Playing Defender", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Block"] },
+      { id: "lawrence", num: "—", name: "Emilio Lawrence", nat: "Scotland", pos: "LW", altPos: ["RW", "CAM"], group: "FWD", age: 20, ovr: 68, pot: 80, stats: [80, 64, 65, 73, 35, 58], sm: 4, wf: 3, morale: "Happy", form: "Okay", matchFit: "Match Ready", rank: "Prospect", growth: "Standard", xtv: 3.1, wage: 16, contract: 2029, captain: null, isNew: false, loanClub: "Luton Town", devPlan: "Winger", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Quick Step"] },
+      { id: "heskey", num: "—", name: "Jaden Heskey", nat: "England", pos: "CM", altPos: ["CDM"], group: "MID", age: 20, ovr: 67, pot: 79, stats: [71, 61, 67, 68, 65, 72], sm: 3, wf: 3, morale: "Happy", form: "Okay", matchFit: "Match Ready", rank: "Prospect", growth: "Standard", xtv: 2.5, wage: 14, contract: 2029, captain: null, isNew: false, loanClub: "Sheffield Wednesday", devPlan: "Box-to-Box", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Relentless"] },
+      { id: "samuel", num: "—", name: "Lakyle Samuel", nat: "England", pos: "RB", altPos: ["RWB"], group: "DEF", age: 20, ovr: 66, pot: 78, stats: [78, 48, 62, 66, 65, 65], sm: 3, wf: 3, morale: "Content", form: "Okay", matchFit: "Match Ready", rank: "Prospect", growth: "Standard", xtv: 1.9, wage: 13, contract: 2028, captain: null, isNew: false, loanClub: "Exeter City", devPlan: "Fullback", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Jockey"] },
+      { id: "gray", num: "—", name: "Charlie Gray", nat: "England", pos: "CDM", altPos: ["CM"], group: "MID", age: 20, ovr: 66, pot: 78, stats: [68, 56, 67, 66, 66, 68], sm: 3, wf: 3, morale: "Content", form: "Okay", matchFit: "Match Ready", rank: "Prospect", growth: "Standard", xtv: 1.8, wage: 13, contract: 2029, captain: null, isNew: false, loanClub: "Wigan Athletic", devPlan: "Holding", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Intercept"] },
+      { id: "dada", num: "—", name: "Isaiah Dada-Mascoll", nat: "England", pos: "CDM", altPos: ["CB"], group: "MID", age: 20, ovr: 66, pot: 78, stats: [69, 53, 65, 65, 67, 73], sm: 2, wf: 3, morale: "Content", form: "Okay", matchFit: "Match Ready", rank: "Prospect", growth: "Standard", xtv: 1.7, wage: 12, contract: 2029, captain: null, isNew: false, loanClub: "Lommel", devPlan: "Holding", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Bruiser"] },
+      { id: "whatmuff", num: "—", name: "Oliver Whatmuff", nat: "England", pos: "GK", altPos: [], group: "GK", age: 18, ovr: 64, pot: 80, stats: [65, 63, 64, 66, 42, 63], sm: 1, wf: 3, morale: "Happy", form: "Good", matchFit: "Match Ready", rank: "Prospect", growth: "Academy Graduate", xtv: 1.2, wage: 10, contract: 2030, captain: null, isNew: false, loanClub: "Stockport County", devPlan: "Shot Stopper", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Footwork"] },
+      { id: "brits", num: "—", name: "Spike Brits", nat: "England", pos: "GK", altPos: [], group: "GK", age: 19, ovr: 63, pot: 79, stats: [64, 62, 65, 64, 41, 62], sm: 1, wf: 3, morale: "Content", form: "Okay", matchFit: "Match Ready", rank: "Prospect", growth: "Academy Graduate", xtv: 1.0, wage: 9, contract: 2029, captain: null, isNew: false, loanClub: "Sutton United", devPlan: "Sweeper Keeper", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Long Throw"] }
+    ];
+
+    // =========================================================================
+    // EA SPORTS FC 27 DYNAMIC OVR ENGINE
+    // =========================================================================
+    const FORM_LEVELS = ["Poor", "Bad", "Okay", "Good", "Excellent"];
+    const MORALE_LEVELS = ["Very Unhappy", "Unhappy", "Content", "Happy", "Very Happy"];
+    const FITNESS_LEVELS = ["Unfit", "Low", "Match Ready", "Sharp", "Peak"];
+    const SQUAD_ROLES = ["Crucial", "Important", "Rotation", "Sporadic", "Prospect"];
+
+    function computeDynamicOvr(p) {
+      const headroom = Math.max(0, p.pot - p.ovr);
+      const youthSurge = (p.age <= 23 && headroom >= 4) ? 1 : 0;
+
+      let formMod = 0;
+      if (p.form === "Excellent") formMod = 2 + youthSurge;
+      else if (p.form === "Good") formMod = 1;
+      else if (p.form === "Bad") formMod = -1;
+      else if (p.form === "Poor") formMod = -2;
+
+      const moraleMap = { "Very Happy": 1, "Happy": 1, "Content": 0, "Unhappy": -1, "Very Unhappy": -2 };
+      let moraleMod = moraleMap[p.morale] ?? 0;
+      if (p.morale === "Very Happy" && p.rank === "Crucial") moraleMod = 2;
+
+      const fitnessMap = { "Peak": 0, "Sharp": 0, "Match Ready": -1, "Low": -2, "Unfit": -4 };
+      const fitnessMod = fitnessMap[p.matchFit] ?? 0;
+
+      const mgrMod = (newManagerBoostActive && !p.loanClub) ? 1 : 0;
+      const totalDelta = Math.max(-6, Math.min(5, formMod + moraleMod + fitnessMod + mgrMod));
+      const dynOvr = Math.max(45, Math.min(99, p.ovr + totalDelta));
+
+      const primaryIdxByGroup = { GK: [0, 3, 5], DEF: [4, 5, 2], MID: [2, 3, 4], FWD: [1, 0, 3] };
+      const targets = primaryIdxByGroup[p.group] || [0, 1, 2];
+
+      const liveStats = p.stats.map((baseVal, idx) => {
+        const shift = targets.includes(idx) ? totalDelta : Math.trunc(totalDelta / 2);
+        return { base: baseVal, live: Math.max(25, Math.min(99, baseVal + shift)), diff: shift };
+      });
+
+      return { dynOvr, totalDelta, formMod, moraleMod, fitnessMod, mgrMod, liveStats };
+    }
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    let currentFilter = "FIRST";
+    let currentSort = "dyn";
+    let searchQuery = "";
+    let selectedPlayerId = "haaland";
+    let fsFixtureFilter = "ALL";
+    let fsStandingsTab = "PL";
+    let fsSelectedMsgId = "m1";
+
+    function posClass(g) { return g === "GK" ? "pos-gk" : g === "DEF" ? "pos-def" : g === "MID" ? "pos-mid" : "pos-fwd"; }
+    function ovrClass(v) { return v >= 86 ? "ovr-elite" : v >= 80 ? "ovr-high" : v >= 73 ? "ovr-mid" : "ovr-low"; }
+    function compClass(code) { return `comp-${code.toLowerCase()}`; }
+    function formatXtv(val) { return val >= 1 ? `£${val % 1 === 0 ? val : val.toFixed(1)}M` : `£${Math.round(val * 1000)}K`; }
+    function formatMoney(num) { return "£" + Math.round(num).toLocaleString(); }
+
+    function formatShortDate(iso) {
+      const [y, m, d] = iso.split("-").map(Number);
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      return { mon: months[m - 1], day: d, full: `${months[m - 1]} ${d}, ${y}` };
+    }
+
+    function meterStyle(val, scale) {
+      const idx = scale.indexOf(val);
+      const pct = Math.max(15, Math.round(((idx + 1) / scale.length) * 100));
+      let color = "var(--fc-volt)", textCls = "pill-good";
+      if (idx <= 1) { color = "var(--danger)"; textCls = "pill-low"; }
+      else if (idx === 2) { color = "var(--gold)"; textCls = "pill-mid"; }
+      return { pct, color, textCls };
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
+    }
+
+    function pushHomeMessage(sender, role, text, playerId = null) {
+      messagesData.unshift({
+        id: "m_" + Date.now(),
+        playerId,
+        sender,
+        role,
+        time: "Just Now",
+        unread: true,
+        replied: false,
+        preview: text,
+        body: text
+      });
+      renderHomeWidgets();
+    }
+
+    // =========================================================================
+    // HOME WIDGET RENDERING (FIXTURES, MESSAGES, NEWS, STANDINGS)
+    // =========================================================================
+    function renderHomeWidgets() {
+      // 1. Next Match Hero + Next 5 Fixtures
+      const next = fixtures2627[0];
+      const nextD = formatShortDate(next.date);
+      const cityIsHome = next.home === "Manchester City";
+      const haBadge = next.ha === "H" ? `<span class="ha-pill ha-home">HOME</span>` : next.ha === "A" ? `<span class="ha-pill ha-away">AWAY</span>` : `<span class="ha-pill ha-neut">NEUTRAL</span>`;
+
+      document.getElementById("home-next-match").innerHTML = `
+        <div class="next-match-hero">
+          <div class="nm-top">
+            <span class="comp-pill ${compClass(next.code)}">${next.comp} &bull; ${next.round}</span>
+            <span style="color:var(--fc-volt)">${nextD.full}</span>
+          </div>
+          <div class="nm-versus">
+            <div class="nm-team">
+              <div class="team-crest-mini" style="background:${cityIsHome ? 'linear-gradient(135deg,#6cabdd,#1c2c5b)' : next.oppColor}">${cityIsHome ? 'MCI' : next.oppShort}</div>
+              <strong>${next.home}</strong>
+            </div>
+            <div class="nm-vs-badge">VS</div>
+            <div class="nm-team">
+              <div class="team-crest-mini" style="background:${!cityIsHome ? 'linear-gradient(135deg,#6cabdd,#1c2c5b)' : next.oppColor}">${!cityIsHome ? 'MCI' : next.oppShort}</div>
+              <strong>${next.away}</strong>
+            </div>
+          </div>
+          <div class="nm-meta">
+            <span>${haBadge} ${next.venue}</span>
+            <span style="color:var(--city-sky-bright); font-weight:800;">Next Match</span>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("home-upcoming-list").innerHTML = fixtures2627.slice(1, 6).map(f => {
+        const dt = formatShortDate(f.date);
+        const opp = f.home === "Manchester City" ? f.away : f.home;
+        const ha = f.ha === "H" ? `<span class="ha-pill ha-home">H</span>` : f.ha === "A" ? `<span class="ha-pill ha-away">A</span>` : `<span class="ha-pill ha-neut">N</span>`;
+        return `
+          <div class="fix-row">
+            <div class="fix-date"><small>${dt.mon}</small><strong>${dt.day}</strong></div>
+            <div class="fix-info">
+              <strong>${ha}${opp}</strong>
+              <span>${f.round} &bull; ${f.venue}</span>
+            </div>
+            <span class="comp-pill ${compClass(f.code)}">${f.code}</span>
+          </div>
+        `;
+      }).join("");
+
+      // 2. Player Messages Preview
+      const unreadCount = messagesData.filter(m => m.unread).length;
+      document.getElementById("msg-count-tag").textContent = `${unreadCount} Unread`;
+      document.getElementById("home-msg-list").innerHTML = messagesData.slice(0, 3).map(m => `
+        <div class="msg-item" style="${m.unread ? '' : 'border-left-color:var(--city-sky); opacity:0.82;'}">
+          <div class="msg-top">
+            <div><span class="msg-sender">${m.sender}</span><span class="msg-role">${m.role}</span></div>
+            <span class="msg-time">${m.time}</span>
+          </div>
+          <p class="msg-preview">"${m.preview}"</p>
+        </div>
+      `).join("");
+
+      // 3. News Feed Preview
+      document.getElementById("home-news-list").innerHTML = newsData.slice(0, 2).map(n => `
+        <div class="news-item">
+          <div class="news-source">${n.source} &bull; ${n.time}</div>
+          <div class="news-headline">${n.headline}</div>
+          <p class="news-body">${n.body}</p>
+        </div>
+      `).join("");
+
+      // 4. Mini Premier League Standings Snapshot
+      const previewClubs = [
+        { pos: 1, name: "Arsenal", p: 0, gd: 0, pts: 0 },
+        { pos: 2, name: "Liverpool", p: 0, gd: 0, pts: 0 },
+        { pos: 3, name: "Manchester City", p: 0, gd: 0, pts: 0, hl: true },
+        { pos: 4, name: "Chelsea", p: 0, gd: 0, pts: 0 },
+        { pos: 5, name: "Aston Villa", p: 0, gd: 0, pts: 0 }
+      ];
+      document.getElementById("home-standings-mini").innerHTML = previewClubs.map(c => `
+        <tr class="${c.hl ? 'highlight-club' : ''}">
+          <td>${c.pos}</td><td>${c.name}</td><td>${c.p}</td><td>${c.gd}</td><td>${c.pts}</td>
+        </tr>
+      `).join("");
+    }
+
+    // =========================================================================
+    // FULLSCREEN PANEL ENGINE (FIXTURES / STANDINGS / MESSAGES / NEWS / BOARD)
+    // =========================================================================
+    function openFullscreen(panelType) {
+      const overlay = document.getElementById("fs-overlay");
+      const titleEl = document.getElementById("fs-title");
+
+      if (panelType === "fixtures") {
+        titleEl.textContent = "2026/27 Season Calendar & Fixtures (54 Matches)";
+        renderFsFixtures();
+      } else if (panelType === "standings") {
+        titleEl.textContent = "2026/27 Competitions & Standings";
+        renderFsStandings();
+      } else if (panelType === "messages") {
+        titleEl.textContent = "Dressing Room Inbox — Enzo Maresca";
+        renderFsMessages();
+      } else if (panelType === "news") {
+        titleEl.textContent = "FC 27 Live News & TransferRoom Feed";
+        renderFsNews();
+      } else if (panelType === "board") {
+        titleEl.textContent = "Board Confidence & 2026/27 Objectives";
+        renderFsBoard();
+      }
+
+      overlay.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeFullscreen() {
+      document.getElementById("fs-overlay").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function setFsFixtureFilter(code) {
+      fsFixtureFilter = code;
+      renderFsFixtures();
+    }
+
+    function renderFsFixtures() {
+      const counts = {
+        ALL: fixtures2627.length,
+        PL: fixtures2627.filter(f => f.code === "PL").length,
+        UCL: fixtures2627.filter(f => f.code === "UCL").length,
+        EFL: fixtures2627.filter(f => f.code === "EFL").length,
+        FA: fixtures2627.filter(f => f.code === "FA").length,
+        CS: fixtures2627.filter(f => f.code === "CS").length,
+        FR: fixtures2627.filter(f => f.code === "FR").length
+      };
+
+      const filtered = fsFixtureFilter === "ALL"
+        ? fixtures2627
+        : fixtures2627.filter(f => f.code === fsFixtureFilter);
+
+      const pills = [
+        ["ALL", `All Competitions (${counts.ALL})`],
+        ["PL", `Premier League (${counts.PL})`],
+        ["UCL", `Champions League (${counts.UCL})`],
+        ["EFL", `Carabao Cup (${counts.EFL})`],
+        ["FA", `FA Cup (${counts.FA})`],
+        ["CS", `Community Shield (${counts.CS})`],
+        ["FR", `Club Friendlies (${counts.FR})`]
+      ].map(([code, label]) => `
+        <button class="fs-pill ${fsFixtureFilter === code ? 'active' : ''}" onclick="setFsFixtureFilter('${code}')">${label}</button>
+      `).join("");
+
+      const cards = filtered.map((f, idx) => {
+        const dt = formatShortDate(f.date);
+        const ha = f.ha === "H" ? `<span class="ha-pill ha-home">HOME</span>` : f.ha === "A" ? `<span class="ha-pill ha-away">AWAY</span>` : `<span class="ha-pill ha-neut">NEUTRAL</span>`;
+        const isFirst = idx === 0 && fsFixtureFilter === "ALL";
+        return `
+          <div class="fs-match-card" style="${isFirst ? 'border-color:var(--fc-volt); box-shadow:0 0 22px rgba(0,255,135,0.14);' : ''}">
+            <div class="fs-match-top">
+              <span class="comp-pill ${compClass(f.code)}">${f.comp} &bull; ${f.round}</span>
+              <strong style="font-family:var(--font-display); font-size:0.98rem; color:${isFirst ? 'var(--fc-volt)' : 'var(--text-primary)'}">${dt.full}</strong>
+            </div>
+            <div class="fs-match-teams">
+              <span style="${f.home === 'Manchester City' ? 'color:var(--city-sky-bright)' : ''}">${f.home}</span>
+              <span style="color:var(--text-muted); font-size:0.75rem;">VS</span>
+              <span style="text-align:right; ${f.away === 'Manchester City' ? 'color:var(--city-sky-bright)' : ''}">${f.away}</span>
+            </div>
+            <div class="fs-match-foot">
+              <span>${ha} ${f.venue}</span>
+              <span>${isFirst ? '<strong style="color:var(--fc-volt)">NEXT</strong>' : 'Scheduled'}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("fs-body").innerHTML = `
+        <div class="fs-filter-bar">${pills}</div>
+        <div class="fs-fixtures-grid">${cards}</div>
+      `;
+    }
+
+    function setFsStandingsTab(tab) {
+      fsStandingsTab = tab;
+      renderFsStandings();
+    }
+
+    function renderFsStandings() {
+      const tabs = `
+        <div class="fs-filter-bar">
+          <button class="fs-pill ${fsStandingsTab === 'PL' ? 'active' : ''}" onclick="setFsStandingsTab('PL')">Premier League (20 Clubs)</button>
+          <button class="fs-pill ${fsStandingsTab === 'UCL' ? 'active' : ''}" onclick="setFsStandingsTab('UCL')">UEFA Champions League Opponents</button>
+          <button class="fs-pill ${fsStandingsTab === 'CUPS' ? 'active' : ''}" onclick="setFsStandingsTab('CUPS')">Domestic Cups &amp; Shield</button>
+        </div>
+      `;
+
+      if (fsStandingsTab === "PL") {
+        const rows = plClubs2627.map((c, i) => {
+          const rank = i + 1;
+          const zCls = rank <= 4 ? "zone-ucl" : rank === 5 ? "zone-uel" : rank >= 18 ? "zone-rel" : "";
+          const hl = c.name === "Manchester City" ? "background:rgba(108,171,221,0.18); font-weight:800;" : "";
+          return `
+            <tr class="${zCls}" style="${hl}">
+              <td><strong>${rank}</strong></td>
+              <td>${c.name === "Manchester City" ? "&#9733; " : ""}${c.name}</td>
+              <td>${c.p}</td><td>${c.w}</td><td>${c.d}</td><td>${c.l}</td>
+              <td>${c.gf}</td><td>${c.ga}</td><td>${c.gf - c.ga}</td>
+              <td><strong style="color:var(--fc-volt)">${c.pts}</strong></td>
+            </tr>
+          `;
+        }).join("");
+
+        document.getElementById("fs-body").innerHTML = `
+          ${tabs}
+          <div class="card" style="padding:14px;">
+            <div style="display:flex; flex-wrap:wrap; gap:14px; font-size:0.74rem; color:var(--text-secondary);">
+              <span><strong style="color:var(--comp-ucl)">&#9646;</strong> Top 4: Champions League</span>
+              <span><strong style="color:var(--gold)">&#9646;</strong> 5th: Europa League</span>
+              <span><strong style="color:var(--danger)">&#9646;</strong> 18th–20th: Relegation Zone</span>
+            </div>
+            <div class="table-scroll">
+              <table class="full-standings-table">
+                <thead>
+                  <tr><th>#</th><th>Club (2026/27 Premier League)</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>PTS</th></tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else if (fsStandingsTab === "UCL") {
+        const uclGames = fixtures2627.filter(f => f.code === "UCL");
+        document.getElementById("fs-body").innerHTML = `
+          ${tabs}
+          <div class="fs-fixtures-grid">
+            ${uclGames.map(f => {
+              const dt = formatShortDate(f.date);
+              return `
+                <div class="fs-match-card">
+                  <div class="fs-match-top">
+                    <span class="comp-pill comp-ucl">${f.round}</span>
+                    <strong>${dt.full}</strong>
+                  </div>
+                  <div class="fs-match-teams">
+                    <span>${f.home}</span><span style="color:var(--text-muted)">VS</span><span>${f.away}</span>
+                  </div>
+                  <div class="fs-match-foot"><span>${f.venue}</span><span>36-Team League Phase</span></div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else {
+        const cupGames = fixtures2627.filter(f => ["CS", "EFL", "FA"].includes(f.code));
+        document.getElementById("fs-body").innerHTML = `
+          ${tabs}
+          <div class="fs-fixtures-grid">
+            ${cupGames.map(f => {
+              const dt = formatShortDate(f.date);
+              return `
+                <div class="fs-match-card">
+                  <div class="fs-match-top">
+                    <span class="comp-pill ${compClass(f.code)}">${f.comp} &bull; ${f.round}</span>
+                    <strong>${dt.full}</strong>
+                  </div>
+                  <div class="fs-match-teams">
+                    <span>${f.home}</span><span style="color:var(--text-muted)">VS</span><span>${f.away}</span>
+                  </div>
+                  <div class="fs-match-foot"><span>${f.venue}</span><span>Knockout Tie</span></div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+    }
+
+    function selectFsMessage(id) {
+      fsSelectedMsgId = id;
+      const msg = messagesData.find(m => m.id === id);
+      if (msg) msg.unread = false;
+      renderHomeWidgets();
+      renderFsMessages();
+    }
+
+    function replyToMessage(id, tone) {
+      const msg = messagesData.find(m => m.id === id);
+      if (!msg || msg.replied) return;
+      msg.replied = true;
+      msg.unread = false;
+
+      const p = players.find(pl => pl.id === msg.playerId);
+      if (p) {
+        const idx = MORALE_LEVELS.indexOf(p.morale);
+        if (tone === "positive") {
+          p.morale = MORALE_LEVELS[Math.min(MORALE_LEVELS.length - 1, idx + 1)];
+          showToast(`Replied positively to ${p.name} — Morale is now ${p.morale} (Dynamic OVR updated).`);
+        } else {
+          const fIdx = FORM_LEVELS.indexOf(p.form);
+          p.form = FORM_LEVELS[Math.min(FORM_LEVELS.length - 1, fIdx + 1)];
+          showToast(`Challenged ${p.name} to push higher — Form is now ${p.form}.`);
+        }
+        computeSummaries();
+        renderSquad();
+        renderInspector();
+      } else {
+        showToast("Reply sent.");
+      }
+      renderHomeWidgets();
+      renderFsMessages();
+    }
+
+    function renderFsMessages() {
+      const active = messagesData.find(m => m.id === fsSelectedMsgId) || messagesData[0];
+      if (active) active.unread = false;
+
+      const listHtml = messagesData.map(m => `
+        <div class="inbox-item ${m.id === active.id ? 'active' : ''}" onclick="selectFsMessage('${m.id}')">
+          <div class="msg-top">
+            <div><span class="msg-sender">${m.sender}</span><span class="msg-role">${m.role}</span></div>
+            <span class="msg-time">${m.time}</span>
+          </div>
+          <p class="msg-preview">${m.preview}</p>
+        </div>
+      `).join("");
+
+      document.getElementById("fs-body").innerHTML = `
+        <div class="inbox-split">
+          <div class="inbox-list">${listHtml}</div>
+          <div class="inbox-reader">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:12px;">
+              <div>
+                <h3 style="font-family:var(--font-display); font-size:1.5rem; letter-spacing:0.8px;">${active.sender}</h3>
+                <span style="font-size:0.78rem; color:var(--city-sky-bright); font-weight:700;">${active.role} &bull; ${active.time}</span>
+              </div>
+              <span class="card-tag">${active.replied ? 'Replied' : 'Direct Message'}</span>
+            </div>
+            <p style="font-size:0.96rem; line-height:1.65; color:var(--text-secondary);">"${active.body}"</p>
+            ${active.replied
+              ? `<div class="modal-note" style="border-color:var(--fc-volt); color:var(--fc-volt);">You have already responded to this message.</div>`
+              : `<div class="reply-btns">
+                  <button class="btn-fc confirm" onclick="replyToMessage('${active.id}', 'positive')">Back Player &amp; Boost Morale</button>
+                  <button class="btn-fc cancel" onclick="replyToMessage('${active.id}', 'push')">Demand Top Standards (+Form)</button>
+                </div>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFsNews() {
+      document.getElementById("fs-body").innerHTML = `
+        <div class="fs-fixtures-grid">
+          ${newsData.map(n => `
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">${n.source}</span>
+                <span class="card-tag">${n.tag} &bull; ${n.time}</span>
+              </div>
+              <h3 style="font-size:1.1rem; font-weight:800; line-height:1.3;">${n.headline}</h3>
+              <p style="font-size:0.86rem; color:var(--text-secondary); line-height:1.6;">${n.body}</p>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderFsBoard() {
+      const objectives = [
+        { cat: "Domestic Success", prio: "CRITICAL", goal: "Win the 2026/27 Premier League Title & Reach FA Cup Semi-Finals", status: "On Track" },
+        { cat: "Continental Success", prio: "CRITICAL", goal: "Finish Top 8 in UCL League Phase & Reach Semi-Finals", status: "On Track" },
+        { cat: "Youth Development", prio: "MEDIUM", goal: "Give Ayyoub Bouaddi, Nico O'Reilly & Academy prospects regular minutes", status: "In Progress" },
+        { cat: "Financial Control", prio: "HIGH", goal: "Maintain positive cash flow and resolve 2027 expiring contracts", status: "Review Needed" }
+      ];
+      document.getElementById("fs-body").innerHTML = `
+        <div class="card" style="margin-bottom:18px;">
+          <div class="card-header">
+            <span class="card-title">Manager Rating — Enzo Maresca</span>
+            <span class="card-tag">Board Confidence: Strong</span>
+          </div>
+          <div class="rating-bar-wrap">
+            <div class="rating-score">84</div>
+            <div class="bar-track"><div class="bar-fill"></div></div>
+          </div>
+        </div>
+        <div class="fs-fixtures-grid">
+          ${objectives.map(o => `
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">${o.cat}</span>
+                <span class="card-tag" style="${o.prio === 'CRITICAL' ? 'color:var(--danger); border-color:var(--danger); background:var(--danger-dim);' : ''}">${o.prio}</span>
+              </div>
+              <p style="font-size:0.9rem; font-weight:700; line-height:1.5;">${o.goal}</p>
+              <span style="font-size:0.76rem; color:var(--fc-volt); font-weight:800;">Status: ${o.status}</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // IPAD PLAYER INSPECTOR DRAWER CONTROLS
+    // =========================================================================
+    function openInspectorDrawer() {
+      if (window.innerWidth <= 1240) {
+        document.getElementById("player-inspector").classList.add("drawer-open");
+        document.getElementById("drawer-backdrop").classList.add("open");
+      }
+    }
+
+    function closeInspectorDrawer() {
+      document.getElementById("player-inspector").classList.remove("drawer-open");
+      document.getElementById("drawer-backdrop").classList.remove("open");
+    }
+
+    // =========================================================================
+    // SUMMARY, SQUAD TABLE & INSPECTOR RENDERING
+    // =========================================================================
+    function computeSummaries() {
+      const firstTeam = players.filter(p => !p.loanClub);
+      const loaned = players.filter(p => p.loanClub);
+      const totalXtv = players.reduce((acc, p) => acc + p.xtv, 0);
+      const weeklyWages = firstTeam.reduce((acc, p) => acc + p.wage, 0);
+      const expiring = players.filter(p => p.contract <= 2027).length;
+
+      const sortedBest = [...firstTeam].sort((a, b) => computeDynamicOvr(b).dynOvr - computeDynamicOvr(a).dynOvr).slice(0, 11);
+      const bestBase = Math.round(sortedBest.reduce((s, p) => s + p.ovr, 0) / 11);
+      const bestDyn = Math.round(sortedBest.reduce((s, p) => s + computeDynamicOvr(p).dynOvr, 0) / 11);
+
+      document.getElementById("header-budget").textContent = formatMoney(transferBudget);
+      document.getElementById("sum-first").textContent = `${firstTeam.length} Players`;
+      document.getElementById("sum-loan").textContent = `${loaned.length} Players`;
+      document.getElementById("sum-xtv").textContent = `£${Math.round(totalXtv).toLocaleString()}M`;
+      document.getElementById("sum-wages").textContent = `£${weeklyWages.toLocaleString()}K/wk`;
+      document.getElementById("sum-expiring").textContent = `${expiring} Players`;
+
+      document.getElementById("btn-f-first").textContent = `First Team (${firstTeam.length})`;
+      document.getElementById("btn-f-loan").textContent = `Loaned Out (${loaned.length})`;
+      document.getElementById("btn-f-all").textContent = `All Club (${players.length})`;
+
+      document.getElementById("kpi-first-team").textContent = firstTeam.length;
+      document.getElementById("kpi-loaned").textContent = loaned.length;
+      document.getElementById("kpi-avg-ovr").textContent = `${bestBase} / ${bestDyn}`;
+    }
+
+    function renderSquad() {
+      const tbody = document.getElementById("squad-tbody");
+      const q = searchQuery.trim().toLowerCase();
+
+      let list = players.filter(p => {
+        if (currentFilter === "FIRST" && p.loanClub) return false;
+        if (currentFilter === "LOAN" && !p.loanClub) return false;
+        if (["GK", "DEF", "MID", "FWD"].includes(currentFilter) && (p.loanClub || p.group !== currentFilter)) return false;
+        if (q) {
+          const hay = `${p.name} ${p.pos} ${p.altPos.join(" ")} ${p.nat} ${p.loanClub || ""} ${p.rank}`.toLowerCase();
+          return hay.includes(q);
+        }
+        return true;
+      });
+
+      list.sort((a, b) => {
+        if (currentSort === "dyn") return computeDynamicOvr(b).dynOvr - computeDynamicOvr(a).dynOvr || b.ovr - a.ovr;
+        if (currentSort === "ovr") return b.ovr - a.ovr || b.pot - a.pot;
+        if (currentSort === "pot") return b.pot - a.pot || b.ovr - a.ovr;
+        if (currentSort === "xtv") return b.xtv - a.xtv;
+        if (currentSort === "wage") return b.wage - a.wage;
+        if (currentSort === "num") {
+          return (typeof a.num === "number" ? a.num : 999) - (typeof b.num === "number" ? b.num : 999);
+        }
+        return 0;
+      });
+
+      document.getElementById("table-count-tag").textContent = `${list.length} Shown`;
+
+      tbody.innerHTML = list.map(p => {
+        const d = computeDynamicOvr(p);
+        const sign = d.totalDelta > 0 ? `+${d.totalDelta}` : `${d.totalDelta}`;
+        const dCls = d.totalDelta > 0 ? "dyn-pos" : d.totalDelta < 0 ? "dyn-neg" : "dyn-zero";
+
+        const badges = [
+          p.captain === "C" ? `<span class="cap-badge">C</span>` : "",
+          p.captain === "VC" ? `<span class="vc-badge">VC</span>` : "",
+          p.isNew ? `<span class="new-badge">NEW</span>` : "",
+          p.transferListed ? `<span class="list-badge">TRN LIST</span>` : "",
+          p.loanListed ? `<span class="loanlist-badge">LOAN LIST</span>` : "",
+          p.blockOffers ? `<span class="block-badge">BLOCKED</span>` : ""
+        ].join("");
+
+        const subInfo = p.loanClub
+          ? `<span class="loan-badge">ON LOAN &rarr; ${p.loanClub}</span>`
+          : `<span>${p.nat}</span><span>&bull;</span><span>${p.growth}</span>${p.altPos.length ? `<span>&bull; ${p.altPos.slice(0,2).join("/")}</span>` : ""}`;
+
+        const statCells = d.liveStats.map(st => {
+          const cls = st.diff > 0 ? "stat-boosted" : st.live >= 85 ? "stat-hi" : "stat-num";
+          return `<td class="${cls}">${st.live}</td>`;
+        }).join("");
+
+        const mor = meterStyle(p.morale, MORALE_LEVELS);
+        const frm = meterStyle(p.form, FORM_LEVELS);
+        const fit = meterStyle(p.matchFit, FITNESS_LEVELS);
+
+        return `
+          <tr class="${p.id === selectedPlayerId ? 'selected-row' : ''}" data-id="${p.id}">
+            <td class="kit-num">${p.num}</td>
+            <td><span class="pos-tag ${posClass(p.group)}">${p.pos}</span></td>
+            <td>
+              <div class="player-name-cell">
+                <div class="player-name-top">${p.name} ${badges}</div>
+                <div class="player-sub">${subInfo}</div>
+              </div>
+            </td>
+            <td>${p.age}</td>
+            <td>
+              <div class="ovr-wrap">
+                <span class="ovr-badge ${ovrClass(d.dynOvr)}">${d.dynOvr}</span>
+                <span class="dyn-pill ${dCls}">${p.ovr} (${sign})</span>
+              </div>
+            </td>
+            <td style="font-weight:800; color:var(--gold);">${p.pot}</td>
+            ${statCells}
+            <td><div class="mini-meter"><span class="${mor.textCls}">${p.morale}</span><div class="meter-bar"><div class="meter-fill" style="width:${mor.pct}%; background:${mor.color}"></div></div></div></td>
+            <td><div class="mini-meter"><span class="${frm.textCls}">${p.form}</span><div class="meter-bar"><div class="meter-fill" style="width:${frm.pct}%; background:${frm.color}"></div></div></div></td>
+            <td><div class="mini-meter"><span class="${fit.textCls}">${p.matchFit}</span><div class="meter-bar"><div class="meter-fill" style="width:${fit.pct}%; background:${fit.color}"></div></div></div></td>
+            <td><span class="rank-tag">${p.rank}</span></td>
+            <td style="font-weight:800;">£${p.wage}K</td>
+            <td class="${p.contract <= 2027 ? 'expiring-badge' : ''}">${p.contract}</td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("tr").forEach(row => {
+        row.addEventListener("click", () => {
+          selectedPlayerId = row.dataset.id;
+          renderSquad();
+          renderInspector();
+          openInspectorDrawer();
+        });
+      });
+    }
+
+    function renderInspector() {
+      const p = players.find(pl => pl.id === selectedPlayerId) || players[0];
+      if (!p) return;
+      selectedPlayerId = p.id;
+
+      const d = computeDynamicOvr(p);
+      const labels = p.group === "GK" ? ["DIV", "HAN", "KIC", "REF", "SPD", "POS"] : ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"];
+      const totalSign = d.totalDelta > 0 ? `+${d.totalDelta}` : `${d.totalDelta}`;
+      const signColor = d.totalDelta > 0 ? "var(--fc-volt)" : d.totalDelta < 0 ? "var(--danger)" : "var(--text-muted)";
+
+      const statsHtml = d.liveStats.map((st, i) => {
+        const modStr = st.diff > 0
+          ? `<span class="stat-mod" style="color:var(--fc-volt)">+${st.diff}</span>`
+          : st.diff < 0 ? `<span class="stat-mod" style="color:var(--danger)">${st.diff}</span>` : "";
+        return `
+          <div class="shield-stat">
+            <small>${labels[i]}</small>
+            <strong style="color:${st.live >= 85 ? 'var(--fc-volt)' : '#fff'}">${st.live}${modStr}</strong>
+            <div class="stat-mini-bar"><div class="stat-mini-fill" style="width:${st.live}%"></div></div>
+          </div>
+        `;
+      }).join("");
+
+      const psHtml = p.playstyles.map(ps => `<span class="ps-chip">${ps}</span>`).join("");
+      const fmtMod = v => v > 0 ? `<span style="color:var(--fc-volt)">+${v}</span>` : v < 0 ? `<span style="color:var(--danger)">${v}</span>` : `<span style="color:var(--text-muted)">0</span>`;
+
+      const actionButtonsHtml = p.loanClub
+        ? `
+          <button class="action-btn purple" onclick="openActionModal('recall')">&#8617; Recall From Loan (${p.loanClub})</button>
+          <button class="action-btn" onclick="openActionModal('contract')">&#128221; Contract Negotiation</button>
+          <button class="action-btn" onclick="toggleFlag('blockOffers')">${p.blockOffers ? "&#128275; Unblock Offers" : "&#128274; Block Offers"}</button>
+        `
+        : `
+          <button class="action-btn primary" onclick="openActionModal('contract')">&#128221; Contract Negotiation <span>${p.contract}</span></button>
+          <button class="action-btn" onclick="openActionModal('devplan')">&#9889; Dev Plan &amp; Recovery</button>
+          <button class="action-btn" onclick="openActionModal('kit')">&#128085; Edit Kit # (${p.num})</button>
+          <button class="action-btn" onclick="openActionModal('delegate')">&#129309; Delegate Renewal</button>
+          <button class="action-btn" onclick="openActionModal('chat')">&#128172; Player Chat</button>
+          <button class="action-btn ${p.transferListed ? 'active-state' : ''}" onclick="toggleFlag('transferListed')">${p.transferListed ? "&#10003; Transfer Listed" : "+ Transfer List"}</button>
+          <button class="action-btn ${p.loanListed ? 'active-state' : ''}" onclick="toggleFlag('loanListed')">${p.loanListed ? "&#10003; Loan Listed" : "+ Loan List"}</button>
+          <button class="action-btn ${p.blockOffers ? 'active-state' : ''}" onclick="toggleFlag('blockOffers')">${p.blockOffers ? "&#128274; Offers Blocked" : "Block Offers"}</button>
+          <button class="action-btn" onclick="openActionModal('captain')">&#127942; Captaincy Role</button>
+          <button class="action-btn danger" style="grid-column:1 / -1;" onclick="openActionModal('release')">&#10005; Release Player From Contract</button>
+        `;
+
+      document.getElementById("player-inspector").innerHTML = `
+        <div class="drawer-close-bar">
+          <span>Player Profile &amp; Actions</span>
+          <button class="close-modal" onclick="closeInspectorDrawer()">&times;</button>
+        </div>
+
+        <div class="fc-shield-card ${d.dynOvr >= 86 ? 'elite-card' : ''}">
+          <div class="shield-top">
+            <div>
+              <div class="shield-ovr-row">
+                <div class="shield-ovr">${d.dynOvr}</div>
+                <span class="shield-pot">POT ${p.pot}</span>
+              </div>
+              <div class="shield-dyn-banner">
+                <span>Base ${p.ovr}</span>
+                <span style="color:${signColor}">(${totalSign} Dynamic)</span>
+              </div>
+            </div>
+            <div class="shield-pos-nat">
+              <span class="pos-tag ${posClass(p.group)}">${p.pos}</span>
+              <div class="shield-kit">#${p.num}</div>
+            </div>
+          </div>
+
+          <div class="shield-name">${p.name}</div>
+          <div class="shield-meta">${p.nat} &bull; Age ${p.age} &bull; ${p.sm}&#9733; SM / ${p.wf}&#9733; WF ${p.altPos.length ? "&bull; " + p.altPos.join(", ") : ""}</div>
+
+          <div class="shield-stats-grid">${statsHtml}</div>
+        </div>
+
+        <div class="dyn-box">
+          <div class="dyn-box-head">
+            <span>FC 27 Dynamic OVR Breakdown</span>
+            <span style="color:${signColor}">${p.ovr} &rarr; ${d.dynOvr}</span>
+          </div>
+          <div class="dyn-pillars">
+            <div class="pillar-chip"><small>Form</small><strong>${fmtMod(d.formMod)}</strong></div>
+            <div class="pillar-chip"><small>Morale</small><strong>${fmtMod(d.moraleMod)}</strong></div>
+            <div class="pillar-chip"><small>Fitness</small><strong>${fmtMod(d.fitnessMod)}</strong></div>
+            <div class="pillar-chip"><small>Mgr Boost</small><strong>${fmtMod(d.mgrMod)}</strong></div>
+          </div>
+          <div class="dyn-tester-row">
+            <div class="mini-select-wrap">
+              <label>Form</label>
+              <select class="mini-select" onchange="updatePillar('form', this.value)">
+                ${FORM_LEVELS.map(v => `<option ${p.form === v ? 'selected' : ''}>${v}</option>`).join("")}
+              </select>
+            </div>
+            <div class="mini-select-wrap">
+              <label>Morale</label>
+              <select class="mini-select" onchange="updatePillar('morale', this.value)">
+                ${MORALE_LEVELS.map(v => `<option ${p.morale === v ? 'selected' : ''}>${v}</option>`).join("")}
+              </select>
+            </div>
+            <div class="mini-select-wrap">
+              <label>Match Fit</label>
+              <select class="mini-select" onchange="updatePillar('matchFit', this.value)">
+                ${FITNESS_LEVELS.map(v => `<option ${p.matchFit === v ? 'selected' : ''}>${v}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="actions-section-title" style="margin-bottom:8px;">
+            <span>Player Actions</span>
+            <span style="font-size:0.62rem; color:var(--text-muted); font-family:var(--font-ui);">FC 27 Hub</span>
+          </div>
+          <div class="actions-grid">${actionButtonsHtml}</div>
+        </div>
+
+        <div class="inspector-rows">
+          <div class="insp-row">
+            <span>Status</span>
+            <strong>${p.loanClub ? `<span style="color:var(--purple)">On Loan (${p.loanClub})</span>` : `<span style="color:var(--fc-volt)">Active First Team</span>`}</strong>
+          </div>
+          <div class="insp-row">
+            <span>Dev Plan / Recovery</span>
+            <strong style="color:var(--city-sky-bright)">${p.devPlan} &bull; ${p.energyPlan}</strong>
+          </div>
+          <div class="insp-row">
+            <span>xTV Value / Wage</span>
+            <strong>${formatXtv(p.xtv)} &bull; £${p.wage}K/wk</strong>
+          </div>
+          <div class="insp-row">
+            <span>Contract / Clause</span>
+            <strong class="${p.contract <= 2027 ? 'expiring-badge' : ''}">Jun ${p.contract} ${p.releaseClause ? `(£${p.releaseClause}M)` : "(No Clause)"}</strong>
+          </div>
+          <div>
+            <span style="font-size:0.65rem; color:var(--text-muted); font-weight:800; text-transform:uppercase; letter-spacing:0.7px;">PlayStyles</span>
+            <div class="playstyle-list">${psHtml}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updatePillar(field, value) {
+      const p = players.find(pl => pl.id === selectedPlayerId);
+      if (!p) return;
+      p[field] = value;
+      computeSummaries();
+      renderSquad();
+      renderInspector();
+      showToast(`${p.name}: ${field === "matchFit" ? "Match Fitness" : field.toUpperCase()} set to ${value}.`);
+    }
+
+    function toggleFlag(flag) {
+      const p = players.find(pl => pl.id === selectedPlayerId);
+      if (!p) return;
+      p[flag] = !p[flag];
+      if (flag === "transferListed" && p.transferListed) {
+        p.loanListed = false; p.blockOffers = false;
+        if (["Crucial", "Important"].includes(p.rank)) {
+          p.morale = "Unhappy";
+          pushHomeMessage(p.name, p.pos, "I saw my name on the transfer list, Boss. I thought I was part of your plans.", p.id);
+        }
+        showToast(`${p.name} added to Transfer List.`);
+      } else if (flag === "loanListed" && p.loanListed) {
+        p.transferListed = false; p.blockOffers = false;
+        showToast(`${p.name} added to Loan List.`);
+      } else if (flag === "blockOffers" && p.blockOffers) {
+        p.transferListed = false; p.loanListed = false;
+        showToast(`Offers blocked for ${p.name}.`);
+      } else {
+        showToast(`Status updated for ${p.name}.`);
+      }
+      computeSummaries();
+      renderSquad();
+      renderInspector();
+    }
+
+    // =========================================================================
+    // PLAYER ACTION MODALS
+    // =========================================================================
+    const modal = document.getElementById("action-modal");
+    const modalTitle = document.getElementById("modal-title");
+    const modalBody = document.getElementById("modal-body");
+    const modalFooter = document.getElementById("modal-footer");
+    const modalFeedback = document.getElementById("modal-feedback");
+
+    function closeModal() {
+      modal.classList.remove("open");
+      modalFeedback.className = "modal-feedback";
+      modalFeedback.textContent = "";
+    }
+
+    document.getElementById("close-modal-btn").addEventListener("click", closeModal);
+    modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+    function setFeedback(type, text) { modalFeedback.className = `modal-feedback ${type}`; modalFeedback.textContent = text; }
+
+    function openActionModal(type) {
+      const p = players.find(pl => pl.id === selectedPlayerId);
+      if (!p) return;
+      modalFeedback.className = "modal-feedback";
+      modalFeedback.textContent = "";
+
+      if (type === "contract") {
+        modalTitle.textContent = `Contract Negotiation — ${p.name}`;
+        const minExpectedWage = Math.round(p.wage * (p.ovr >= 85 ? 1.05 : 0.95));
+        modalBody.innerHTML = `
+          <div class="modal-note">
+            Current: <strong>${p.rank}</strong> &bull; <strong>£${p.wage}K/wk</strong> &bull; Ends <strong>Jun ${p.contract}</strong>.<br/>
+            Agent Expectation: At least <strong>£${minExpectedWage}K/wk</strong> and a fair Squad Role.
+          </div>
+          <div class="form-group">
+            <label>Promised Squad Role</label>
+            <select id="neg-role" class="fc-select">${SQUAD_ROLES.map(r => `<option ${p.rank === r ? 'selected' : ''}>${r}</option>`).join("")}</select>
+          </div>
+          <div class="form-group">
+            <label>Extension Length</label>
+            <select id="neg-years" class="fc-select">
+              <option value="1">+1 Year (until ${p.contract + 1})</option>
+              <option value="2" selected>+2 Years (until ${p.contract + 2})</option>
+              <option value="3">+3 Years (until ${p.contract + 3})</option>
+              <option value="4">+4 Years (until ${p.contract + 4})</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Weekly Wage (£K / week)</label>
+            <input type="number" id="neg-wage" class="fc-input" value="${Math.round(p.wage * 1.1)}" min="5" max="750" />
+          </div>
+          <div class="form-group">
+            <label>Release Clause (£M — optional)</label>
+            <input type="number" id="neg-clause" class="fc-input" placeholder="e.g. ${Math.round(p.xtv * 1.5)}" value="${p.releaseClause || ''}" />
+          </div>
+        `;
+        modalFooter.innerHTML = `<button class="btn-fc cancel" onclick="closeModal()">Walk Away</button><button class="btn-fc confirm" onclick="submitContract('${p.id}')">Submit Offer</button>`;
+      } else if (type === "delegate") {
+        modalTitle.textContent = `Delegate Renewal — ${p.name}`;
+        modalBody.innerHTML = `
+          <div class="modal-note">Instruct your Director of Football to finalize a 2-year renewal with ${p.name}'s agent.</div>
+          <div class="form-group"><label>Max Weekly Wage Authority (£K / week)</label><input type="number" id="del-max-wage" class="fc-input" value="${Math.round(p.wage * 1.15)}" min="${p.wage}" max="750" /></div>
+        `;
+        modalFooter.innerHTML = `<button class="btn-fc cancel" onclick="closeModal()">Cancel</button><button class="btn-fc confirm" onclick="submitDelegate('${p.id}')">Delegate</button>`;
+      } else if (type === "devplan") {
+        modalTitle.textContent = `Dev Plan & Energy Recovery — ${p.name}`;
+        const rolePlans = p.group === "GK"
+          ? ["Balanced", "Sweeper Keeper (Build-Up)", "Shot Stopper (Reflexes)", "Goalkeeper (Defend)"]
+          : p.group === "DEF"
+            ? ["Balanced", "Ball-Playing Defender", "Stopper (Physical)", "Falseback (Inverted)", "Attacking Wingback"]
+            : p.group === "MID"
+              ? ["Balanced", "Deep-Lying Playmaker+", "Holding Midfielder", "Box-to-Box Engine", "Half-Winger / Shadow Striker"]
+              : ["Balanced", "Advanced Forward+", "Poacher (Finishing)", "Inside Forward (Cut Inside)", "Wide Playmaker"];
+        const energyOpts = ["All-Out Energy", "Energy Focused", "Balanced", "Performance Focused"];
+        modalBody.innerHTML = `
+          <div class="modal-note"><strong>FC 27 System:</strong> Classic Training Plans were replaced by <strong>Development Plans</strong> + <strong>Energy Recovery</strong> to protect Match Fitness.</div>
+          <div class="form-group"><label>Role Development Plan</label><select id="dev-role-sel" class="fc-select">${rolePlans.map(rp => `<option ${p.devPlan === rp ? 'selected' : ''}>${rp}</option>`).join("")}</select></div>
+          <div class="form-group"><label>Energy Recovery Focus</label><select id="dev-energy-sel" class="fc-select">${energyOpts.map(eo => `<option ${p.energyPlan === eo ? 'selected' : ''}>${eo}</option>`).join("")}</select></div>
+        `;
+        modalFooter.innerHTML = `<button class="btn-fc cancel" onclick="closeModal()">Cancel</button><button class="btn-fc confirm" onclick="submitDevPlan('${p.id}')">Apply</button>`;
+      } else if (type === "kit") {
+        modalTitle.textContent = `Edit Squad Number — ${p.name}`;
+        modalBody.innerHTML = `
+          <div class="modal-note">Current Number: <strong>#${p.num}</strong>. Picking a taken number automatically swaps kits with that teammate.</div>
+          <div class="form-group"><label>New Kit Number (1 – 99)</label><input type="number" id="kit-num-input" class="fc-input" value="${typeof p.num === 'number' ? p.num : 40}" min="1" max="99" /></div>
+        `;
+        modalFooter.innerHTML = `<button class="btn-fc cancel" onclick="closeModal()">Cancel</button><button class="btn-fc confirm" onclick="submitKitNum('${p.id}')">Save #</button>`;
+      } else if (type === "captain") {
+        modalTitle.textContent = `Captaincy Role — ${p.name}`;
+        modalBody.innerHTML = `
+          <div class="modal-note">Assigning Club Captain (C) boosts Morale and transfers the armband automatically.</div>
+          <div class="form-group"><label>Leadership Role</label>
+            <select id="cap-sel" class="fc-select">
+              <option value="" ${!p.captain ? 'selected' : ''}>None</option>
+              <option value="C" ${p.captain === 'C' ? 'selected' : ''}>Club Captain (C)</option>
+              <option value="VC" ${p.captain === 'VC' ? 'selected' : ''}>Vice-Captain (VC)</option>
+            </select>
+          </div>
+        `;
+        modalFooter.innerHTML = `<button class="btn-fc cancel" onclick="closeModal()">Cancel</button><button class="btn-fc confirm" onclick="submitCaptain('${p.id}')">Confirm</button>`;
+      } else if (type === "chat") {
+        modalTitle.textContent = `1-on-1 Chat — ${p.name}`;
+        modalBody.innerHTML = `
+          <div class="modal-note">Speak directly with ${p.name} as Enzo Maresca to manage Morale and Form.</div>
+          <div class="form-group"><label>Topic</label>
+            <select id="chat-topic" class="fc-select">
+              <option value="praise">Praise sharpness &amp; attitude (+Morale)</option>
+              <option value="role">Reassure playing time (+Morale)</option>
+              <option value="demand">Demand higher intensity (+Form / -Morale)</option>
+            </select>
+          </div>
+        `;
+        modalFooter.innerHTML = `<button class="btn-fc cancel" onclick="closeModal()">Close</button><button class="btn-fc confirm" onclick="submitChat('${p.id}')">Speak</button>`;
+      } else if (type === "recall") {
+        const fee = Math.max(500000, Math.round(p.xtv * 40000));
+        modalTitle.textContent = `Recall From Loan — ${p.name}`;
+        modalBody.innerHTML = `<div class="modal-note">Recall ${p.name} from <strong>${p.loanClub}</strong> immediately.<br/><br/>Compensation Fee: <strong style="color:var(--gold)">${formatMoney(fee)}</strong></div>`;
+        modalFooter.innerHTML = `<button class="btn-fc cancel" onclick="closeModal()">Cancel</button><button class="btn-fc confirm" onclick="submitRecall('${p.id}', ${fee})">Recall</button>`;
+      } else if (type === "release") {
+        const comp = Math.round(p.wage * 1000 * 18);
+        modalTitle.textContent = `Release Player — ${p.name}`;
+        modalBody.innerHTML = `<div class="modal-note" style="border-color:rgba(255,75,106,0.45); background:rgba(255,75,106,0.1);">Terminate <strong>${p.name}</strong>'s contract immediately?<br/><br/>Payout: <strong style="color:var(--danger)">${formatMoney(comp)}</strong></div>`;
+        modalFooter.innerHTML = `<button class="btn-fc cancel" onclick="closeModal()">Cancel</button><button class="btn-fc danger" onclick="submitRelease('${p.id}', ${comp})">Confirm Release</button>`;
+      }
+
+      modal.classList.add("open");
+    }
+
+    function submitContract(id) {
+      const p = players.find(pl => pl.id === id);
+      const role = document.getElementById("neg-role").value;
+      const addYrs = parseInt(document.getElementById("neg-years").value, 10);
+      const wage = parseInt(document.getElementById("neg-wage").value, 10);
+      const clauseRaw = document.getElementById("neg-clause").value;
+      const minWage = Math.round(p.wage * (p.ovr >= 85 ? 1.02 : 0.92));
+
+      if (wage < minWage) return setFeedback("warn", `Agent Counter: We need at least £${minWage}K/wk to sign.`);
+      if (SQUAD_ROLES.indexOf(role) > SQUAD_ROLES.indexOf(p.rank) + 1) {
+        p.morale = "Unhappy";
+        renderSquad(); renderInspector();
+        return setFeedback("err", `Agent Rejected: ${p.name} refuses a role demotion to ${role}.`);
+      }
+
+      p.rank = role; p.contract += addYrs; p.wage = wage;
+      p.releaseClause = clauseRaw ? parseInt(clauseRaw, 10) : null;
+      p.morale = "Very Happy";
+      pushHomeMessage(p.name, p.pos, `Delighted to commit my future to Manchester City until ${p.contract}, Boss!`, p.id);
+      closeModal(); computeSummaries(); renderSquad(); renderInspector();
+      showToast(`Signed! ${p.name} extended until ${p.contract} (£${wage}K/wk).`);
+    }
+
+    function submitDelegate(id) {
+      const p = players.find(pl => pl.id === id);
+      const maxWage = parseInt(document.getElementById("del-max-wage").value, 10);
+      if (maxWage < Math.round(p.wage * 1.02)) return setFeedback("warn", `Agent rejected £${maxWage}K/wk. Raise authority.`);
+      p.contract += 2; p.wage = Math.min(maxWage, Math.round(p.wage * 1.08)); p.morale = "Happy";
+      closeModal(); computeSummaries(); renderSquad(); renderInspector();
+      showToast(`DoF completed renewal for ${p.name} until ${p.contract}.`);
+    }
+
+    function submitDevPlan(id) {
+      const p = players.find(pl => pl.id === id);
+      p.devPlan = document.getElementById("dev-role-sel").value;
+      p.energyPlan = document.getElementById("dev-energy-sel").value;
+      if (["All-Out Energy", "Energy Focused"].includes(p.energyPlan)) {
+        const idx = FITNESS_LEVELS.indexOf(p.matchFit);
+        if (idx < FITNESS_LEVELS.length - 1) p.matchFit = FITNESS_LEVELS[idx + 1];
+      }
+      closeModal(); computeSummaries(); renderSquad(); renderInspector();
+      showToast(`${p.name}: ${p.devPlan} (${p.energyPlan}) applied.`);
+    }
+
+    function submitKitNum(id) {
+      const p = players.find(pl => pl.id === id);
+      const newNum = parseInt(document.getElementById("kit-num-input").value, 10);
+      if (isNaN(newNum) || newNum < 1 || newNum > 99) return setFeedback("err", "Enter a number from 1 to 99.");
+      const existing = players.find(pl => !pl.loanClub && pl.id !== p.id && pl.num === newNum);
+      if (existing) { existing.num = p.num; p.num = newNum; showToast(`Swapped kit numbers: ${p.name} (#${p.num}) & ${existing.name} (#${existing.num}).`); }
+      else { p.num = newNum; showToast(`${p.name} assigned #${newNum}.`); }
+      closeModal(); renderSquad(); renderInspector();
+    }
+
+    function submitCaptain(id) {
+      const p = players.find(pl => pl.id === id);
+      const val = document.getElementById("cap-sel").value || null;
+      if (val === "C") { players.forEach(pl => { if (pl.captain === "C") pl.captain = null; }); p.morale = "Very Happy"; }
+      p.captain = val;
+      closeModal(); computeSummaries(); renderSquad(); renderInspector();
+      showToast(val === "C" ? `${p.name} named Club Captain!` : `Captaincy updated.`);
+    }
+
+    function submitChat(id) {
+      const p = players.find(pl => pl.id === id);
+      const topic = document.getElementById("chat-topic").value;
+      const mIdx = MORALE_LEVELS.indexOf(p.morale);
+      const fIdx = FORM_LEVELS.indexOf(p.form);
+      if (topic === "praise" || topic === "role") {
+        p.morale = MORALE_LEVELS[Math.min(MORALE_LEVELS.length - 1, mIdx + 1)];
+        pushHomeMessage(p.name, p.pos, "Appreciate the backing, Boss. I'll give everything on the pitch.", p.id);
+        showToast(`${p.name}: Morale rose to ${p.morale}.`);
+      } else {
+        p.form = FORM_LEVELS[Math.min(FORM_LEVELS.length - 1, fIdx + 1)];
+        p.morale = MORALE_LEVELS[Math.max(0, mIdx - 1)];
+        showToast(`${p.name}: Form ${p.form}, Morale ${p.morale}.`);
+      }
+      closeModal(); computeSummaries(); renderSquad(); renderInspector();
+    }
+
+    function submitRecall(id, fee) {
+      const p = players.find(pl => pl.id === id);
+      if (transferBudget < fee) return setFeedback("err", "Insufficient transfer budget.");
+      transferBudget -= fee;
+      const oldClub = p.loanClub;
+      p.loanClub = null;
+      const used = new Set(players.filter(pl => !pl.loanClub).map(pl => pl.num));
+      let n = 30; while (used.has(n)) n++;
+      p.num = n;
+      pushHomeMessage(p.name, p.pos, `Back at the Etihad from ${oldClub} and ready to fight for a spot, Boss!`, p.id);
+      closeModal(); computeSummaries(); renderSquad(); renderInspector();
+      showToast(`Recalled ${p.name} from ${oldClub} (#${p.num}).`);
+    }
+
+    function submitRelease(id, comp) {
+      const idx = players.findIndex(pl => pl.id === id);
+      if (idx === -1) return;
+      if (transferBudget < comp) return setFeedback("err", "Insufficient budget for payout.");
+      const removed = players[idx];
+      transferBudget -= comp;
+      players.splice(idx, 1);
+      selectedPlayerId = players[0]?.id || null;
+      closeModal(); closeInspectorDrawer(); computeSummaries(); renderSquad(); renderInspector();
+      showToast(`${removed.name} released (${formatMoney(comp)} paid).`);
+    }
+
+    // =========================================================================
+    // TAB SWITCHING (SYNCED ACROSS DESKTOP NAV & IPAD BOTTOM DOCK)
+    // =========================================================================
+    function switchTab(tabId) {
+      document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.toggle('active', s.id === tabId));
+      closeInspectorDrawer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderSquad();
+      });
+    });
+
+    document.getElementById("player-search").addEventListener("input", e => { searchQuery = e.target.value; renderSquad(); });
+    document.getElementById("player-sort").addEventListener("change", e => { currentSort = e.target.value; renderSquad(); });
+
+    document.getElementById("toggle-mgr-boost").addEventListener("click", e => {
+      newManagerBoostActive = !newManagerBoostActive;
+      e.target.textContent = newManagerBoostActive ? "New Mgr Boost: ON (+1)" : "New Mgr Boost: OFF";
+      e.target.classList.toggle("off", !newManagerBoostActive);
+      document.getElementById("home-mgr-boost").textContent = newManagerBoostActive
+        ? "⚡ New Manager Boost (+1 Dynamic OVR)"
+        : "New Manager Boost Inactive";
+      computeSummaries();
+      renderSquad();
+      renderInspector();
+    });
+
+    // INIT
+    computeSummaries();
+    renderHomeWidgets();
+    renderSquad();
+    renderInspector();
+  </script>
+</body>
+</html>
