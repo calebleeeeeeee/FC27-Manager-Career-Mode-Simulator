@@ -3347,5 +3347,27 @@
     renderSquad();
     renderInspector();
   </script>
+  <script>
+  const SAVE_KEY = "fc27_career_save";
+
+  let gameData = {
+    points: 0,
+    budget: 100,
+    week: 1
+  };
+
+  function saveNow() {
+    localStorage.setItem(SAVE_KEY, JSON.stringify(gameData));
+  }
+
+  function loadNow() {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (raw) {
+      gameData = { ...gameData, ...JSON.parse(raw) };
+    }
+  }
+
+  loadNow();
+</script>
 </body>
 </html>
