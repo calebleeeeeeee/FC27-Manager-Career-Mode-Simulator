@@ -2257,6 +2257,21 @@ main {
       padding-bottom: 4px;
       border-bottom: 1px solid var(--border);
     }
+    
+    .sp-rules-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      background: rgba(108, 171, 221, 0.1);
+      border: 1px solid rgba(108, 171, 221, 0.3);
+      border-radius: 9px;
+      padding: 9px 12px;
+      line-height: 1.4;
+    }
 
     .setpiece-grid {
       display: grid;
@@ -4214,7 +4229,13 @@ main {
           cornerNearPost: "dias",
           cornerBackPost: "gvardiol",
           cornerTopBox: "enzo",
-          cornerDefCover: "nunes"
+          cornerDefCover: "nunes",
+          defThreatMarker: "dias",
+          defPostWatcher: "anderson",
+          defNearPost: "gvardiol",
+          defBackPost: "oreilly",
+          throwLeft: "oreilly",
+          throwRight: "nunes"
         }
       }
     ];
@@ -4298,22 +4319,146 @@ main {
       return `FC27-${String(fIdx + 1).padStart(2, "0")}${bChar}${hHex}-MCI`;
     }
 
+    const ATK_CORNER_KEYS = ["cornerTarget", "cornerNearPost", "cornerBackPost", "cornerTopBox", "cornerDefCover"];
+    const DEF_CORNER_KEYS = ["defThreatMarker", "defPostWatcher", "defNearPost", "defBackPost"];
+    const OUTFIELD_ONLY_KEYS = [
+      "fkLeftShort", "fkRightShort", "fkLong", "penalty",
+      "cornerLeft", "cornerRight", "throwLeft", "throwRight",
+      ...ATK_CORNER_KEYS, ...DEF_CORNER_KEYS
+    ];
+    const ASSIGNMENT_LABELS = {
+      captain: "Captain",
+      penalty: "Penalties",
+      fkLeftShort: "Left Short Free Kick",
+      fkRightShort: "Right Short Free Kick",
+      fkLong: "Long Free Kick",
+      cornerLeft: "Left Corner",
+      cornerRight: "Right Corner",
+      cornerTarget: "Target Player",
+      cornerNearPost: "Near Post",
+      cornerBackPost: "Back Post",
+      cornerTopBox: "Top of Box",
+      cornerDefCover: "Defensive Cover",
+      defThreatMarker: "Threat Marker",
+      defPostWatcher: "Post Watcher",
+      defNearPost: "Near Post",
+      defBackPost: "Back Post",
+      throwLeft: "Left Throw-In",
+      throwRight: "Right Throw-In"
+    };
+
+    function getSheetOutfieldIds(sheet) {
+      return sheet.starters.filter(s => s.pos !== "GK").map(s => s.playerId);
+    }
+
+    function pickBestAvailable(ids, scoreFn) {
+      return [...ids].sort((a, b) => {
+        const pa = players.find(p => p.id === a);
+        const pb = players.find(p => p.id === b);
+        return (pb ? scoreFn(pb) : 0) - (pa ? scoreFn(pa) : 0);
+      })[0];
+    }
+
+    function enforceSheetAssignments(sheet) {
+      const xiIds = sheet.starters.map(s => s.playerId);
+      const outfieldIds = getSheetOutfieldIds(sheet);
+      if (!outfieldIds.length) return;
+
+      sheet.assignments = sheet.assignments || {};
+      const a = sheet.assignments;
+
+      // Migrate older save keys
+      if (a.fkShort && !a.fkLeftShort) a.fkLeftShort = a.fkShort;
+      if (a.cornerEdge && !a.cornerTopBox) a.cornerTopBox = a.cornerEdge;
+
+      // 1. Captain (GK allowed)
+      if (!xiIds.includes(a.captain)) a.captain = xiIds[0];
+
+      // 2. Dead-ball takers & throw-ins (outfield only)
+      ["penalty", "fkLeftShort", "fkRightShort", "fkLong", "cornerLeft", "cornerRight", "throwLeft", "throwRight"].forEach(k => {
+        if (!outfieldIds.includes(a[k])) {
+          if (k === "throwLeft") {
+            const lb = sheet.starters.find(s => s.pos === "LB" || s.pos === "LM");
+            a[k] = lb ? lb.playerId : outfieldIds[0];
+          } else if (k === "throwRight") {
+            const rb = sheet.starters.find(s => s.pos === "RB" || s.pos === "RM");
+            a[k] = rb ? rb.playerId : outfieldIds[outfieldIds.length - 1];
+          } else if (k === "penalty") {
+            a[k] = pickBestAvailable(outfieldIds, p => p.stats[1]);
+          } else {
+            a[k] = pickBestAvailable(outfieldIds, p => p.stats[2]);
+          }
+        }
+      });
+
+      // 3. Attacking Corners: 5 unique outfield players & CANNOT be Left or Right Corner taker
+      const cornerTakers = new Set([a.cornerLeft, a.cornerRight]);
+      const usedAtk = new Set(cornerTakers);
+      ATK_CORNER_KEYS.forEach(k => {
+        if (!outfieldIds.includes(a[k]) || usedAtk.has(a[k])) {
+          const free = outfieldIds.filter(id => !usedAtk.has(id));
+          const pick = k === "cornerDefCover"
+            ? pickBestAvailable(free, p => p.stats[0] + p.stats[4])
+            : k === "cornerTopBox"
+              ? pickBestAvailable(free, p => p.stats[1] + p.stats[2])
+              : pickBestAvailable(free, p => p.stats[5] + p.stats[4]);
+          if (pick) a[k] = pick;
+        }
+        usedAtk.add(a[k]);
+      });
+
+      // 4. Defensive Corners: 4 unique outfield players (no GK)
+      const usedDef = new Set();
+      DEF_CORNER_KEYS.forEach(k => {
+        if (!outfieldIds.includes(a[k]) || usedDef.has(a[k])) {
+          const free = outfieldIds.filter(id => !usedDef.has(id));
+          const pick = k === "defPostWatcher"
+            ? pickBestAvailable(free, p => p.stats[4] + p.stats[0])
+            : pickBestAvailable(free, p => p.stats[4] + p.stats[5]);
+          if (pick) a[k] = pick;
+        }
+        usedDef.add(a[k]);
+      });
+    }
+
+    function autoAssignSetPieces() {
+      const sheet = getActiveSheet();
+      const outfieldIds = getSheetOutfieldIds(sheet);
+      const a = sheet.assignments;
+
+      const cap = players.find(p => sheet.starters.some(s => s.playerId === p.id) && p.captain === "C");
+      a.captain = cap ? cap.id : pickBestAvailable(sheet.starters.map(s => s.playerId), p => p.ovr);
+      a.penalty = pickBestAvailable(outfieldIds, p => p.stats[1] * 1.4 + p.ovr * 0.4);
+      a.fkLeftShort = pickBestAvailable(outfieldIds, p => p.stats[2] + p.stats[1]);
+      a.fkRightShort = pickBestAvailable(outfieldIds.filter(id => id !== a.fkLeftShort), p => p.stats[2] + p.stats[1]) || a.fkLeftShort;
+      a.fkLong = pickBestAvailable(outfieldIds, p => p.stats[2] * 1.5 + p.stats[5] * 0.3);
+      a.cornerLeft = pickBestAvailable(outfieldIds, p => p.stats[2] + p.stats[3] * 0.4);
+      a.cornerRight = pickBestAvailable(outfieldIds.filter(id => id !== a.cornerLeft), p => p.stats[2] + p.stats[3] * 0.4) || a.cornerLeft;
+
+      // Clear corner roles so enforceSheetAssignments picks the best unique 5 + 4
+      ATK_CORNER_KEYS.forEach(k => { a[k] = null; });
+      DEF_CORNER_KEYS.forEach(k => { a[k] = null; });
+
+      const lb = sheet.starters.find(s => s.pos === "LB" || s.pos === "LM");
+      const rb = sheet.starters.find(s => s.pos === "RB" || s.pos === "RM");
+      a.throwLeft = lb ? lb.playerId : outfieldIds[0];
+      a.throwRight = rb ? rb.playerId : outfieldIds[outfieldIds.length - 1];
+
+      enforceSheetAssignments(sheet);
+      persistSheetChange();
+      renderTeamSheet();
+      showToast("Auto-picked optimal FC 27 Set Pieces & Corner roles!");
+    }
+
     function sanitizeTeamSheets() {
       const firstTeamIds = new Set(players.filter(p => !p.loanClub).map(p => p.id));
-      const requiredAssignments = [
-        "captain", "fkLeftShort", "fkRightShort", "fkLong", "penalty",
-        "cornerLeft", "cornerRight", "cornerTarget", "cornerNearPost",
-        "cornerBackPost", "cornerTopBox", "cornerDefCover"
-      ];
 
       teamSheets.forEach(sheet => {
-        // Migrate old vision names if loaded from an earlier save
         if (sheet.vision === "Tiki-Taka") sheet.vision = "Possession";
         if (sheet.vision === "Gegenpressing") sheet.vision = "High Pressing";
         if (!TACTICAL_VISIONS[sheet.vision]) sheet.vision = "Custom";
         if (!FORMATIONS[sheet.formation]) sheet.formation = "4-2-3-1 Wide";
 
-        // Lock coordinates to official formation coordinates
         const tpl = FORMATIONS[sheet.formation];
         sheet.starters.forEach((s, i) => {
           s.pos = tpl[i].pos;
@@ -4347,20 +4492,7 @@ main {
           used.add(nextSub.id);
         }
 
-        // Migrate and validate all 12 FC 27 assignments
-        sheet.assignments = sheet.assignments || {};
-        if (sheet.assignments.fkShort && !sheet.assignments.fkLeftShort) {
-          sheet.assignments.fkLeftShort = sheet.assignments.fkShort;
-        }
-        if (sheet.assignments.cornerEdge && !sheet.assignments.cornerTopBox) {
-          sheet.assignments.cornerTopBox = sheet.assignments.cornerEdge;
-        }
-        const xiIds = sheet.starters.map(s => s.playerId);
-        requiredAssignments.forEach((key, idx) => {
-          if (!xiIds.includes(sheet.assignments[key])) {
-            sheet.assignments[key] = xiIds[idx % xiIds.length];
-          }
-        });
+        enforceSheetAssignments(sheet);
       });
     }
 
@@ -4571,13 +4703,70 @@ main {
 
     function updateSetPiece(key, playerId) {
       const sheet = getActiveSheet();
-      sheet.assignments[key] = playerId;
+      const a = sheet.assignments;
+      const gkSlot = sheet.starters.find(s => s.pos === "GK");
+      const gkId = gkSlot ? gkSlot.playerId : null;
+
+      // 1. Block Goalkeeper on all outfield set-piece/corner/throw-in slots
+      if (OUTFIELD_ONLY_KEYS.includes(key) && playerId === gkId) {
+        showToast("Goalkeeper cannot be assigned to outfield set-piece or corner roles.");
+        renderTeamSheet();
+        return;
+      }
+
+      // 2. Attacking Corner roles: cannot be Corner Taker, and auto-swap if already in another Attacking Corner role
+      if (ATK_CORNER_KEYS.includes(key)) {
+        if (playerId === a.cornerLeft || playerId === a.cornerRight) {
+          showToast("Corner Taker cannot also hold an Attacking Corner box/cover role.");
+          renderTeamSheet();
+          return;
+        }
+        const conflictKey = ATK_CORNER_KEYS.find(k => k !== key && a[k] === playerId);
+        if (conflictKey) {
+          a[conflictKey] = a[key];
+          a[key] = playerId;
+          showToast(`Swapped ${ASSIGNMENT_LABELS[key]} ↔ ${ASSIGNMENT_LABELS[conflictKey]}.`);
+        } else {
+          a[key] = playerId;
+        }
+      }
+      // 3. Defensive Corner roles: 4 unique outfield players (auto-swap on conflict)
+      else if (DEF_CORNER_KEYS.includes(key)) {
+        const conflictKey = DEF_CORNER_KEYS.find(k => k !== key && a[k] === playerId);
+        if (conflictKey) {
+          a[conflictKey] = a[key];
+          a[key] = playerId;
+          showToast(`Swapped Def. ${ASSIGNMENT_LABELS[key]} ↔ Def. ${ASSIGNMENT_LABELS[conflictKey]}.`);
+        } else {
+          a[key] = playerId;
+        }
+      }
+      // 4. Changing Left/Right Corner Taker: auto-vacate any Attacking Corner role they held
+      else if (key === "cornerLeft" || key === "cornerRight") {
+        a[key] = playerId;
+        const conflictingAtk = ATK_CORNER_KEYS.find(k => a[k] === playerId);
+        if (conflictingAtk) {
+          const outfieldIds = getSheetOutfieldIds(sheet);
+          const blocked = new Set([a.cornerLeft, a.cornerRight, ...ATK_CORNER_KEYS.map(k => a[k])]);
+          const replacement = outfieldIds.find(id => !blocked.has(id));
+          if (replacement) {
+            a[conflictingAtk] = replacement;
+            const repP = players.find(p => p.id === replacement);
+            showToast(`Moved ${repP ? repP.name : "teammate"} into ${ASSIGNMENT_LABELS[conflictingAtk]} (Corner Taker cannot fill box roles).`);
+          }
+        }
+      } else {
+        a[key] = playerId;
+      }
+
       if (key === "captain") {
         players.forEach(pl => { if (pl.captain === "C") pl.captain = null; });
         const cap = players.find(pl => pl.id === playerId);
         if (cap) cap.captain = "C";
         renderSquad();
       }
+
+      enforceSheetAssignments(sheet);
       persistSheetChange();
       renderTeamSheet();
     }
@@ -4749,6 +4938,10 @@ main {
           </div>
         `;
       } else {
+        const gkSlot = sheet.starters.find(s => s.pos === "GK");
+        const gkId = gkSlot ? gkSlot.playerId : null;
+        const a = sheet.assignments;
+
         const kickers = [
           ["captain", "Captain"],
           ["penalty", "Penalties"],
@@ -4758,26 +4951,78 @@ main {
           ["cornerLeft", "Left Corner"],
           ["cornerRight", "Right Corner"]
         ];
-        const cornerRoles = [
+        const atkCornerRoles = [
           ["cornerTarget", "Target Player"],
           ["cornerNearPost", "Near Post"],
           ["cornerBackPost", "Back Post"],
           ["cornerTopBox", "Top of Box"],
           ["cornerDefCover", "Defensive Cover"]
         ];
-        const renderSpSelect = ([key, label]) => `
-          <div class="form-group">
-            <label>${label}</label>
-            <select class="fc-select" onchange="updateSetPiece('${key}', this.value)">
-              ${xiPlayers.map(p => `<option value="${p.id}" ${sheet.assignments[key] === p.id ? "selected" : ""}>${p.name} (${p.pos} • ${computeDynamicOvr(p).dynOvr})</option>`).join("")}
-            </select>
-          </div>
-        `;
+        const defCornerRoles = [
+          ["defThreatMarker", "Threat Marker"],
+          ["defPostWatcher", "Post Watcher"],
+          ["defNearPost", "Near Post"],
+          ["defBackPost", "Back Post"]
+        ];
+        const throwIns = [
+          ["throwLeft", "Left Throw-In Taker"],
+          ["throwRight", "Right Throw-In Taker"]
+        ];
+
+        const renderSpSelect = ([key, label]) => {
+          const isAtk = ATK_CORNER_KEYS.includes(key);
+          const isDef = DEF_CORNER_KEYS.includes(key);
+          const blockGk = OUTFIELD_ONLY_KEYS.includes(key);
+
+          const optionsHtml = xiPlayers.map(p => {
+            const isSelected = a[key] === p.id;
+            const isGk = p.id === gkId;
+            let disabled = false;
+            let tag = `${p.pos} • ${computeDynamicOvr(p).dynOvr}`;
+
+            if (blockGk && isGk) {
+              disabled = true;
+              tag = "GK — Locked";
+            } else if (isAtk && (p.id === a.cornerLeft || p.id === a.cornerRight)) {
+              disabled = true;
+              tag = "Corner Taker — Locked";
+            } else if (isAtk && !isSelected) {
+              const other = ATK_CORNER_KEYS.find(k => k !== key && a[k] === p.id);
+              if (other) tag = `Swap w/ ${ASSIGNMENT_LABELS[other]}`;
+            } else if (isDef && !isSelected) {
+              const other = DEF_CORNER_KEYS.find(k => k !== key && a[k] === p.id);
+              if (other) tag = `Swap w/ ${ASSIGNMENT_LABELS[other]}`;
+            }
+
+            return `<option value="${p.id}" ${isSelected ? "selected" : ""} ${disabled ? "disabled" : ""}>${p.name} (${tag})</option>`;
+          }).join("");
+
+          return `
+            <div class="form-group">
+              <label>${label}</label>
+              <select class="fc-select" onchange="updateSetPiece('${key}', this.value)">${optionsHtml}</select>
+            </div>
+          `;
+        };
+
         rightPanelHtml = `
-          <div class="setpiece-group-title">Captain &amp; Set Piece Takers</div>
-          <div class="setpiece-grid">${kickers.map(renderSpSelect).join("")}</div>
-          <div class="setpiece-group-title">Attacking Corners (FC 27 Roles)</div>
-          <div class="setpiece-grid">${cornerRoles.map(renderSpSelect).join("")}</div>
+          <div class="sp-rules-banner">
+            <span><strong>FC 27 Rules Active:</strong> GK locked from outfield roles &bull; Corner Takers locked from box roles &bull; All 5 Attacking &amp; 4 Defensive Corner slots stay unique (auto-swap).</span>
+            <button class="filter-btn active" style="min-height:32px; padding:0 11px;" onclick="autoAssignSetPieces()">&#9889; Auto-Pick</button>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px; max-height:560px; overflow-y:auto; padding-right:4px;">
+            <div class="setpiece-group-title">Captain &amp; Dead-Ball Takers (7)</div>
+            <div class="setpiece-grid">${kickers.map(renderSpSelect).join("")}</div>
+
+            <div class="setpiece-group-title">Attacking Corners — 5 Unique Outfield Roles</div>
+            <div class="setpiece-grid">${atkCornerRoles.map(renderSpSelect).join("")}</div>
+
+            <div class="setpiece-group-title">Defensive Corners — 4 Unique Outfield Roles</div>
+            <div class="setpiece-grid">${defCornerRoles.map(renderSpSelect).join("")}</div>
+
+            <div class="setpiece-group-title">Throw-Ins (2)</div>
+            <div class="setpiece-grid">${throwIns.map(renderSpSelect).join("")}</div>
+          </div>
         `;
       }
 
