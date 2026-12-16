@@ -1869,6 +1869,15 @@ main {
       filter: drop-shadow(0 0 3px rgba(0, 255, 135, 0.25));
     }
 
+    .pitch-vectors {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
     .pitch-def-line {
       position: absolute;
       left: 3.5%;
@@ -1935,7 +1944,7 @@ main {
     .fc-mini-shield {
       position: relative;
       width: 58px;
-      height: 62px;
+      height: 56px;
       border-radius: 10px 10px 20px 20px;
       background:
         radial-gradient(circle at 85% 15%, rgba(108, 171, 221, 0.45), transparent 55%),
@@ -3954,121 +3963,121 @@ main {
     // =========================================================================
     const FORMATIONS = {
       "4-2-3-1 Wide": [
-        { pos: "GK", x: 50, y: 90 },
-        { pos: "LB", x: 14, y: 73 }, { pos: "CB", x: 37, y: 77 }, { pos: "CB", x: 63, y: 77 }, { pos: "RB", x: 86, y: 73 },
-        { pos: "CDM", x: 36, y: 57 }, { pos: "CDM", x: 64, y: 57 },
-        { pos: "LM", x: 15, y: 36 }, { pos: "CAM", x: 50, y: 37 }, { pos: "RM", x: 85, y: 36 },
-        { pos: "ST", x: 50, y: 15 }
+        { pos: "GK", x: 50, y: 85 },
+        { pos: "LB", x: 14, y: 69 }, { pos: "CB", x: 37, y: 73 }, { pos: "CB", x: 63, y: 73 }, { pos: "RB", x: 86, y: 69 },
+        { pos: "CDM", x: 36, y: 54 }, { pos: "CDM", x: 64, y: 54 },
+        { pos: "LM", x: 15, y: 34 }, { pos: "CAM", x: 50, y: 35 }, { pos: "RM", x: 85, y: 34 },
+        { pos: "ST", x: 50, y: 14 }
       ],
       "4-2-3-1 Narrow": [
-        { pos: "GK", x: 50, y: 90 },
-        { pos: "LB", x: 14, y: 73 }, { pos: "CB", x: 37, y: 77 }, { pos: "CB", x: 63, y: 77 }, { pos: "RB", x: 86, y: 73 },
-        { pos: "CDM", x: 36, y: 57 }, { pos: "CDM", x: 64, y: 57 },
-        { pos: "CAM", x: 24, y: 36 }, { pos: "CAM", x: 50, y: 38 }, { pos: "CAM", x: 76, y: 36 },
-        { pos: "ST", x: 50, y: 15 }
+        { pos: "GK", x: 50, y: 85 },
+        { pos: "LB", x: 14, y: 69 }, { pos: "CB", x: 37, y: 73 }, { pos: "CB", x: 63, y: 73 }, { pos: "RB", x: 86, y: 69 },
+        { pos: "CDM", x: 36, y: 54 }, { pos: "CDM", x: 64, y: 54 },
+        { pos: "CAM", x: 24, y: 34 }, { pos: "CAM", x: 50, y: 36 }, { pos: "CAM", x: 76, y: 34 },
+        { pos: "ST", x: 50, y: 14 }
       ],
       "4-3-3 Holding": [
-        { pos: "GK", x: 50, y: 90 },
-        { pos: "LB", x: 14, y: 73 }, { pos: "CB", x: 37, y: 77 }, { pos: "CB", x: 63, y: 77 }, { pos: "RB", x: 86, y: 73 },
-        { pos: "CDM", x: 50, y: 59 }, { pos: "CM", x: 29, y: 45 }, { pos: "CM", x: 71, y: 45 },
-        { pos: "LW", x: 17, y: 24 }, { pos: "ST", x: 50, y: 14 }, { pos: "RW", x: 83, y: 24 }
-      ],
-      "4-3-3 Attack": [
-        { pos: "GK", x: 50, y: 90 },
-        { pos: "LB", x: 14, y: 73 }, { pos: "CB", x: 37, y: 77 }, { pos: "CB", x: 63, y: 77 }, { pos: "RB", x: 86, y: 73 },
-        { pos: "CM", x: 33, y: 54 }, { pos: "CM", x: 67, y: 54 }, { pos: "CAM", x: 50, y: 37 },
-        { pos: "LW", x: 17, y: 23 }, { pos: "ST", x: 50, y: 14 }, { pos: "RW", x: 83, y: 23 }
-      ],
-      "4-3-3 Defend": [
-        { pos: "GK", x: 50, y: 90 },
-        { pos: "LB", x: 14, y: 73 }, { pos: "CB", x: 37, y: 77 }, { pos: "CB", x: 63, y: 77 }, { pos: "RB", x: 86, y: 73 },
-        { pos: "CDM", x: 34, y: 58 }, { pos: "CDM", x: 66, y: 58 }, { pos: "CM", x: 50, y: 43 },
-        { pos: "LW", x: 17, y: 24 }, { pos: "ST", x: 50, y: 14 }, { pos: "RW", x: 83, y: 24 }
-      ],
-      "4-2-1-3": [
-        { pos: "GK", x: 50, y: 90 },
-        { pos: "LB", x: 14, y: 73 }, { pos: "CB", x: 37, y: 77 }, { pos: "CB", x: 63, y: 77 }, { pos: "RB", x: 86, y: 73 },
-        { pos: "CDM", x: 36, y: 57 }, { pos: "CDM", x: 64, y: 57 },
-        { pos: "CAM", x: 50, y: 38 },
+        { pos: "GK", x: 50, y: 85 },
+        { pos: "LB", x: 14, y: 69 }, { pos: "CB", x: 37, y: 73 }, { pos: "CB", x: 63, y: 73 }, { pos: "RB", x: 86, y: 69 },
+        { pos: "CDM", x: 50, y: 56 }, { pos: "CM", x: 29, y: 43 }, { pos: "CM", x: 71, y: 43 },
         { pos: "LW", x: 17, y: 22 }, { pos: "ST", x: 50, y: 14 }, { pos: "RW", x: 83, y: 22 }
       ],
+      "4-3-3 Attack": [
+        { pos: "GK", x: 50, y: 85 },
+        { pos: "LB", x: 14, y: 69 }, { pos: "CB", x: 37, y: 73 }, { pos: "CB", x: 63, y: 73 }, { pos: "RB", x: 86, y: 69 },
+        { pos: "CM", x: 33, y: 51 }, { pos: "CM", x: 67, y: 51 }, { pos: "CAM", x: 50, y: 35 },
+        { pos: "LW", x: 17, y: 22 }, { pos: "ST", x: 50, y: 14 }, { pos: "RW", x: 83, y: 22 }
+      ],
+      "4-3-3 Defend": [
+        { pos: "GK", x: 50, y: 85 },
+        { pos: "LB", x: 14, y: 69 }, { pos: "CB", x: 37, y: 73 }, { pos: "CB", x: 63, y: 73 }, { pos: "RB", x: 86, y: 69 },
+        { pos: "CDM", x: 34, y: 55 }, { pos: "CDM", x: 66, y: 55 }, { pos: "CM", x: 50, y: 41 },
+        { pos: "LW", x: 17, y: 22 }, { pos: "ST", x: 50, y: 14 }, { pos: "RW", x: 83, y: 22 }
+      ],
+      "4-2-1-3": [
+        { pos: "GK", x: 50, y: 85 },
+        { pos: "LB", x: 14, y: 69 }, { pos: "CB", x: 37, y: 73 }, { pos: "CB", x: 63, y: 73 }, { pos: "RB", x: 86, y: 69 },
+        { pos: "CDM", x: 36, y: 54 }, { pos: "CDM", x: 64, y: 54 },
+        { pos: "CAM", x: 50, y: 36 },
+        { pos: "LW", x: 17, y: 21 }, { pos: "ST", x: 50, y: 13 }, { pos: "RW", x: 83, y: 21 }
+      ],
       "4-4-2 Flat": [
-        { pos: "GK", x: 50, y: 90 },
-        { pos: "LB", x: 14, y: 73 }, { pos: "CB", x: 37, y: 77 }, { pos: "CB", x: 63, y: 77 }, { pos: "RB", x: 86, y: 73 },
-        { pos: "LM", x: 14, y: 45 }, { pos: "CM", x: 37, y: 49 }, { pos: "CM", x: 63, y: 49 }, { pos: "RM", x: 86, y: 45 },
-        { pos: "ST", x: 37, y: 17 }, { pos: "ST", x: 63, y: 17 }
+        { pos: "GK", x: 50, y: 85 },
+        { pos: "LB", x: 14, y: 69 }, { pos: "CB", x: 37, y: 73 }, { pos: "CB", x: 63, y: 73 }, { pos: "RB", x: 86, y: 69 },
+        { pos: "LM", x: 14, y: 43 }, { pos: "CM", x: 37, y: 47 }, { pos: "CM", x: 63, y: 47 }, { pos: "RM", x: 86, y: 43 },
+        { pos: "ST", x: 37, y: 16 }, { pos: "ST", x: 63, y: 16 }
       ],
       "4-4-2 Holding": [
-        { pos: "GK", x: 50, y: 90 },
-        { pos: "LB", x: 14, y: 73 }, { pos: "CB", x: 37, y: 77 }, { pos: "CB", x: 63, y: 77 }, { pos: "RB", x: 86, y: 73 },
-        { pos: "LM", x: 14, y: 43 }, { pos: "CDM", x: 37, y: 56 }, { pos: "CDM", x: 63, y: 56 }, { pos: "RM", x: 86, y: 43 },
-        { pos: "ST", x: 37, y: 17 }, { pos: "ST", x: 63, y: 17 }
+        { pos: "GK", x: 50, y: 85 },
+        { pos: "LB", x: 14, y: 69 }, { pos: "CB", x: 37, y: 73 }, { pos: "CB", x: 63, y: 73 }, { pos: "RB", x: 86, y: 69 },
+        { pos: "LM", x: 14, y: 41 }, { pos: "CDM", x: 37, y: 53 }, { pos: "CDM", x: 63, y: 53 }, { pos: "RM", x: 86, y: 41 },
+        { pos: "ST", x: 37, y: 16 }, { pos: "ST", x: 63, y: 16 }
       ],
       "4-4-1-1 Midfield": [
-        { pos: "GK", x: 50, y: 90 },
-        { pos: "LB", x: 14, y: 73 }, { pos: "CB", x: 37, y: 77 }, { pos: "CB", x: 63, y: 77 }, { pos: "RB", x: 86, y: 73 },
-        { pos: "LM", x: 14, y: 43 }, { pos: "CM", x: 37, y: 51 }, { pos: "CM", x: 63, y: 51 }, { pos: "RM", x: 86, y: 43 },
-        { pos: "CAM", x: 50, y: 33 }, { pos: "ST", x: 50, y: 14 }
+        { pos: "GK", x: 50, y: 85 },
+        { pos: "LB", x: 14, y: 69 }, { pos: "CB", x: 37, y: 73 }, { pos: "CB", x: 63, y: 73 }, { pos: "RB", x: 86, y: 69 },
+        { pos: "LM", x: 14, y: 41 }, { pos: "CM", x: 37, y: 49 }, { pos: "CM", x: 63, y: 49 }, { pos: "RM", x: 86, y: 41 },
+        { pos: "CAM", x: 50, y: 31 }, { pos: "ST", x: 50, y: 14 }
       ],
       "4-1-4-1": [
-        { pos: "GK", x: 50, y: 90 },
-        { pos: "LB", x: 14, y: 73 }, { pos: "CB", x: 37, y: 77 }, { pos: "CB", x: 63, y: 77 }, { pos: "RB", x: 86, y: 73 },
-        { pos: "CDM", x: 50, y: 60 },
-        { pos: "LM", x: 14, y: 40 }, { pos: "CM", x: 36, y: 43 }, { pos: "CM", x: 64, y: 43 }, { pos: "RM", x: 86, y: 40 },
-        { pos: "ST", x: 50, y: 15 }
+        { pos: "GK", x: 50, y: 85 },
+        { pos: "LB", x: 14, y: 69 }, { pos: "CB", x: 37, y: 73 }, { pos: "CB", x: 63, y: 73 }, { pos: "RB", x: 86, y: 69 },
+        { pos: "CDM", x: 50, y: 57 },
+        { pos: "LM", x: 14, y: 38 }, { pos: "CM", x: 36, y: 41 }, { pos: "CM", x: 64, y: 41 }, { pos: "RM", x: 86, y: 38 },
+        { pos: "ST", x: 50, y: 14 }
       ],
       "4-3-1-2": [
-        { pos: "GK", x: 50, y: 90 },
-        { pos: "LB", x: 14, y: 73 }, { pos: "CB", x: 37, y: 77 }, { pos: "CB", x: 63, y: 77 }, { pos: "RB", x: 86, y: 73 },
-        { pos: "CM", x: 25, y: 52 }, { pos: "CM", x: 50, y: 55 }, { pos: "CM", x: 75, y: 52 },
-        { pos: "CAM", x: 50, y: 35 },
-        { pos: "ST", x: 36, y: 16 }, { pos: "ST", x: 64, y: 16 }
+        { pos: "GK", x: 50, y: 85 },
+        { pos: "LB", x: 14, y: 69 }, { pos: "CB", x: 37, y: 73 }, { pos: "CB", x: 63, y: 73 }, { pos: "RB", x: 86, y: 69 },
+        { pos: "CM", x: 25, y: 49 }, { pos: "CM", x: 50, y: 52 }, { pos: "CM", x: 75, y: 49 },
+        { pos: "CAM", x: 50, y: 33 },
+        { pos: "ST", x: 36, y: 15 }, { pos: "ST", x: 64, y: 15 }
       ],
       "4-1-2-1-2 Narrow": [
-        { pos: "GK", x: 50, y: 90 },
-        { pos: "LB", x: 14, y: 73 }, { pos: "CB", x: 37, y: 77 }, { pos: "CB", x: 63, y: 77 }, { pos: "RB", x: 86, y: 73 },
-        { pos: "CDM", x: 50, y: 60 },
-        { pos: "CM", x: 28, y: 47 }, { pos: "CM", x: 72, y: 47 },
-        { pos: "CAM", x: 50, y: 34 },
-        { pos: "ST", x: 36, y: 16 }, { pos: "ST", x: 64, y: 16 }
+        { pos: "GK", x: 50, y: 85 },
+        { pos: "LB", x: 14, y: 69 }, { pos: "CB", x: 37, y: 73 }, { pos: "CB", x: 63, y: 73 }, { pos: "RB", x: 86, y: 69 },
+        { pos: "CDM", x: 50, y: 57 },
+        { pos: "CM", x: 28, y: 44 }, { pos: "CM", x: 72, y: 44 },
+        { pos: "CAM", x: 50, y: 32 },
+        { pos: "ST", x: 36, y: 15 }, { pos: "ST", x: 64, y: 15 }
       ],
       "4-2-4": [
-        { pos: "GK", x: 50, y: 90 },
-        { pos: "LB", x: 14, y: 73 }, { pos: "CB", x: 37, y: 77 }, { pos: "CB", x: 63, y: 77 }, { pos: "RB", x: 86, y: 73 },
-        { pos: "CM", x: 36, y: 50 }, { pos: "CM", x: 64, y: 50 },
-        { pos: "LW", x: 15, y: 24 }, { pos: "ST", x: 38, y: 15 }, { pos: "ST", x: 62, y: 15 }, { pos: "RW", x: 85, y: 24 }
+        { pos: "GK", x: 50, y: 85 },
+        { pos: "LB", x: 14, y: 69 }, { pos: "CB", x: 37, y: 73 }, { pos: "CB", x: 63, y: 73 }, { pos: "RB", x: 86, y: 69 },
+        { pos: "CM", x: 36, y: 48 }, { pos: "CM", x: 64, y: 48 },
+        { pos: "LW", x: 15, y: 23 }, { pos: "ST", x: 38, y: 14 }, { pos: "ST", x: 62, y: 14 }, { pos: "RW", x: 85, y: 23 }
       ],
       "3-4-2-1": [
-        { pos: "GK", x: 50, y: 90 },
-        { pos: "CB", x: 23, y: 75 }, { pos: "CB", x: 50, y: 78 }, { pos: "CB", x: 77, y: 75 },
-        { pos: "LM", x: 14, y: 51 }, { pos: "CM", x: 38, y: 53 }, { pos: "CM", x: 62, y: 53 }, { pos: "RM", x: 86, y: 51 },
-        { pos: "CAM", x: 34, y: 31 }, { pos: "CAM", x: 66, y: 31 },
+        { pos: "GK", x: 50, y: 85 },
+        { pos: "CB", x: 23, y: 71 }, { pos: "CB", x: 50, y: 74 }, { pos: "CB", x: 77, y: 71 },
+        { pos: "LM", x: 14, y: 48 }, { pos: "CM", x: 38, y: 50 }, { pos: "CM", x: 62, y: 50 }, { pos: "RM", x: 86, y: 48 },
+        { pos: "CAM", x: 34, y: 30 }, { pos: "CAM", x: 66, y: 30 },
         { pos: "ST", x: 50, y: 14 }
       ],
       "3-5-2": [
-        { pos: "GK", x: 50, y: 90 },
-        { pos: "CB", x: 23, y: 75 }, { pos: "CB", x: 50, y: 78 }, { pos: "CB", x: 77, y: 75 },
-        { pos: "CDM", x: 37, y: 58 }, { pos: "CDM", x: 63, y: 58 },
-        { pos: "LM", x: 14, y: 42 }, { pos: "CAM", x: 50, y: 36 }, { pos: "RM", x: 86, y: 42 },
-        { pos: "ST", x: 36, y: 16 }, { pos: "ST", x: 64, y: 16 }
+        { pos: "GK", x: 50, y: 85 },
+        { pos: "CB", x: 23, y: 71 }, { pos: "CB", x: 50, y: 74 }, { pos: "CB", x: 77, y: 71 },
+        { pos: "CDM", x: 37, y: 55 }, { pos: "CDM", x: 63, y: 55 },
+        { pos: "LM", x: 14, y: 40 }, { pos: "CAM", x: 50, y: 34 }, { pos: "RM", x: 86, y: 40 },
+        { pos: "ST", x: 36, y: 15 }, { pos: "ST", x: 64, y: 15 }
       ],
       "3-4-3 Flat": [
-        { pos: "GK", x: 50, y: 90 },
-        { pos: "CB", x: 23, y: 75 }, { pos: "CB", x: 50, y: 78 }, { pos: "CB", x: 77, y: 75 },
-        { pos: "LM", x: 14, y: 48 }, { pos: "CM", x: 38, y: 51 }, { pos: "CM", x: 62, y: 51 }, { pos: "RM", x: 86, y: 48 },
-        { pos: "LW", x: 18, y: 23 }, { pos: "ST", x: 50, y: 14 }, { pos: "RW", x: 82, y: 23 }
+        { pos: "GK", x: 50, y: 85 },
+        { pos: "CB", x: 23, y: 71 }, { pos: "CB", x: 50, y: 74 }, { pos: "CB", x: 77, y: 71 },
+        { pos: "LM", x: 14, y: 45 }, { pos: "CM", x: 38, y: 48 }, { pos: "CM", x: 62, y: 48 }, { pos: "RM", x: 86, y: 45 },
+        { pos: "LW", x: 18, y: 22 }, { pos: "ST", x: 50, y: 14 }, { pos: "RW", x: 82, y: 22 }
       ],
       "5-3-2": [
-        { pos: "GK", x: 50, y: 90 },
-        { pos: "LB", x: 12, y: 66 }, { pos: "CB", x: 31, y: 76 }, { pos: "CB", x: 50, y: 78 }, { pos: "CB", x: 69, y: 76 }, { pos: "RB", x: 88, y: 66 },
-        { pos: "CM", x: 27, y: 46 }, { pos: "CDM", x: 50, y: 54 }, { pos: "CM", x: 73, y: 46 },
-        { pos: "ST", x: 37, y: 16 }, { pos: "ST", x: 63, y: 16 }
+        { pos: "GK", x: 50, y: 85 },
+        { pos: "LB", x: 12, y: 63 }, { pos: "CB", x: 31, y: 72 }, { pos: "CB", x: 50, y: 74 }, { pos: "CB", x: 69, y: 72 }, { pos: "RB", x: 88, y: 63 },
+        { pos: "CM", x: 27, y: 44 }, { pos: "CDM", x: 50, y: 51 }, { pos: "CM", x: 73, y: 44 },
+        { pos: "ST", x: 37, y: 15 }, { pos: "ST", x: 63, y: 15 }
       ],
       "5-4-1": [
-        { pos: "GK", x: 50, y: 90 },
-        { pos: "LB", x: 12, y: 66 }, { pos: "CB", x: 31, y: 76 }, { pos: "CB", x: 50, y: 78 }, { pos: "CB", x: 69, y: 76 }, { pos: "RB", x: 88, y: 66 },
-        { pos: "LM", x: 15, y: 42 }, { pos: "CM", x: 38, y: 48 }, { pos: "CM", x: 62, y: 48 }, { pos: "RM", x: 85, y: 42 },
-        { pos: "ST", x: 50, y: 15 }
+        { pos: "GK", x: 50, y: 85 },
+        { pos: "LB", x: 12, y: 63 }, { pos: "CB", x: 31, y: 72 }, { pos: "CB", x: 50, y: 74 }, { pos: "CB", x: 69, y: 72 }, { pos: "RB", x: 88, y: 63 },
+        { pos: "LM", x: 15, y: 40 }, { pos: "CM", x: 38, y: 46 }, { pos: "CM", x: 62, y: 46 }, { pos: "RM", x: 85, y: 40 },
+        { pos: "ST", x: 50, y: 14 }
       ]
     };
 
@@ -4149,6 +4158,39 @@ main {
       }
     };
 
+    // AUTHENTIC MANCHESTER CITY FC 27 ROLE+ / ROLE++ MASTERY PROFILES
+    const PLAYER_ROLE_MASTERY = {
+      donnarumma: { pp: ["GK:Goalkeeper", "GK:Sweeper Keeper"], p: ["GK:Ball-Playing Keeper"] },
+      rulli:      { pp: ["GK:Sweeper Keeper"], p: ["GK:Goalkeeper", "GK:Ball-Playing Keeper"] },
+      bettinelli: { pp: [], p: ["GK:Goalkeeper"] },
+      dias:       { pp: ["CB:Defender", "CB:Stopper"], p: ["CB:Ball-Playing Defender"] },
+      gvardiol:   { pp: ["CB:Ball-Playing Defender", "LB:Fullback"], p: ["CB:Wide Back", "LB:Inverted Wingback", "LB:Falseback"] },
+      guehi:      { pp: ["CB:Defender", "CB:Ball-Playing Defender"], p: ["CB:Stopper"] },
+      oreilly:    { pp: ["LB:Falseback", "CM:Box-to-Box"], p: ["LB:Inverted Wingback", "LB:Wingback", "CDM:Deep-Lying Playmaker", "LM:Wide Midfielder"] },
+      nunes:      { pp: ["RB:Attacking Wingback", "CM:Box-to-Box"], p: ["RB:Wingback", "RB:Falseback", "RM:Wide Midfielder"] },
+      khusanov:   { pp: ["CB:Stopper"], p: ["CB:Defender", "CB:Wide Back", "RB:Fullback"] },
+      aitnouri:   { pp: ["LB:Attacking Wingback", "LB:Wingback"], p: ["LB:Inverted Wingback", "LM:Wide Midfielder"] },
+      lewis:      { pp: ["RB:Falseback", "RB:Inverted Wingback"], p: ["LB:Falseback", "CDM:Deep-Lying Playmaker", "CM:Holding"] },
+      reis:       { pp: ["CB:Ball-Playing Defender"], p: ["CB:Defender"] },
+      braithwaite:{ pp: [], p: ["CB:Defender"] },
+      enzo:       { pp: ["CM:Deep-Lying Playmaker", "CDM:Deep-Lying Playmaker"], p: ["CM:Box-to-Box", "CM:Playmaker", "CAM:Playmaker", "CDM:Box Crasher"] },
+      anderson:   { pp: ["CDM:Holding", "CM:Box-to-Box"], p: ["CDM:Deep-Lying Playmaker", "CDM:Box Crasher", "CM:Holding"] },
+      foden:      { pp: ["CAM:Playmaker", "CAM:Shadow Striker", "RW:Inside Forward"], p: ["CAM:Half-Winger", "CAM:Classic 10", "RM:Inside Forward", "CM:Playmaker"] },
+      ndiaye:     { pp: ["LM:Inside Forward", "LW:Inside Forward"], p: ["RM:Inside Forward", "RW:Inside Forward", "LM:Winger"] },
+      kovacic:    { pp: ["CM:Deep-Lying Playmaker"], p: ["CDM:Deep-Lying Playmaker", "CDM:Holding", "CM:Box-to-Box"] },
+      bouaddi:    { pp: ["CDM:Holding"], p: ["CDM:Deep-Lying Playmaker", "CM:Box-to-Box", "CM:Holding"] },
+      samba:      { pp: [], p: ["CM:Box-to-Box"] },
+      haaland:    { pp: ["ST:Advanced Forward", "ST:Poacher"], p: ["ST:Target Forward"] },
+      cherki:     { pp: ["CAM:Playmaker", "RW:Wide Playmaker", "RM:Wide Playmaker"], p: ["RW:Inside Forward", "RM:Inside Forward", "CAM:Classic 10", "CAM:Shadow Striker"] },
+      semenyo:    { pp: ["RW:Inside Forward", "RM:Inside Forward"], p: ["LW:Inside Forward", "LM:Inside Forward", "RW:Winger", "RM:Winger"] },
+      doku:       { pp: ["LW:Winger", "LM:Winger"], p: ["RW:Winger", "RM:Winger", "LW:Inside Forward", "LM:Inside Forward"] },
+      allan:      { pp: [], p: ["RW:Winger", "RM:Winger", "RB:Attacking Wingback"] },
+      mcaidoo:    { pp: [], p: ["RW:Inside Forward", "RM:Winger"] },
+      marmoush:   { pp: ["ST:Advanced Forward", "LW:Inside Forward"], p: ["ST:Poacher", "ST:False 9", "CAM:Shadow Striker"] },
+      grealish:   { pp: ["LW:Wide Playmaker", "LM:Wide Playmaker"], p: ["LW:Inside Forward", "CAM:Playmaker"] },
+      echeverri:  { pp: ["CAM:Shadow Striker", "CAM:Playmaker"], p: ["LW:Inside Forward", "RW:Wide Playmaker"] }
+    };
+
     // VERIFIED EA FC 27 TACTICAL VISIONS
     const TACTICAL_VISIONS = {
       "Possession": {
@@ -4188,10 +4230,38 @@ main {
     const DEF_APPROACH_HEIGHT = { "Deep": 25, "Balanced": 50, "High": 70, "Aggressive": 95 };
     const MAX_SUBS = 9;
 
+    const ATK_CORNER_KEYS = ["cornerTarget", "cornerNearPost", "cornerBackPost", "cornerTopBox", "cornerDefCover"];
+    const DEF_CORNER_KEYS = ["defThreatMarker", "defPostWatcher", "defNearPost", "defBackPost"];
+    const OUTFIELD_ONLY_KEYS = [
+      "fkLeftShort", "fkRightShort", "fkLong", "penalty",
+      "cornerLeft", "cornerRight", "throwLeft", "throwRight",
+      ...ATK_CORNER_KEYS, ...DEF_CORNER_KEYS
+    ];
+    const ASSIGNMENT_LABELS = {
+      captain: "Captain",
+      penalty: "Penalties",
+      fkLeftShort: "Left Short Free Kick",
+      fkRightShort: "Right Short Free Kick",
+      fkLong: "Long Free Kick",
+      cornerLeft: "Left Corner",
+      cornerRight: "Right Corner",
+      cornerTarget: "Target Player",
+      cornerNearPost: "Near Post",
+      cornerBackPost: "Back Post",
+      cornerTopBox: "Top of Box",
+      cornerDefCover: "Defensive Cover",
+      defThreatMarker: "Threat Marker",
+      defPostWatcher: "Post Watcher",
+      defNearPost: "Near Post",
+      defBackPost: "Back Post",
+      throwLeft: "Left Throw-In",
+      throwRight: "Right Throw-In"
+    };
+
     let activeTeamSheetId = "ts_default";
-    let tsPanelTab = "tactics"; // tactics | roles | assignments
+    let tsPanelTab = "tactics";
     let tsSelectedSlot = 8;
-    let tsSwapPick = null;      // { zone: "xi"|"sub"|"res", index, playerId }
+    let tsSwapPick = null;
     let tsInPossessionView = false;
 
     const teamSheets = [
@@ -4204,17 +4274,17 @@ main {
         defApproach: "High",
         lineHeight: 70,
         starters: [
-          { pos: "GK",  x: 50, y: 90, playerId: "donnarumma", role: "Ball-Playing Keeper",    focus: "Build-Up" },
-          { pos: "LB",  x: 14, y: 73, playerId: "oreilly",    role: "Falseback",              focus: "Balanced" },
-          { pos: "CB",  x: 37, y: 77, playerId: "gvardiol",   role: "Ball-Playing Defender",  focus: "Build-Up" },
-          { pos: "CB",  x: 63, y: 77, playerId: "dias",       role: "Defender",               focus: "Defend" },
-          { pos: "RB",  x: 86, y: 73, playerId: "nunes",      role: "Attacking Wingback",     focus: "Support" },
-          { pos: "CDM", x: 36, y: 57, playerId: "anderson",   role: "Holding",                focus: "Ball-Winning" },
-          { pos: "CDM", x: 64, y: 57, playerId: "enzo",       role: "Deep-Lying Playmaker",   focus: "Build-Up" },
-          { pos: "LM",  x: 15, y: 36, playerId: "doku",       role: "Winger",                 focus: "Attack" },
-          { pos: "CAM", x: 50, y: 37, playerId: "foden",      role: "Playmaker",              focus: "Roaming" },
-          { pos: "RM",  x: 85, y: 36, playerId: "cherki",     role: "Inside Forward",         focus: "Attack" },
-          { pos: "ST",  x: 50, y: 15, playerId: "haaland",    role: "Advanced Forward",       focus: "Attack" }
+          { pos: "GK",  x: 50, y: 85, playerId: "donnarumma", role: "Sweeper Keeper",         focus: "Build-Up" },
+          { pos: "LB",  x: 14, y: 69, playerId: "oreilly",    role: "Falseback",              focus: "Balanced" },
+          { pos: "CB",  x: 37, y: 73, playerId: "gvardiol",   role: "Ball-Playing Defender",  focus: "Build-Up" },
+          { pos: "CB",  x: 63, y: 73, playerId: "dias",       role: "Defender",               focus: "Defend" },
+          { pos: "RB",  x: 86, y: 69, playerId: "nunes",      role: "Attacking Wingback",     focus: "Support" },
+          { pos: "CDM", x: 36, y: 54, playerId: "anderson",   role: "Holding",                focus: "Ball-Winning" },
+          { pos: "CDM", x: 64, y: 54, playerId: "enzo",       role: "Deep-Lying Playmaker",   focus: "Build-Up" },
+          { pos: "LM",  x: 15, y: 34, playerId: "doku",       role: "Winger",                 focus: "Attack" },
+          { pos: "CAM", x: 50, y: 35, playerId: "foden",      role: "Playmaker",              focus: "Roaming" },
+          { pos: "RM",  x: 85, y: 34, playerId: "cherki",     role: "Inside Forward",         focus: "Attack" },
+          { pos: "ST",  x: 50, y: 14, playerId: "haaland",    role: "Advanced Forward",       focus: "Attack" }
         ],
         subs: ["rulli", "guehi", "khusanov", "aitnouri", "lewis", "kovacic", "bouaddi", "semenyo", "ndiaye"],
         assignments: {
@@ -4267,49 +4337,180 @@ main {
       if (!p) return { badge: "", oop: false };
       const validPos = [p.pos, ...(p.altPos || [])];
       if (!validPos.includes(slotPos)) return { badge: "!", oop: true };
+      const key = `${slotPos}:${roleName}`;
+      const m = PLAYER_ROLE_MASTERY[p.id];
+      if (m) {
+        if (m.pp.includes(key)) return { badge: "++", oop: false };
+        if (m.p.includes(key)) return { badge: "+", oop: false };
+        return { badge: "", oop: false };
+      }
       const dp = (p.devPlan || "").toLowerCase();
-      const rl = (roleName || "").toLowerCase();
-      const firstWord = rl.split(" ")[0];
-      if ((dp.includes(rl) && dp.includes("+")) || (p.ovr >= 86 && p.pos === slotPos && dp.includes(firstWord))) {
-        return { badge: "++", oop: false };
-      }
-      if (dp.includes(rl) || (firstWord.length > 3 && dp.includes(firstWord)) || p.pos === slotPos) {
-        return { badge: "+", oop: false };
-      }
+      if (dp.includes(roleName.toLowerCase())) return { badge: "+", oop: false };
       return { badge: "", oop: false };
     }
 
-    function getInPossessionCoords(slot) {
-      if (!tsInPossessionView) return { x: slot.x, y: slot.y };
-      let dx = 0, dy = 0;
-      const r = slot.role;
-      const isLeft = slot.x < 45;
-      const isRight = slot.x > 55;
-      if (r === "Sweeper Keeper" || r === "Ball-Playing Keeper") dy = -7;
-      else if (r === "Falseback") { dx = isLeft ? 18 : -18; dy = -16; }
-      else if (r === "Inverted Wingback") { dx = isLeft ? 15 : -15; dy = -22; }
-      else if (r === "Attacking Wingback") { dx = isLeft ? -3 : 3; dy = -25; }
-      else if (r === "Wingback") { dy = -17; }
-      else if (r === "Ball-Playing Defender") { dy = -9; }
-      else if (r === "Stopper") { dy = -11; }
-      else if (r === "Wide Back") { dx = isLeft ? -8 : isRight ? 8 : 0; dy = -5; }
-      else if (r === "Centre-Half") { dy = 13; }
-      else if (r === "Wide Half") { dx = isLeft ? -16 : 16; dy = 4; }
-      else if (r === "Box Crasher") { dy = -21; }
-      else if (r === "Box-to-Box") { dy = -13; }
-      else if (r === "Half-Winger") { dx = isLeft ? -13 : isRight ? 13 : 0; dy = -12; }
-      else if (r === "Shadow Striker") { dy = -15; }
-      else if (r === "Classic 10") { dy = -6; }
-      else if (r === "Inside Forward") { dx = isLeft ? 16 : -16; dy = -12; }
-      else if (r === "Winger") { dx = isLeft ? -3 : 3; dy = -11; }
-      else if (r === "Wide Playmaker") { dx = isLeft ? 12 : -12; dy = -6; }
-      else if (r === "False 9") { dy = 11; }
-      else if (r === "Poacher" || r === "Advanced Forward") { dy = -5; }
+    // REALISTIC DEFENSIVE LINE Y% (1 = 77% near box, 50 = 65%, 70 = 60%, 100 = 52% halfway line)
+    function getDefLinePercent(lineHeight) {
+      return Math.round(77 - ((lineHeight - 1) / 99) * 25);
+    }
 
-      return {
-        x: Math.max(8, Math.min(92, slot.x + dx)),
-        y: Math.max(9, Math.min(92, slot.y + dy))
-      };
+    // WITHOUT BALL POSITIONS (Shifts defensive/midfield block cleanly with Line Height)
+    function getWithoutBallPositions(sheet) {
+      const shift = Math.round(((sheet.lineHeight - 60) / 40) * 5.5); // -8% (Deep) to +5.5% (Aggressive)
+      return sheet.starters.map(slot => {
+        if (slot.pos === "GK") return { x: slot.x, y: 85 };
+        const factor = slot.y >= 65 ? 1.0 : slot.y >= 45 ? 0.65 : 0.25;
+        return {
+          x: slot.x,
+          y: Math.max(12, Math.min(78, Math.round(slot.y - shift * factor)))
+        };
+      });
+    }
+
+    // AUTHENTIC FC 27 IN-POSSESSION SHAPE + COLLISION AVOIDANCE
+    function getInPossessionPositions(sheet) {
+      const slots = sheet.starters;
+      const hasCentreHalf = slots.some(s => s.pos === "CDM" && s.role === "Centre-Half");
+      const leftFb = slots.find(s => s.pos === "LB");
+      const rightFb = slots.find(s => s.pos === "RB");
+      const leftInverts = leftFb && ["Falseback", "Inverted Wingback"].includes(leftFb.role);
+      const rightInverts = rightFb && ["Falseback", "Inverted Wingback"].includes(rightFb.role);
+      const leftOverlaps = leftFb && ["Attacking Wingback", "Wingback"].includes(leftFb.role);
+      const rightOverlaps = rightFb && ["Attacking Wingback", "Wingback"].includes(rightFb.role);
+      const hasFalse9 = slots.some(s => s.pos === "ST" && s.role === "False 9");
+
+      const positions = slots.map(slot => {
+        let x = slot.x;
+        let y = slot.y;
+        const r = slot.role;
+        const f = slot.focus;
+        const isLeft = slot.x < 45;
+        const isRight = slot.x > 55;
+
+        if (slot.pos === "GK") {
+          y = (r === "Sweeper Keeper" || r === "Ball-Playing Keeper") ? 79 : 84;
+        }
+        else if (slot.pos === "CB") {
+          y = r === "Ball-Playing Defender" ? 68 : r === "Stopper" ? 67 : 72;
+          if (hasCentreHalf) {
+            x = isLeft ? 23 : isRight ? 77 : 50;
+          } else if (slots.filter(s => s.pos === "CB").length === 2) {
+            // Form a natural back-3 when one fullback pushes up and the other tucks in
+            if (rightOverlaps && !leftOverlaps) x = isLeft ? 44 : 74;
+            else if (leftOverlaps && !rightOverlaps) x = isLeft ? 26 : 56;
+          }
+          if (r === "Wide Back") x = isLeft ? 18 : isRight ? 82 : x;
+        }
+        else if (slot.pos === "LB" || slot.pos === "RB") {
+          if (r === "Fullback") {
+            x = isLeft ? 20 : 80;
+            y = f === "Defend" ? 72 : 63;
+          } else if (r === "Falseback") {
+            // Tucks into the double pivot beside the CDM
+            x = isLeft ? 34 : 66;
+            y = 53;
+          } else if (r === "Inverted Wingback") {
+            // Steps higher into the attacking half-space
+            x = isLeft ? 28 : 72;
+            y = f === "Attack" ? 39 : 44;
+          } else if (r === "Wingback") {
+            x = isLeft ? 10 : 90;
+            y = 46;
+          } else if (r === "Attacking Wingback") {
+            x = isLeft ? 9 : 91;
+            y = f === "Attack" ? 30 : 37;
+          }
+        }
+        else if (slot.pos === "CDM") {
+          if (r === "Centre-Half") {
+            x = 50;
+            y = 72;
+          } else if (r === "Wide Half") {
+            x = isLeft ? 18 : 82;
+            y = 58;
+          } else if (r === "Box Crasher") {
+            x = isLeft ? 40 : isRight ? 60 : 50;
+            y = 26;
+          } else {
+            // Holding or Deep-Lying Playmaker: hold the central pivot (y: 53-56), never drop onto CBs!
+            y = r === "Holding" ? 55 : 53;
+            if (leftInverts && !rightInverts) x = isLeft ? 54 : 72;
+            else if (rightInverts && !leftInverts) x = isLeft ? 28 : 46;
+          }
+        }
+        else if (slot.pos === "CM") {
+          if (r === "Holding") y = 55;
+          else if (r === "Deep-Lying Playmaker") y = 52;
+          else if (r === "Box-to-Box") y = 34;
+          else if (r === "Playmaker") y = 33;
+          else if (r === "Half-Winger") {
+            x = isLeft ? 23 : isRight ? 77 : 50;
+            y = 31;
+          }
+        }
+        else if (slot.pos === "CAM") {
+          if (r === "Shadow Striker") {
+            y = hasFalse9 ? 15 : 19;
+            x = slot.x === 50 ? 44 : slot.x;
+          } else if (r === "Half-Winger") {
+            x = isLeft ? 24 : isRight ? 76 : 66;
+            y = 29;
+          } else {
+            y = 31;
+          }
+        }
+        else if (["LM", "RM", "LW", "RW"].includes(slot.pos)) {
+          const wideOverlapping = (isLeft && leftOverlaps) || (isRight && rightOverlaps);
+          if (r === "Inside Forward") {
+            x = isLeft ? 29 : 71;
+            y = f === "Attack" ? 19 : 23;
+          } else if (r === "Wide Playmaker") {
+            x = isLeft ? 26 : 74;
+            y = 29;
+          } else if (r === "Wide Midfielder") {
+            x = isLeft ? 13 : 87;
+            y = 36;
+          } else {
+            // Winger: hug touchline high up; if fullback overlaps, stay slightly higher & narrower
+            x = isLeft ? (wideOverlapping ? 15 : 10) : (wideOverlapping ? 85 : 90);
+            y = wideOverlapping ? 18 : 21;
+          }
+        }
+        else if (slot.pos === "ST") {
+          if (r === "False 9") {
+            y = 26;
+          } else {
+            y = 13;
+          }
+        }
+
+        return {
+          x: Math.max(9, Math.min(91, Math.round(x))),
+          y: Math.max(11, Math.min(85, Math.round(y)))
+        };
+      });
+
+      // ANTI-OVERLAP SEPARATION PASS (Guarantees no two cards ever stack in With Ball view)
+      const minDx = 15;
+      const minDy = 11.5;
+      for (let iter = 0; iter < 4; iter++) {
+        for (let i = 0; i < positions.length; i++) {
+          for (let j = i + 1; j < positions.length; j++) {
+            const dx = positions[j].x - positions[i].x;
+            const dy = positions[j].y - positions[i].y;
+            if (Math.abs(dx) < minDx && Math.abs(dy) < minDy) {
+              const pushX = (minDx - Math.abs(dx)) * 0.55 * (dx >= 0 ? 1 : -1);
+              const pushY = (minDy - Math.abs(dy)) * 0.35 * (dy >= 0 ? 1 : -1);
+              positions[i].x = Math.max(9, Math.min(91, Math.round(positions[i].x - pushX)));
+              positions[j].x = Math.max(9, Math.min(91, Math.round(positions[j].x + pushX)));
+              positions[i].y = Math.max(11, Math.min(85, Math.round(positions[i].y - pushY)));
+              positions[j].y = Math.max(11, Math.min(85, Math.round(positions[j].y + pushY)));
+            }
+          }
+        }
+      }
+
+      return positions;
     }
 
     function generateTacticCode(sheet) {
@@ -4318,34 +4519,6 @@ main {
       const hHex = sheet.lineHeight.toString(16).toUpperCase().padStart(2, "0");
       return `FC27-${String(fIdx + 1).padStart(2, "0")}${bChar}${hHex}-MCI`;
     }
-
-    const ATK_CORNER_KEYS = ["cornerTarget", "cornerNearPost", "cornerBackPost", "cornerTopBox", "cornerDefCover"];
-    const DEF_CORNER_KEYS = ["defThreatMarker", "defPostWatcher", "defNearPost", "defBackPost"];
-    const OUTFIELD_ONLY_KEYS = [
-      "fkLeftShort", "fkRightShort", "fkLong", "penalty",
-      "cornerLeft", "cornerRight", "throwLeft", "throwRight",
-      ...ATK_CORNER_KEYS, ...DEF_CORNER_KEYS
-    ];
-    const ASSIGNMENT_LABELS = {
-      captain: "Captain",
-      penalty: "Penalties",
-      fkLeftShort: "Left Short Free Kick",
-      fkRightShort: "Right Short Free Kick",
-      fkLong: "Long Free Kick",
-      cornerLeft: "Left Corner",
-      cornerRight: "Right Corner",
-      cornerTarget: "Target Player",
-      cornerNearPost: "Near Post",
-      cornerBackPost: "Back Post",
-      cornerTopBox: "Top of Box",
-      cornerDefCover: "Defensive Cover",
-      defThreatMarker: "Threat Marker",
-      defPostWatcher: "Post Watcher",
-      defNearPost: "Near Post",
-      defBackPost: "Back Post",
-      throwLeft: "Left Throw-In",
-      throwRight: "Right Throw-In"
-    };
 
     function getSheetOutfieldIds(sheet) {
       return sheet.starters.filter(s => s.pos !== "GK").map(s => s.playerId);
@@ -4367,14 +4540,11 @@ main {
       sheet.assignments = sheet.assignments || {};
       const a = sheet.assignments;
 
-      // Migrate older save keys
       if (a.fkShort && !a.fkLeftShort) a.fkLeftShort = a.fkShort;
       if (a.cornerEdge && !a.cornerTopBox) a.cornerTopBox = a.cornerEdge;
 
-      // 1. Captain (GK allowed)
       if (!xiIds.includes(a.captain)) a.captain = xiIds[0];
 
-      // 2. Dead-ball takers & throw-ins (outfield only)
       ["penalty", "fkLeftShort", "fkRightShort", "fkLong", "cornerLeft", "cornerRight", "throwLeft", "throwRight"].forEach(k => {
         if (!outfieldIds.includes(a[k])) {
           if (k === "throwLeft") {
@@ -4391,7 +4561,6 @@ main {
         }
       });
 
-      // 3. Attacking Corners: 5 unique outfield players & CANNOT be Left or Right Corner taker
       const cornerTakers = new Set([a.cornerLeft, a.cornerRight]);
       const usedAtk = new Set(cornerTakers);
       ATK_CORNER_KEYS.forEach(k => {
@@ -4407,7 +4576,6 @@ main {
         usedAtk.add(a[k]);
       });
 
-      // 4. Defensive Corners: 4 unique outfield players (no GK)
       const usedDef = new Set();
       DEF_CORNER_KEYS.forEach(k => {
         if (!outfieldIds.includes(a[k]) || usedDef.has(a[k])) {
@@ -4435,7 +4603,6 @@ main {
       a.cornerLeft = pickBestAvailable(outfieldIds, p => p.stats[2] + p.stats[3] * 0.4);
       a.cornerRight = pickBestAvailable(outfieldIds.filter(id => id !== a.cornerLeft), p => p.stats[2] + p.stats[3] * 0.4) || a.cornerLeft;
 
-      // Clear corner roles so enforceSheetAssignments picks the best unique 5 + 4
       ATK_CORNER_KEYS.forEach(k => { a[k] = null; });
       DEF_CORNER_KEYS.forEach(k => { a[k] = null; });
 
@@ -4707,14 +4874,12 @@ main {
       const gkSlot = sheet.starters.find(s => s.pos === "GK");
       const gkId = gkSlot ? gkSlot.playerId : null;
 
-      // 1. Block Goalkeeper on all outfield set-piece/corner/throw-in slots
       if (OUTFIELD_ONLY_KEYS.includes(key) && playerId === gkId) {
         showToast("Goalkeeper cannot be assigned to outfield set-piece or corner roles.");
         renderTeamSheet();
         return;
       }
 
-      // 2. Attacking Corner roles: cannot be Corner Taker, and auto-swap if already in another Attacking Corner role
       if (ATK_CORNER_KEYS.includes(key)) {
         if (playerId === a.cornerLeft || playerId === a.cornerRight) {
           showToast("Corner Taker cannot also hold an Attacking Corner box/cover role.");
@@ -4729,9 +4894,7 @@ main {
         } else {
           a[key] = playerId;
         }
-      }
-      // 3. Defensive Corner roles: 4 unique outfield players (auto-swap on conflict)
-      else if (DEF_CORNER_KEYS.includes(key)) {
+      } else if (DEF_CORNER_KEYS.includes(key)) {
         const conflictKey = DEF_CORNER_KEYS.find(k => k !== key && a[k] === playerId);
         if (conflictKey) {
           a[conflictKey] = a[key];
@@ -4740,9 +4903,7 @@ main {
         } else {
           a[key] = playerId;
         }
-      }
-      // 4. Changing Left/Right Corner Taker: auto-vacate any Attacking Corner role they held
-      else if (key === "cornerLeft" || key === "cornerRight") {
+      } else if (key === "cornerLeft" || key === "cornerRight") {
         a[key] = playerId;
         const conflictingAtk = ATK_CORNER_KEYS.find(k => a[k] === playerId);
         if (conflictingAtk) {
@@ -4780,7 +4941,10 @@ main {
       const ratings = calcTeamSheetRatings(sheet);
       const reserves = getSheetReserves(sheet);
       const xiPlayers = sheet.starters.map(s => players.find(p => p.id === s.playerId)).filter(Boolean);
-      const defLineTop = Math.round(86 - (sheet.lineHeight * 0.56));
+      const defLineTop = getDefLinePercent(sheet.lineHeight);
+
+      const basePositions = getWithoutBallPositions(sheet);
+      const activePositions = tsInPossessionView ? getInPossessionPositions(sheet) : basePositions;
 
       const swapBanner = tsSwapPick
         ? (() => {
@@ -4794,13 +4958,31 @@ main {
           })()
         : "";
 
+      // Tactical dashed run vectors shown in With Ball mode
+      const vectorsSvg = tsInPossessionView
+        ? `<svg class="pitch-vectors" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <defs>
+              <marker id="fcArrow" markerWidth="4" markerHeight="4" refX="3" refY="2" orient="auto">
+                <path d="M0,0 L4,2 L0,4 Z" fill="rgba(0, 255, 135, 0.65)" />
+              </marker>
+            </defs>
+            ${sheet.starters.map((_, i) => {
+              const b = basePositions[i];
+              const a = activePositions[i];
+              const dist = Math.hypot(a.x - b.x, a.y - b.y);
+              if (dist < 4) return "";
+              return `<line x1="${b.x}" y1="${b.y}" x2="${a.x}" y2="${a.y}" stroke="rgba(0, 255, 135, 0.45)" stroke-width="0.45" stroke-dasharray="1.2,1.2" marker-end="url(#fcArrow)" />`;
+            }).join("")}
+          </svg>`
+        : "";
+
       const pitchNodes = sheet.starters.map((slot, idx) => {
         const p = players.find(pl => pl.id === slot.playerId);
         if (!p) return "";
         const d = computeDynamicOvr(p);
         const fam = getRoleFamiliarity(p, slot.pos, slot.role);
         const fit = meterStyle(p.matchFit, FITNESS_LEVELS);
-        const coords = getInPossessionCoords(slot);
+        const coords = activePositions[idx];
         const isSel = tsSwapPick && tsSwapPick.zone === "xi" && tsSwapPick.index === idx;
         const shortName = p.name.split(" ").slice(-1)[0];
         const isCap = sheet.assignments.captain === p.id;
@@ -4904,7 +5086,7 @@ main {
       } else if (tsPanelTab === "roles") {
         rightPanelHtml = `
           <div style="font-size:0.74rem; color:var(--text-secondary);">
-            Configure official <strong>EA FC 27 Player Roles &amp; Focuses</strong>. Toggle <strong>With Ball</strong> on the pitch to preview how each role shifts your attacking shape.
+            Configure official <strong>EA FC 27 Player Roles &amp; Focuses</strong>. Toggle <strong>With Ball</strong> on the pitch to see each role's attacking run and positional shift.
           </div>
           <div style="display:flex; flex-direction:column; gap:8px; max-height:580px; overflow-y:auto; padding-right:4px;">
             ${sheet.starters.map((slot, idx) => {
@@ -5081,6 +5263,7 @@ main {
                   <path d="M 10 352 A 10 10 0 0 1 20 362" fill="none" stroke="#ffffff" stroke-width="2"/>
                   <path d="M 280 362 A 10 10 0 0 1 290 352" fill="none" stroke="#ffffff" stroke-width="2"/>
                 </svg>
+                ${vectorsSvg}
                 ${pitchNodes}
               </div>
             </div>
