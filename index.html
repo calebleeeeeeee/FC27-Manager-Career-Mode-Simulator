@@ -6613,7 +6613,12 @@ main {
       }
     }
 
-    players.forEach(p => {
+    function advanceOneDay() {
+      ensurePlayerDevState();
+      currentDate = addDaysIso(currentDate, 1);
+      const levelUps = [];
+
+      players.forEach(p => {
         const recov = calcDailyRecovery(p);
         p.fitnessNum = energyRecoverySetting === "Always Full"
           ? 100
