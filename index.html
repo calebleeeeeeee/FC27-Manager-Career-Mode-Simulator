@@ -7034,10 +7034,15 @@ main {
     const LOCAL_SAVE_KEY = "fc27_mancity_career_v1";
     const GH_CFG_KEY = "fc27_mancity_gh_cfg";
     let isHydrating = true;
+    let isResetting = false;
 
     const _origComputeSummaries = computeSummaries;
     const _origRenderHome = renderHomeWidgets;
     const _origRenderSquad = renderSquad;
+
+    function deepCloneState(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
 
     function testStorageSupport() {
       try {
@@ -7089,66 +7094,96 @@ main {
 
     function getCareerSnapshot() {
       return {
-        version: 3,
+        version: 4,
         savedAt: new Date().toISOString(),
         transferBudget,
         newManagerBoostActive,
         selectedPlayerId,
+        fsSelectedMsgId,
+        activeMessageId,
+        inboxFilter,
         activeTeamSheetId,
+        tsPanelTab,
+        tsSelectedSlot,
+        tsSwapPick,
+        tsInPossessionView,
         teamSheets,
         players,
         messagesData,
+        newsData,
         fixtures2627,
         plClubs2627,
         currentDate,
-        energyRecoverySetting
+        energyRecoverySetting,
+        devSelectedPlayerId,
+        devSubView,
+        devPosFilter
       };
     }
 
-    function applyCareerSnapshot(data) {
+    // Capture pristine August 1, 2026 baseline BEFORE loading any saved data
+    const INITIAL_CAREER_SNAPSHOT = deepCloneState(getCareerSnapshot());
+
+    function applyCareerSnapshot(rawData) {
+      const data = deepCloneState(rawData);
       if (!data || !Array.isArray(data.players)) throw new Error("Invalid save file.");
       isHydrating = true;
 
-      if (typeof data.transferBudget === "number") transferBudget = data.transferBudget;
-      if (typeof data.newManagerBoostActive === "boolean") newManagerBoostActive = data.newManagerBoostActive;
-      if (data.selectedPlayerId) selectedPlayerId = data.selectedPlayerId;
-      if (data.currentDate) currentDate = data.currentDate;
-      if (data.energyRecoverySetting) energyRecoverySetting = data.energyRecoverySetting;
-      
-      players.splice(0, players.length, ...data.players);
-      if (Array.isArray(data.messagesData)) messagesData.splice(0, messagesData.length, ...data.messagesData);
-      if (Array.isArray(data.fixtures2627)) fixtures2627.splice(0, fixtures2627.length, ...data.fixtures2627);
-      if (Array.isArray(data.plClubs2627)) plClubs2627.splice(0, plClubs2627.length, ...data.plClubs2627);
-      if (Array.isArray(data.teamSheets) && data.teamSheets.length) {
-        teamSheets.splice(0, teamSheets.length, ...data.teamSheets);
-      }
-      if (data.activeTeamSheetId) activeTeamSheetId = data.activeTeamSheetId;
+      try {
+        if (typeof data.transferBudget === "number") transferBudget = data.transferBudget;
+        if (typeof data.newManagerBoostActive === "boolean") newManagerBoostActive = data.newManagerBoostActive;
+        if (data.selectedPlayerId) selectedPlayerId = data.selectedPlayerId;
+        if (data.fsSelectedMsgId) fsSelectedMsgId = data.fsSelectedMsgId;
+        activeMessageId = data.activeMessageId ?? null;
+        if (data.inboxFilter) inboxFilter = data.inboxFilter;
+        if (data.currentDate) currentDate = data.currentDate;
+        if (data.energyRecoverySetting) energyRecoverySetting = data.energyRecoverySetting;
+        if (data.devSelectedPlayerId) devSelectedPlayerId = data.devSelectedPlayerId;
+        if (data.devSubView) devSubView = data.devSubView;
+        if (data.devPosFilter) devPosFilter = data.devPosFilter;
 
-      const boostBtn = document.getElementById("toggle-mgr-boost");
-      const homeBoost = document.getElementById("home-mgr-boost");
-      if (boostBtn) {
-        boostBtn.textContent = newManagerBoostActive ? "New Mgr Boost: ON (+1)" : "New Mgr Boost: OFF";
-        boostBtn.classList.toggle("off", !newManagerBoostActive);
-      }
-      if (homeBoost) {
-        homeBoost.textContent = newManagerBoostActive
-          ? "⚡ New Manager Boost (+1 Dynamic OVR)"
-          : "New Manager Boost Inactive";
-      }
+        players.splice(0, players.length, ...data.players);
+        if (Array.isArray(data.messagesData)) messagesData.splice(0, messagesData.length, ...data.messagesData);
+        if (Array.isArray(data.newsData)) newsData.splice(0, newsData.length, ...data.newsData);
+        if (Array.isArray(data.fixtures2627)) fixtures2627.splice(0, fixtures2627.length, ...data.fixtures2627);
+        if (Array.isArray(data.plClubs2627)) plClubs2627.splice(0, plClubs2627.length, ...data.plClubs2627);
+        if (Array.isArray(data.teamSheets) && data.teamSheets.length) {
+          teamSheets.splice(0, teamSheets.length, ...data.teamSheets);
+        }
+        if (data.activeTeamSheetId) activeTeamSheetId = data.activeTeamSheetId;
+        if (data.tsPanelTab) tsPanelTab = data.tsPanelTab;
+        if (typeof data.tsSelectedSlot === "number") tsSelectedSlot = data.tsSelectedSlot;
+        tsSwapPick = data.tsSwapPick ?? null;
+        tsInPossessionView = Boolean(data.tsInPossessionView);
 
-      _origComputeSummaries();
-      _origRenderHome();
-      _origRenderSquad();
-      renderInspector();
-      renderTeamSheet();
-      renderFc27Inbox();
-      isHydrating = false;
-      updateSaveDiagnostics();
-      updateCalendarHeaderUI();      
+        const boostBtn = document.getElementById("toggle-mgr-boost");
+        const homeBoost = document.getElementById("home-mgr-boost");
+        if (boostBtn) {
+          boostBtn.textContent = newManagerBoostActive ? "New Mgr Boost: ON (+1)" : "New Mgr Boost: OFF";
+          boostBtn.classList.toggle("off", !newManagerBoostActive);
+        }
+        if (homeBoost) {
+          homeBoost.textContent = newManagerBoostActive
+            ? "⚡ New Manager Boost (+1 Dynamic OVR)"
+            : "New Manager Boost Inactive";
+        }
+
+        _origComputeSummaries();
+        _origRenderHome();
+        _origRenderSquad();
+        renderInspector();
+        renderTeamSheet();
+        renderFc27Inbox();
+        if (typeof renderDevelopmentHub === "function") renderDevelopmentHub();
+        updateCalendarHeaderUI();
+      } finally {
+        isHydrating = false;
+        updateSaveDiagnostics();
+      }
     }
 
     function saveCareerLocal(silent = false) {
-      if (isHydrating) return false;
+      if (isHydrating || isResetting) return false;
       try {
         localStorage.setItem(LOCAL_SAVE_KEY, JSON.stringify(getCareerSnapshot()));
         updateSaveDiagnostics();
@@ -7174,14 +7209,28 @@ main {
         return true;
       } catch (err) {
         console.warn("Could not load local save:", err);
+        isHydrating = false;
         return false;
       }
     }
 
-    function resetCareerSave() {
-      if (!confirm("Reset all career progress back to August 1, 2026?")) return;
-      try { localStorage.removeItem(LOCAL_SAVE_KEY); } catch (_) {}
-      location.reload();
+    async function resetCareerSave() {
+      if (!confirm("Reset EVERYTHING back to August 1, 2026? (Team sheets, date, fixtures, messages, news, and squad progress will all reset.)")) return;
+      isResetting = true;
+      try {
+        try { localStorage.removeItem(LOCAL_SAVE_KEY); } catch (_) {}
+        applyCareerSnapshot(INITIAL_CAREER_SNAPSHOT);
+      } finally {
+        isResetting = false;
+      }
+
+      // Persist clean Day 1 baseline so reloads & GitHub Sync stay reset
+      saveCareerLocal(true);
+      const cfg = getGitHubConfig();
+      if (cfg.owner && cfg.repo && cfg.token) {
+        await saveToGitHub(true);
+      }
+      showToast("Full career reset to August 1, 2026!");
     }
 
     function exportSaveFile() {
@@ -7256,11 +7305,12 @@ main {
       }
     }
 
-    async function saveToGitHub() {
+    async function saveToGitHub(silent = false) {
       const cfg = getGitHubConfig();
       const tag = document.getElementById("gh-status-tag");
       if (!cfg.owner || !cfg.repo || !cfg.token) {
-        return showToast("Fill in GitHub Username, Repo, and Token first.");
+        if (!silent) showToast("Fill in GitHub Username, Repo, and Token first.");
+        return false;
       }
       if (tag) tag.textContent = "Syncing...";
       const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.path}`;
@@ -7295,10 +7345,12 @@ main {
 
         saveCareerLocal(true);
         if (tag) tag.textContent = "Synced " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-        showToast(`Saved to GitHub (${cfg.owner}/${cfg.repo}/${cfg.path})!`);
+        if (!silent) showToast(`Saved to GitHub (${cfg.owner}/${cfg.repo}/${cfg.path})!`);
+        return true;
       } catch (err) {
         if (tag) tag.textContent = "Sync Failed";
-        showToast("GitHub Save Error: " + err.message);
+        if (!silent) showToast("GitHub Save Error: " + err.message);
+        return false;
       }
     }
 
@@ -7334,6 +7386,11 @@ main {
         return false;
       }
     }
+
+    // Auto-persist GitHub field edits as you type
+    ["gh-owner", "gh-repo", "gh-branch", "gh-path", "gh-token"].forEach(id => {
+      document.getElementById(id)?.addEventListener("change", () => getGitHubConfig());
+    });
 
     // Save synchronously on every state update + iPad Safari background/reload events
     computeSummaries = function () { _origComputeSummaries(); saveCareerLocal(true); };
