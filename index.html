@@ -4067,7 +4067,7 @@ main {
         `
         : `
           <button class="action-btn primary" onclick="openActionModal('contract')">&#128221; Contract Negotiation <span>${p.contract}</span></button>
-          <button class="action-btn" onclick="openPlayerDevelopment('${p.id}')"&#9889; Dev Plan &amp; Recovery</button>
+          <button class="action-btn" onclick="openPlayerDevelopment('${p.id}')">&#9889; Dev Plan &amp; Recovery</button>
           <button class="action-btn" onclick="openActionModal('kit')">&#128085; Edit Kit # (${p.num})</button>
           <button class="action-btn" onclick="openActionModal('delegate')">&#129309; Delegate Renewal</button>
           <button class="action-btn" onclick="openActionModal('chat')">&#128172; Player Chat</button>
@@ -5786,7 +5786,7 @@ main {
     // =========================================================================
     const MORALE_LADDER = ["Very Unhappy", "Unhappy", "Content", "Happy", "Very Happy"];
     const FORM_LADDER   = ["Poor", "Okay", "Good", "Excellent"];
-    const FIT_LADDER    = ["Low", "Tired", "Match Fit", "Sharp", "Peak"];
+    const FITNESS_LEVELS    = ["Low", "Tired", "Match Fit", "Sharp", "Peak"];
 
     let inboxFilter = "all"; // all | player | club | action
     let activeMessageId = null;
@@ -6232,7 +6232,7 @@ main {
           p.form = shiftLadder(FORM_LADDER, p.form, choice.effect.formDelta);
         }
         if (choice.effect.fitDelta) {
-          p.matchFit = shiftLadder(FIT_LADDER, p.matchFit, choice.effect.fitDelta);
+          p.matchFit = shiftLadder(FITNESS_LEVELS, p.matchFit, choice.effect.fitDelta);
         }
         if (choice.effect.promise) {
           p.activePromise = choice.effect.promise;
@@ -6967,9 +6967,9 @@ main {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
-    document.querySelectorAll('.filter-btn').forEach(btn => {
+    document.querySelectorAll('.filter-btn[data-filter]').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.filter-btn[data-filter]').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         currentFilter = btn.dataset.filter;
         renderSquad();
@@ -7064,6 +7064,7 @@ main {
         fixtures2627,
         plClubs2627,
         currentDate
+      };
     }
 
     function applyCareerSnapshot(data) {
