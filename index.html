@@ -3397,15 +3397,21 @@ main {
       // 2. Player Messages Preview
       const unreadCount = messagesData.filter(m => m.unread).length;
       document.getElementById("msg-count-tag").textContent = `${unreadCount} Unread`;
-      document.getElementById("home-msg-list").innerHTML = messagesData.slice(0, 3).map(m => `
-        <div class="msg-item" style="${m.unread ? '' : 'border-left-color:var(--city-sky); opacity:0.82;'}">
-          <div class="msg-top">
-            <div><span class="msg-sender">${m.sender}</span><span class="msg-role">${m.role}</span></div>
-            <span class="msg-time">${m.time}</span>
+      document.getElementById("home-msg-list").innerHTML = messagesData.slice(0, 3).map(m => {
+        const p = m.playerId ? players.find(pl => pl.id === m.playerId) : null;
+        const roleLabel = m.role || (p ? p.pos : "Club");
+        const timeLabel = m.time || m.date || "Today";
+        const previewText = m.preview || m.thread?.[m.thread.length - 1]?.text || m.body || m.subject || "";
+        return `
+          <div class="msg-item" style="${m.unread ? '' : 'border-left-color:var(--city-sky); opacity:0.82;'}">
+            <div class="msg-top">
+              <div><span class="msg-sender">${m.sender}</span><span class="msg-role">${roleLabel}</span></div>
+              <span class="msg-time">${timeLabel}</span>
+            </div>
+            <p class="msg-preview">"${previewText}"</p>
           </div>
-          <p class="msg-preview">"${m.preview}"</p>
-        </div>
-      `).join("");
+        `;
+      }).join("");
 
       // 3. News Feed Preview
       document.getElementById("home-news-list").innerHTML = newsData.slice(0, 2).map(n => `
@@ -3446,7 +3452,7 @@ main {
         renderFsStandings();
       } else if (panelType === "messages") {
         titleEl.textContent = "Dressing Room Inbox — Enzo Maresca";
-        renderFsMessages();
+        renderFc27Inbox();
       } else if (panelType === "news") {
         titleEl.textContent = "FC 27 Live News & TransferRoom Feed";
         renderFsNews();
@@ -5675,6 +5681,35 @@ main {
           }];
         }
         if (typeof m.unread !== "boolean") m.unread = Boolean(m.isUnread);
+        if (typeof m.resolved !== "boolean") m.resolved = Boolean(m.replied);
+            if (m.category === "player" && !Array.isArray(m.choices)) {
+              m.choices = [
+                {
+                  label: `"Appreciate the message — keep setting the standard."`,
+                  tone: "Supportive",
+                  toneClass: "tone-support",
+                  reply: `Great mentality. Keep driving the group forward.`,
+                  followUp: `Always, Boss. Ready for the next match.`,
+                  effect: { moraleDelta: 1, formDelta: 0, fitDelta: 0 }
+                },
+                {
+                  label: `"Stay focused — it's a long season across all competitions."`,
+                  tone: "Balanced",
+                  toneClass: "tone-balanced",
+                  reply: `We need everyone locked in for a massive campaign.`,
+                  followUp: `Understood, Gaffer.`,
+                  effect: { moraleDelta: 0, formDelta: 0, fitDelta: 1 }
+                },
+                {
+                  label: `"Show me that hunger on the pitch every single day."`,
+                  tone: "Strict",
+                  toneClass: "tone-strict",
+                  reply: `Words are good, performances are what count. Keep pushing.`,
+                  followUp: `Message received, Boss.`,
+                  effect: { moraleDelta: 0, formDelta: 1, fitDelta: 0 }
+                }
+              ];
+            }
       });
     }
 
@@ -5699,8 +5734,12 @@ main {
           triggerCode,
           playerId: p.id,
           sender: p.name,
+          role: p.pos,
           subject,
           date: "Today",
+          time: "Today",
+          preview: openingText,
+          body: openingText,
           unread: true,
           urgent,
           resolved: false,
@@ -6076,6 +6115,7 @@ main {
       if (typeof renderSquad === "function") renderSquad();
       if (typeof renderInspector === "function") renderInspector();
       if (typeof renderTeamSheet === "function") renderTeamSheet();
+      if (typeof renderHomeWidgets === "function") renderHomeWidgets();
       if (typeof saveCareerLocal === "function") saveCareerLocal(true);
       updateInboxBadges();
       renderFc27Inbox();
@@ -6089,7 +6129,7 @@ main {
     }
 
     function renderFc27Inbox() {
-      const mount = document.getElementById("fc27-inbox-mount")
+      const mount = document.getElementById("fs-body");
         || document.getElementById("messages")
         || document.getElementById("inbox")
         || document.getElementById("mail");
@@ -6246,33 +6286,10 @@ main {
       `;
     }
 
+    window.renderFsMessages = renderFc27Inbox;
     window.renderMessages = renderFc27Inbox;
     window.renderInbox = renderFc27Inbox;
     window.renderMail = renderFc27Inbox;
-
-    // Auto-locate the Messages/Mail tab section (replaces Step 2)
-    (function patchInboxMount() {
-      const _baseRender = renderFc27Inbox;
-      renderFc27Inbox = function() {
-        if (!document.getElementById("fc27-inbox-mount")) {
-          const navBtn = Array.from(document.querySelectorAll("[data-tab], [onclick]")).find(el => {
-            const raw = ((el.getAttribute("data-tab") || "") + " " + (el.getAttribute("onclick") || "") + " " + (el.textContent || "")).toLowerCase();
-            return raw.includes("message") || raw.includes("inbox") || raw.includes("mail");
-          });
-          const tabId = navBtn
-            ? (navBtn.getAttribute("data-tab") || (navBtn.getAttribute("onclick") || "").match(/['"]([^'"]+)['"]/)?.[1])
-            : null;
-          const sec = (tabId && document.getElementById(tabId))
-            || document.getElementById("messages")
-            || document.getElementById("inbox")
-            || document.getElementById("mail");
-          if (sec) sec.innerHTML = `<div id="fc27-inbox-mount"></div>`;
-        }
-        _baseRender();
-      };
-      window.renderMessages = renderFc27Inbox;
-      window.renderInbox = renderFc27Inbox;
-      window.renderMail = renderFc27Inbox;
     })();
 
     // Auto-hook lineup & tactic changes (replaces Step 4B)
