@@ -2631,6 +2631,145 @@ main {
       .inbox-layout { grid-template-columns: 1fr; }
       .inbox-list-col { max-height: 290px; }
     }
+    /* ============================================================
+       DAY-BY-DAY CALENDAR & EA FC 27 DEVELOPMENT HUB
+       ============================================================ */
+    .day-advance-btn {
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: none;
+      background: linear-gradient(135deg, var(--fc-volt), var(--fc-cyan));
+      color: #03080d;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(0, 255, 135, 0.28);
+      white-space: nowrap;
+      transition: transform 0.14s ease;
+    }
+
+    .day-advance-btn:active { transform: scale(0.97); }
+    .day-advance-btn.matchday {
+      background: linear-gradient(135deg, #f6c953, #ff8a3d);
+      box-shadow: 0 0 20px rgba(246, 201, 83, 0.4);
+    }
+
+    .dev-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .dev-player-row {
+      display: grid;
+      grid-template-columns: 44px 1fr auto auto;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(150deg, rgba(16, 26, 46, 0.9), rgba(7, 11, 20, 0.94));
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 13px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .dev-player-row:hover { border-color: var(--border-hi); }
+    .dev-player-row.active {
+      border-color: var(--fc-volt);
+      background: linear-gradient(150deg, rgba(0, 255, 135, 0.14), rgba(10, 18, 34, 0.96));
+    }
+
+    .dev-xp-bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-top: 5px;
+    }
+
+    .dev-xp-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--city-sky), var(--fc-volt));
+      transition: width 0.25s ease;
+    }
+
+    .dev-eta-pill {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(0, 255, 135, 0.12);
+      color: var(--fc-volt);
+      border: 1px solid rgba(0, 255, 135, 0.32);
+      white-space: nowrap;
+    }
+
+    .dev-plan-card {
+      background: rgba(7, 11, 20, 0.84);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .dev-plan-card:hover { border-color: var(--border-hi); }
+    .dev-plan-card.active {
+      border-color: var(--fc-volt);
+      background: rgba(0, 255, 135, 0.11);
+    }
+
+    .dev-target-tag {
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--city-sky-dim);
+      color: var(--city-sky-bright);
+    }
+
+    .energy-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .energy-tier-btn {
+      padding: 9px 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(8, 13, 24, 0.92);
+      color: var(--text-secondary);
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+      line-height: 1.25;
+    }
+
+    .energy-tier-btn.active {
+      border-color: var(--fc-volt);
+      background: rgba(0, 255, 135, 0.16);
+      color: var(--fc-volt);
+    }
+
+    @media (max-width: 1180px) {
+      .dev-layout { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .energy-grid { grid-template-columns: repeat(2, 1fr); }
+    }
   </style>
 </head>
 <body>
@@ -2672,8 +2811,9 @@ main {
     <div class="header-status">
       <div class="status-pill">
         <span>Season 2026/27</span>
-        <strong>AUG 1, 2026</strong>
+        <strong id="header-date">AUG 1, 2026</strong>
       </div>
+      <button class="day-advance-btn" id="btn-advance-day" onclick="handleAdvanceAction()">Advance Day +1d</button>
       <div class="status-pill budget">
         <span>Transfer Budget</span>
         <strong id="header-budget">£185,000,000</strong>
@@ -2801,6 +2941,7 @@ main {
       <div class="squad-subtabs">
         <button class="filter-btn active" id="subtab-hub-btn" onclick="switchSquadSubtab('hub')">Squad Hub</button>
         <button class="filter-btn" id="subtab-sheets-btn" onclick="switchSquadSubtab('sheets')">Team Sheets &amp; FC IQ</button>
+        <button class="filter-btn" id="subtab-dev-btn" onclick="switchSquadSubtab('dev')">Development</button>
       </div>
 
       <div id="squad-hub-view">
@@ -2898,6 +3039,9 @@ main {
 
       <!-- TEAM SHEETS & FC IQ WORKSPACE -->
       <div id="team-sheets-view" style="display:none;"></div>
+
+      <!-- DEVELOPMENT HUB WORKSPACE -->
+      <div id="development-view" style="display:none;"></div>
     </section>
 
     <!-- PLACEHOLDER TABS -->
@@ -3923,7 +4067,7 @@ main {
         `
         : `
           <button class="action-btn primary" onclick="openActionModal('contract')">&#128221; Contract Negotiation <span>${p.contract}</span></button>
-          <button class="action-btn" onclick="openActionModal('devplan')">&#9889; Dev Plan &amp; Recovery</button>
+          <button class="action-btn" onclick="openPlayerDevelopment('${p.id}')"&#9889; Dev Plan &amp; Recovery</button>
           <button class="action-btn" onclick="openActionModal('kit')">&#128085; Edit Kit # (${p.num})</button>
           <button class="action-btn" onclick="openActionModal('delegate')">&#129309; Delegate Renewal</button>
           <button class="action-btn" onclick="openActionModal('chat')">&#128172; Player Chat</button>
@@ -6305,6 +6449,511 @@ main {
       renderFc27Inbox();
     }, 60);
     // =========================================================================
+    // DAY-BY-DAY CALENDAR & EA SPORTS FC 27 SEPARATED DEVELOPMENT HUB
+    // =========================================================================
+    let currentDate = "2026-08-01";
+    let devSelectedPlayerId = "bouaddi";
+    let devSubView = "plans"; // "plans" | "training"
+    let devPosFilter = "FIRST";
+
+    const DEV_PLANS = {
+      GK: [
+        { name: "Balanced", targets: [0, 1, 2, 3, 4, 5], labels: ["DIV", "HAN", "KIC", "REF", "SPD", "POS"], desc: "All-round goalkeeper growth across distribution, reflexes, and positioning." },
+        { name: "Sweeper Keeper (Build-Up)", targets: [2, 4, 3], labels: ["KIC", "SPD", "REF"], desc: "Improves long passing, rushing speed, and 1v1 reactions for high-line possession." },
+        { name: "Shot Stopper (Reflexes)", targets: [3, 0, 5], labels: ["REF", "DIV", "POS"], desc: "Maximizes close-range reflexes, diving reach, and penalty box positioning." },
+        { name: "Goalkeeper (Defend)", targets: [1, 5, 0], labels: ["HAN", "POS", "DIV"], desc: "Focuses on clean handling, cross claiming, and penalty area command." }
+      ],
+      DEF: [
+        { name: "Balanced", targets: [0, 1, 2, 3, 4, 5], labels: ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"], desc: "Balanced defensive, physical, and on-ball development." },
+        { name: "Ball-Playing Defender", targets: [2, 3, 4], labels: ["PAS", "DRI", "DEF"], desc: "Sharpens line-breaking passing, press resistance, and composure." },
+        { name: "Stopper (Physical)", targets: [4, 5, 0], labels: ["DEF", "PHY", "PAC"], desc: "Builds tackling, aerial strength, and recovery sprint speed." },
+        { name: "Falseback (Inverted)", targets: [2, 3, 4], labels: ["PAS", "DRI", "DEF"], desc: "Trains fullbacks to tuck into midfield pivots and dictate tempo." },
+        { name: "Attacking Wingback", targets: [0, 3, 2], labels: ["PAC", "DRI", "PAS"], desc: "Boosts overlapping pace, dribbling, and whipped crossing." }
+      ],
+      MID: [
+        { name: "Balanced", targets: [0, 1, 2, 3, 4, 5], labels: ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"], desc: "Complete midfield growth across passing, dribbling, and work rate." },
+        { name: "Deep-Lying Playmaker+", targets: [2, 3, 4], labels: ["PAS", "DRI", "DEF"], desc: "Enhances vision, long-range passing, and defensive interception positioning." },
+        { name: "Box-to-Box Engine", targets: [5, 2, 1], labels: ["PHY", "PAS", "SHO"], desc: "Develops stamina, late box arrivals, and progressive passing." },
+        { name: "Holding Midfielder", targets: [4, 5, 2], labels: ["DEF", "PHY", "PAS"], desc: "Focuses on ball-winning, screening the back four, and quick distribution." },
+        { name: "Half-Winger / Shadow Striker", targets: [1, 3, 0], labels: ["SHO", "DRI", "PAC"], desc: "Sharpens half-space dribbling, finishing, and attacking runs." }
+      ],
+      FWD: [
+        { name: "Balanced", targets: [0, 1, 2, 3, 4, 5], labels: ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"], desc: "All-round attacking development across movement, shooting, and link-up." },
+        { name: "Advanced Forward+", targets: [1, 0, 3], labels: ["SHO", "PAC", "DRI"], desc: "Hones clinical finishing, sprint burst behind the line, and ball control." },
+        { name: "Poacher (Finishing)", targets: [1, 0, 5], labels: ["SHO", "PAC", "PHY"], desc: "Maximizes penalty-box instinct, shot power, and physical hold-up." },
+        { name: "Inside Forward", targets: [3, 1, 0], labels: ["DRI", "SHO", "PAC"], desc: "Develops cutting inside off the flank onto the stronger foot." },
+        { name: "Wide Playmaker", targets: [2, 3, 0], labels: ["PAS", "DRI", "PAC"], desc: "Builds creative final-third passing and close control in tight pockets." }
+      ]
+    };
+
+    const TRAINING_TIERS = [
+      { name: "All-Out Energy", short: "All-Out Energy", xpMult: 0.75, fitDelta: 12, desc: "Maximum recovery (+12 Fit/day). Slower Development XP." },
+      { name: "Energy Focused", short: "Energy Focus", xpMult: 0.90, fitDelta: 7, desc: "Prioritizes match recovery (+7 Fit/day) with steady growth." },
+      { name: "Balanced", short: "Balanced", xpMult: 1.00, fitDelta: 3, desc: "Equal focus on daily Development XP and Match Sharpness." },
+      { name: "Performance Focused", short: "Perf. Focus", xpMult: 1.15, fitDelta: -1, desc: "+15% daily Development XP & sharpness; slight fatigue." },
+      { name: "All-Out Performance", short: "All-Out Perf.", xpMult: 1.30, fitDelta: -3, desc: "+30% daily Development XP; drains energy faster." }
+    ];
+
+    function ensurePlayerDevState() {
+      const fitNumMap = { "Unfit": 35, "Low": 55, "Match Ready": 74, "Sharp": 88, "Peak": 97 };
+      players.forEach((p, idx) => {
+        if (typeof p.devXp !== "number") {
+          p.devXp = Math.min(88, Math.max(12, ((idx * 17 + p.age * 3) % 82)));
+        }
+        if (typeof p.fitnessNum !== "number") {
+          p.fitnessNum = fitNumMap[p.matchFit] ?? 85;
+        }
+      });
+    }
+
+    function calcDailyDevGain(p) {
+      const headroom = Math.max(0, p.pot - p.ovr);
+      let base = 0.4;
+      if (p.age <= 20 && headroom > 0) base = 2.9;
+      else if (p.age <= 23 && headroom > 0) base = 2.3;
+      else if (p.age <= 26 && headroom > 0) base = 1.65;
+      else if (p.age <= 29 && headroom > 0) base = 1.15;
+      else if (p.age <= 32) base = 0.6;
+
+      const formMult = { "Excellent": 1.25, "Good": 1.1, "Okay": 1.0, "Bad": 0.85, "Poor": 0.7 }[p.form] || 1.0;
+      const morMult = { "Very Happy": 1.15, "Happy": 1.06, "Content": 1.0, "Unhappy": 0.85, "Very Unhappy": 0.7 }[p.morale] || 1.0;
+      const tier = TRAINING_TIERS.find(t => t.name === p.energyPlan) || TRAINING_TIERS[2];
+      const loanMult = p.loanClub ? 0.95 : 1.0;
+
+      return Number((base * formMult * morMult * tier.xpMult * loanMult).toFixed(2));
+    }
+
+    function formatEtaWeeks(p) {
+      if (p.ovr >= p.pot && p.age >= 28) return "Peak Reached";
+      const daily = calcDailyDevGain(p);
+      if (daily <= 0.05) return "Maintaining";
+      const daysLeft = Math.max(1, Math.ceil((100 - (p.devXp || 0)) / daily));
+      const weeks = Math.max(1, Math.round(daysLeft / 7));
+      return `~${weeks} wk${weeks === 1 ? "" : "s"} (${daysLeft}d)`;
+    }
+
+    function syncFitnessLabel(p) {
+      if (p.fitnessNum >= 93) p.matchFit = "Peak";
+      else if (p.fitnessNum >= 82) p.matchFit = "Sharp";
+      else if (p.fitnessNum >= 68) p.matchFit = "Match Ready";
+      else if (p.fitnessNum >= 50) p.matchFit = "Low";
+      else p.matchFit = "Unfit";
+    }
+
+    function addDaysIso(iso, days) {
+      const [y, m, d] = iso.split("-").map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d + days));
+      return dt.toISOString().slice(0, 10);
+    }
+
+    function getMatchOnDate(iso) {
+      return fixtures2627.find(f => f.date === iso && !f.played) || null;
+    }
+
+    function updateCalendarHeaderUI() {
+      const dateEl = document.getElementById("header-date");
+      const btn = document.getElementById("btn-advance-day");
+      if (dateEl) {
+        dateEl.textContent = formatShortDate(currentDate).full.toUpperCase();
+      }
+      if (btn) {
+        const todayMatch = getMatchOnDate(currentDate);
+        if (todayMatch) {
+          const opp = todayMatch.home === "Manchester City" ? todayMatch.away : todayMatch.home;
+          btn.textContent = `Matchday vs ${opp}`;
+          btn.classList.add("matchday");
+        } else {
+          btn.textContent = "Advance Day +1d";
+          btn.classList.remove("matchday");
+        }
+      }
+    }
+
+    function handleAdvanceAction() {
+      const todayMatch = getMatchOnDate(currentDate);
+      if (todayMatch) {
+        simulateMatchOnDate(todayMatch);
+      } else {
+        advanceOneDay();
+      }
+    }
+
+    function advanceOneDay() {
+      ensurePlayerDevState();
+      currentDate = addDaysIso(currentDate, 1);
+
+      const levelUps = [];
+      players.forEach(p => {
+        const tier = TRAINING_TIERS.find(t => t.name === p.energyPlan) || TRAINING_TIERS[2];
+        p.fitnessNum = Math.max(30, Math.min(100, (p.fitnessNum ?? 85) + tier.fitDelta));
+        syncFitnessLabel(p);
+
+        const gain = calcDailyDevGain(p);
+        p.devXp = (p.devXp || 0) + gain;
+        if (p.devXp >= 100) {
+          p.devXp -= 100;
+          if (p.ovr < p.pot || (p.age <= 26 && p.ovr < 96)) {
+            p.ovr += 1;
+            const plans = DEV_PLANS[p.group] || DEV_PLANS.MID;
+            const activePlan = plans.find(pl => p.devPlan && p.devPlan.includes(pl.name.split(" ")[0])) || plans[0];
+            activePlan.targets.slice(0, 2).forEach(statIdx => {
+              p.stats[statIdx] = Math.min(99, p.stats[statIdx] + 1);
+            });
+            levelUps.push(`${p.name} (+1 OVR → ${p.ovr})`);
+          }
+        }
+      });
+
+      const dtLabel = formatShortDate(currentDate).full;
+      const upcomingToday = getMatchOnDate(currentDate);
+
+      if (levelUps.length) {
+        pushHomeMessage("Coaching Staff", "Development", `Daily Development Update (${dtLabel}): ${levelUps.join(", ")} leveled up via their Development Plans!`);
+        showToast(`${dtLabel}: ${levelUps[0]} leveled up!`);
+      } else if (upcomingToday) {
+        const opp = upcomingToday.home === "Manchester City" ? upcomingToday.away : upcomingToday.home;
+        showToast(`${dtLabel} — Matchday vs ${opp} (${upcomingToday.comp})!`);
+      } else {
+        showToast(`${dtLabel} — +1 day Development & Recovery applied.`);
+      }
+
+      evaluatePlayerMessages(false);
+      updateCalendarHeaderUI();
+      computeSummaries();
+      renderHomeWidgets();
+      renderSquad();
+      renderInspector();
+      if (document.getElementById("development-view")?.style.display !== "none") {
+        renderDevelopmentHub();
+      }
+      saveCareerLocal(true);
+    }
+
+    function simulateMatchOnDate(match) {
+      ensurePlayerDevState();
+      const sheet = getActiveSheet();
+      const ratings = calcTeamSheetRatings(sheet);
+      const cityStrength = ratings.ovr || 87;
+      const oppStrength = match.code === "UCL" ? 83 : match.code === "PL" ? 80 : 75;
+      const advantage = (cityStrength - oppStrength) * 0.14 + (match.ha === "H" ? 0.35 : 0);
+
+      const cityGoals = Math.max(0, Math.min(6, Math.round(Math.random() * 2.6 + advantage)));
+      const oppGoals = Math.max(0, Math.min(4, Math.round(Math.random() * 1.9 - advantage * 0.35)));
+
+      match.played = true;
+      match.homeGoals = match.home === "Manchester City" ? cityGoals : oppGoals;
+      match.awayGoals = match.away === "Manchester City" ? cityGoals : oppGoals;
+
+      // Apply match fatigue & form to Starting XI
+      const starterIds = new Set(sheet.starters.map(s => s.playerId));
+      const won = cityGoals > oppGoals;
+      const drew = cityGoals === oppGoals;
+
+      players.forEach(p => {
+        if (starterIds.has(p.id)) {
+          p.fitnessNum = Math.max(42, (p.fitnessNum ?? 90) - 16);
+          syncFitnessLabel(p);
+          if (won && p.form !== "Excellent") p.form = shiftLadder(FORM_LADDER, p.form, 1);
+          if (!won && !drew && p.form !== "Poor") p.form = shiftLadder(FORM_LADDER, p.form, -1);
+        }
+      });
+
+      // Update Premier League table if PL match
+      if (match.code === "PL") {
+        const homeClub = plClubs2627.find(c => c.name === match.home);
+        const awayClub = plClubs2627.find(c => c.name === match.away);
+        const recordResult = (club, gf, ga) => {
+          if (!club) return;
+          club.p += 1; club.gf += gf; club.ga += ga;
+          if (gf > ga) { club.w += 1; club.pts += 3; }
+          else if (gf === ga) { club.d += 1; club.pts += 1; }
+          else { club.l += 1; }
+        };
+        recordResult(homeClub, match.homeGoals, match.awayGoals);
+        recordResult(awayClub, match.awayGoals, match.homeGoals);
+
+        // Sim remaining 9 PL matches of that matchweek
+        const others = plClubs2627.filter(c => c.name !== match.home && c.name !== match.away);
+        for (let i = 0; i + 1 < others.length; i += 2) {
+          const g1 = Math.floor(Math.random() * 4);
+          const g2 = Math.floor(Math.random() * 3);
+          recordResult(others[i], g1, g2);
+          recordResult(others[i + 1], g2, g1);
+        }
+      }
+
+      const scoreline = `${match.home} ${match.homeGoals} - ${match.awayGoals} ${match.away}`;
+      newsData.unshift({
+        source: match.comp,
+        tag: "Full Time",
+        time: formatShortDate(currentDate).full,
+        headline: `Full Time: ${scoreline}`,
+        body: `Enzo Maresca's Manchester City completed ${match.round} (${match.venue}). Match fatigue and player form have been updated across the squad.`
+      });
+
+      showToast(`Full Time: ${scoreline}`);
+      updateCalendarHeaderUI();
+      computeSummaries();
+      renderHomeWidgets();
+      renderSquad();
+      renderInspector();
+      saveCareerLocal(true);
+    }
+
+    // Override switchSquadSubtab to support Hub / Team Sheets / Development
+    switchSquadSubtab = function(view) {
+      document.getElementById("subtab-hub-btn")?.classList.toggle("active", view === "hub");
+      document.getElementById("subtab-sheets-btn")?.classList.toggle("active", view === "sheets");
+      document.getElementById("subtab-dev-btn")?.classList.toggle("active", view === "dev");
+
+      const hubEl = document.getElementById("squad-hub-view");
+      const sheetsEl = document.getElementById("team-sheets-view");
+      const devEl = document.getElementById("development-view");
+      if (hubEl) hubEl.style.display = view === "hub" ? "block" : "none";
+      if (sheetsEl) sheetsEl.style.display = view === "sheets" ? "block" : "none";
+      if (devEl) devEl.style.display = view === "dev" ? "block" : "none";
+
+      closeInspectorDrawer();
+      if (view === "sheets") renderTeamSheet();
+      if (view === "dev") renderDevelopmentHub();
+    };
+
+    function openPlayerDevelopment(playerId) {
+      devSelectedPlayerId = playerId;
+      switchTab("squad");
+      switchSquadSubtab("dev");
+    }
+
+    function selectDevPlan(playerId, planName) {
+      const p = players.find(pl => pl.id === playerId);
+      if (!p) return;
+      p.devPlan = planName;
+      showToast(`${p.name}: Development Plan set to ${planName}.`);
+      renderDevelopmentHub();
+      renderInspector();
+      saveCareerLocal(true);
+    }
+
+    function selectTrainingPlan(playerId, energyName) {
+      const p = players.find(pl => pl.id === playerId);
+      if (!p) return;
+      p.energyPlan = energyName;
+      showToast(`${p.name}: Training Focus set to ${energyName}.`);
+      renderDevelopmentHub();
+      renderInspector();
+      saveCareerLocal(true);
+    }
+
+    function applySquadTrainingPreset(energyName) {
+      players.filter(p => !p.loanClub).forEach(p => { p.energyPlan = energyName; });
+      showToast(`All First Team players set to ${energyName}.`);
+      renderDevelopmentHub();
+      renderInspector();
+      saveCareerLocal(true);
+    }
+
+    function renderDevelopmentHub() {
+      const mount = document.getElementById("development-view");
+      if (!mount) return;
+      ensurePlayerDevState();
+
+      const filtered = players.filter(p => {
+        if (devPosFilter === "FIRST") return !p.loanClub;
+        if (devPosFilter === "LOAN") return Boolean(p.loanClub);
+        return !p.loanClub && p.group === devPosFilter;
+      });
+
+      if (!filtered.some(p => p.id === devSelectedPlayerId)) {
+        devSelectedPlayerId = filtered[0]?.id || players[0]?.id;
+      }
+
+      const sel = players.find(p => p.id === devSelectedPlayerId) || players[0];
+      const d = computeDynamicOvr(sel);
+      const groupPlans = DEV_PLANS[sel.group] || DEV_PLANS.MID;
+      const statLabels = sel.group === "GK" ? ["DIV", "HAN", "KIC", "REF", "SPD", "POS"] : ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"];
+      const activePlanObj = groupPlans.find(pl => sel.devPlan && sel.devPlan.includes(pl.name.split(" ")[0])) || groupPlans[0];
+      const dailyGain = calcDailyDevGain(sel);
+
+      const listHtml = filtered.map(p => {
+        const pd = computeDynamicOvr(p);
+        const xp = Math.min(100, Math.round(p.devXp || 0));
+        return `
+          <div class="dev-player-row ${p.id === sel.id ? "active" : ""}" onclick="devSelectedPlayerId='${p.id}'; renderDevelopmentHub();">
+            <span class="pos-tag ${posClass(p.group)}">${p.pos}</span>
+            <div style="min-width:0;">
+              <div style="display:flex; align-items:center; gap:6px; font-size:0.84rem; font-weight:800;">
+                <span>${p.name}</span>
+                <span style="font-size:0.68rem; color:var(--text-muted);">Age ${p.age}</span>
+              </div>
+              <div style="font-size:0.68rem; color:var(--city-sky-bright); font-weight:700; margin-top:2px;">
+                ${p.devPlan} &bull; ${p.energyPlan}
+              </div>
+              <div class="dev-xp-bar"><div class="dev-xp-fill" style="width:${xp}%;"></div></div>
+            </div>
+            <span class="dev-eta-pill">${formatEtaWeeks(p)}</span>
+            <div style="text-align:right;">
+              <span class="ovr-badge ${ovrClass(p.ovr)}">${p.ovr}</span>
+              <div style="font-size:0.62rem; color:var(--gold); font-weight:800; margin-top:2px;">POT ${p.pot}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const rightContent = devSubView === "plans"
+        ? `
+          <div class="modal-note">
+            <strong>Day-by-Day Growth:</strong> ${sel.name} gains <strong>+${dailyGain}% XP per calendar day</strong> (${Math.round(sel.devXp || 0)}% / 100% toward <strong>${Math.min(99, sel.ovr + 1)} OVR</strong>). Advance days in the top header to progress.
+          </div>
+          <div class="shield-stats-grid" style="margin-top:0;">
+            ${sel.stats.map((val, idx) => {
+              const isTarget = activePlanObj.targets.includes(idx);
+              return `
+                <div class="shield-stat" style="${isTarget ? "border:1px solid rgba(0,255,135,0.45);" : ""}">
+                  <small>${statLabels[idx]} ${isTarget ? "&#9650;" : ""}</small>
+                  <strong style="color:${isTarget ? "var(--fc-volt)" : "#fff"}">${val}</strong>
+                </div>
+              `;
+            }).join("")}
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            ${groupPlans.map(pl => {
+              const isCur = activePlanObj.name === pl.name;
+              const tags = pl.labels.map(l => `<span class="dev-target-tag">+${l}</span>`).join(" ");
+              return `
+                <div class="dev-plan-card ${isCur ? "active" : ""}" onclick="selectDevPlan('${sel.id}', '${pl.name}')">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                    <strong style="font-size:0.86rem; color:${isCur ? "var(--fc-volt)" : "#fff"};">${pl.name}</strong>
+                    <div>${tags}</div>
+                  </div>
+                  <p style="font-size:0.74rem; color:var(--text-secondary); line-height:1.4;">${pl.desc}</p>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `
+        : `
+          <div class="modal-note">
+            <strong>EA FC 27 Training Plans:</strong> Balance daily <strong>Match Sharpness &amp; Development XP</strong> against <strong>Energy Recovery</strong> as you advance day by day.
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <span style="font-size:0.68rem; color:var(--text-muted); font-weight:800; width:100%;">QUICK SQUAD PRESET (ALL FIRST TEAM):</span>
+            ${TRAINING_TIERS.map(t => `
+              <button class="filter-btn" style="min-height:34px; padding:0 10px; font-size:0.66rem;" onclick="applySquadTrainingPreset('${t.name}')">${t.short}</button>
+            `).join("")}
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px; margin-top:4px;">
+            ${TRAINING_TIERS.map(t => {
+              const isCur = sel.energyPlan === t.name;
+              return `
+                <div class="dev-plan-card ${isCur ? "active" : ""}" onclick="selectTrainingPlan('${sel.id}', '${t.name}')">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <strong style="font-size:0.86rem; color:${isCur ? "var(--fc-volt)" : "#fff"};">${t.name}</strong>
+                    <span class="dev-target-tag">${t.fitDelta >= 0 ? "+" + t.fitDelta : t.fitDelta} Fit/day &bull; ${Math.round(t.xpMult * 100)}% XP</span>
+                  </div>
+                  <p style="font-size:0.74rem; color:var(--text-secondary);">${t.desc}</p>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+
+      mount.innerHTML = `
+        <div class="squad-controls">
+          <div class="filter-pills">
+            ${["FIRST", "GK", "DEF", "MID", "FWD", "LOAN"].map(f => `
+              <button class="filter-btn ${devPosFilter === f ? "active" : ""}" onclick="devPosFilter='${f}'; renderDevelopmentHub();">
+                ${f === "FIRST" ? "First Team" : f === "LOAN" ? "Loaned Out" : f}
+              </button>
+            `).join("")}
+          </div>
+          <button class="day-advance-btn" onclick="handleAdvanceAction()">Advance Day +1d (${formatShortDate(currentDate).full})</button>
+        </div>
+
+        <div class="dev-layout">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Squad Development Progress</span>
+              <span class="card-tag">Day-by-Day XP</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px; max-height:640px; overflow-y:auto; padding-right:4px;">
+              ${listHtml}
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">${sel.name} &bull; ${sel.ovr} OVR (POT ${sel.pot})</span>
+              <span class="card-tag">${sel.matchFit} (${Math.round(sel.fitnessNum ?? 85)}%)</span>
+            </div>
+            <div class="ts-panel-tabs" style="grid-template-columns:1fr 1fr;">
+              <button class="filter-btn ${devSubView === "plans" ? "active" : ""}" onclick="devSubView='plans'; renderDevelopmentHub();">Development Plans</button>
+              <button class="filter-btn ${devSubView === "training" ? "active" : ""}" onclick="devSubView='training'; renderDevelopmentHub();">Training &amp; Recovery</button>
+            </div>
+            ${rightContent}
+          </div>
+        </div>
+      `;
+    }
+
+    // Hook Home Widgets & Save Engine so Current Date & Match Results stay synced
+    const _baseRenderHomeWidgets = renderHomeWidgets;
+    renderHomeWidgets = function() {
+      _baseRenderHomeWidgets();
+      updateCalendarHeaderUI();
+
+      // Update Next Match Hero to the next unplayed match
+      const next = fixtures2627.find(f => !f.played) || fixtures2627[fixtures2627.length - 1];
+      const nextIdx = fixtures2627.indexOf(next);
+      if (next) {
+        const nextD = formatShortDate(next.date);
+        const cityIsHome = next.home === "Manchester City";
+        const haBadge = next.ha === "H" ? `<span class="ha-pill ha-home">HOME</span>` : next.ha === "A" ? `<span class="ha-pill ha-away">AWAY</span>` : `<span class="ha-pill ha-neut">NEUTRAL</span>`;
+        document.getElementById("home-next-match").innerHTML = `
+          <div class="next-match-hero">
+            <div class="nm-top">
+              <span class="comp-pill ${compClass(next.code)}">${next.comp} &bull; ${next.round}</span>
+              <span style="color:var(--fc-volt)">${nextD.full}</span>
+            </div>
+            <div class="nm-versus">
+              <div class="nm-team">
+                <div class="team-crest-mini" style="background:${cityIsHome ? 'linear-gradient(135deg,#6cabdd,#1c2c5b)' : next.oppColor}">${cityIsHome ? 'MCI' : next.oppShort}</div>
+                <strong>${next.home}</strong>
+              </div>
+              <div class="nm-vs-badge">VS</div>
+              <div class="nm-team">
+                <div class="team-crest-mini" style="background:${!cityIsHome ? 'linear-gradient(135deg,#6cabdd,#1c2c5b)' : next.oppColor}">${!cityIsHome ? 'MCI' : next.oppShort}</div>
+                <strong>${next.away}</strong>
+              </div>
+            </div>
+            <div class="nm-meta">
+              <span>${haBadge} ${next.venue}</span>
+              <span style="color:var(--city-sky-bright); font-weight:800;">${next.date === currentDate ? "TODAY — MATCHDAY" : "Next Match"}</span>
+            </div>
+          </div>
+        `;
+        document.getElementById("home-upcoming-list").innerHTML = fixtures2627.slice(nextIdx + 1, nextIdx + 6).map(f => {
+          const dt = formatShortDate(f.date);
+          const opp = f.home === "Manchester City" ? f.away : f.home;
+          const ha = f.ha === "H" ? `<span class="ha-pill ha-home">H</span>` : f.ha === "A" ? `<span class="ha-pill ha-away">A</span>` : `<span class="ha-pill ha-neut">N</span>`;
+          return `
+            <div class="fix-row">
+              <div class="fix-date"><small>${dt.mon}</small><strong>${dt.day}</strong></div>
+              <div class="fix-info"><strong>${ha}${opp}</strong><span>${f.round} &bull; ${f.venue}</span></div>
+              <span class="comp-pill ${compClass(f.code)}">${f.code}</span>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Live sorted Premier League mini standings
+      const sortedPl = [...plClubs2627].sort((a, b) => b.pts - a.pts || (b.gf - b.ga) - (a.gf - a.ga) || b.gf - a.gf || a.name.localeCompare(b.name));
+      document.getElementById("home-standings-mini").innerHTML = sortedPl.slice(0, 5).map((c, idx) => `
+        <tr class="${c.name === "Manchester City" ? "highlight-club" : ""}">
+          <td>${idx + 1}</td><td>${c.name}</td><td>${c.p}</td><td>${c.gf - c.ga}</td><td>${c.pts}</td>
+        </tr>
+      `).join("");
+    };
+    // =========================================================================
     // TAB SWITCHING (SYNCED ACROSS DESKTOP NAV & IPAD BOTTOM DOCK)
     // =========================================================================
     function switchTab(tabId) {
@@ -6413,8 +7062,8 @@ main {
         players,
         messagesData,
         fixtures2627,
-        plClubs2627
-      };
+        plClubs2627,
+        currentDate
     }
 
     function applyCareerSnapshot(data) {
@@ -6424,7 +7073,8 @@ main {
       if (typeof data.transferBudget === "number") transferBudget = data.transferBudget;
       if (typeof data.newManagerBoostActive === "boolean") newManagerBoostActive = data.newManagerBoostActive;
       if (data.selectedPlayerId) selectedPlayerId = data.selectedPlayerId;
-
+      if (data.currentDate) currentDate = data.currentDate;
+      
       players.splice(0, players.length, ...data.players);
       if (Array.isArray(data.messagesData)) messagesData.splice(0, messagesData.length, ...data.messagesData);
       if (Array.isArray(data.fixtures2627)) fixtures2627.splice(0, fixtures2627.length, ...data.fixtures2627);
@@ -6454,6 +7104,7 @@ main {
       renderFc27Inbox();
       isHydrating = false;
       updateSaveDiagnostics();
+      updateCalendarHeaderUI();      
     }
 
     function saveCareerLocal(silent = false) {
