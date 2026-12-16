@@ -4067,7 +4067,7 @@ main {
         `
         : `
           <button class="action-btn primary" onclick="openActionModal('contract')">&#128221; Contract Negotiation <span>${p.contract}</span></button>
-          <button class="action-btn" onclick="openPlayerDevelopment('${p.id}')">&#9889; Dev Plan &amp; Recovery</button>
+          <button class="action-btn" onclick="openPlayerDevelopment('${p.id}')">&#9889; Development Plan</button>
           <button class="action-btn" onclick="openActionModal('kit')">&#128085; Edit Kit # (${p.num})</button>
           <button class="action-btn" onclick="openActionModal('delegate')">&#129309; Delegate Renewal</button>
           <button class="action-btn" onclick="openActionModal('chat')">&#128172; Player Chat</button>
@@ -4155,8 +4155,8 @@ main {
             <strong>${p.loanClub ? `<span style="color:var(--purple)">On Loan (${p.loanClub})</span>` : `<span style="color:var(--fc-volt)">Active First Team</span>`}</strong>
           </div>
           <div class="insp-row">
-            <span>Dev Plan / Recovery</span>
-            <strong style="color:var(--city-sky-bright)">${p.devPlan} &bull; ${p.energyPlan}</strong>
+            <span>Development Plan</span>
+            <strong style="color:var(--city-sky-bright)">${p.devPlan}</strong>
           </div>
           <div class="insp-row">
             <span>xTV Value / Wage</span>
@@ -4178,6 +4178,10 @@ main {
       const p = players.find(pl => pl.id === selectedPlayerId);
       if (!p) return;
       p[field] = value;
+      if (field === "matchFit") {
+        const fitNumMap = { "Unfit": 38, "Low": 56, "Match Ready": 75, "Sharp": 88, "Peak": 97 };
+        p.fitnessNum = fitNumMap[value] ?? 85;
+      }
       computeSummaries();
       renderSquad();
       renderInspector();
@@ -4273,7 +4277,7 @@ main {
         `;
         modalFooter.innerHTML = `<button class="btn-fc cancel" onclick="closeModal()">Cancel</button><button class="btn-fc confirm" onclick="submitDelegate('${p.id}')">Delegate</button>`;
       } else if (type === "devplan") {
-        modalTitle.textContent = `Dev Plan & Energy Recovery — ${p.name}`;
+        modalTitle.textContent = `Development Plan — ${p.name}`;
         const rolePlans = p.group === "GK"
           ? ["Balanced", "Sweeper Keeper (Build-Up)", "Shot Stopper (Reflexes)", "Goalkeeper (Defend)"]
           : p.group === "DEF"
@@ -4281,11 +4285,9 @@ main {
             : p.group === "MID"
               ? ["Balanced", "Deep-Lying Playmaker+", "Holding Midfielder", "Box-to-Box Engine", "Half-Winger / Shadow Striker"]
               : ["Balanced", "Advanced Forward+", "Poacher (Finishing)", "Inside Forward (Cut Inside)", "Wide Playmaker"];
-        const energyOpts = ["All-Out Energy", "Energy Focused", "Balanced", "Performance Focused"];
         modalBody.innerHTML = `
-          <div class="modal-note"><strong>FC 27 System:</strong> Classic Training Plans were replaced by <strong>Development Plans</strong> + <strong>Energy Recovery</strong> to protect Match Fitness.</div>
+          <div class="modal-note"><strong>FC 27 System:</strong> Training plans are removed — players recover Match Fitness automatically after games while Development Plans guide attribute growth.</div>
           <div class="form-group"><label>Role Development Plan</label><select id="dev-role-sel" class="fc-select">${rolePlans.map(rp => `<option ${p.devPlan === rp ? 'selected' : ''}>${rp}</option>`).join("")}</select></div>
-          <div class="form-group"><label>Energy Recovery Focus</label><select id="dev-energy-sel" class="fc-select">${energyOpts.map(eo => `<option ${p.energyPlan === eo ? 'selected' : ''}>${eo}</option>`).join("")}</select></div>
         `;
         modalFooter.innerHTML = `<button class="btn-fc cancel" onclick="closeModal()">Cancel</button><button class="btn-fc confirm" onclick="submitDevPlan('${p.id}')">Apply</button>`;
       } else if (type === "kit") {
@@ -4371,13 +4373,8 @@ main {
     function submitDevPlan(id) {
       const p = players.find(pl => pl.id === id);
       p.devPlan = document.getElementById("dev-role-sel").value;
-      p.energyPlan = document.getElementById("dev-energy-sel").value;
-      if (["All-Out Energy", "Energy Focused"].includes(p.energyPlan)) {
-        const idx = FITNESS_LEVELS.indexOf(p.matchFit);
-        if (idx < FITNESS_LEVELS.length - 1) p.matchFit = FITNESS_LEVELS[idx + 1];
-      }
       closeModal(); computeSummaries(); renderSquad(); renderInspector();
-      showToast(`${p.name}: ${p.devPlan} (${p.energyPlan}) applied.`);
+      showToast(`${p.name}: Development Plan set to ${p.devPlan}.`);
     }
 
     function submitKitNum(id) {
@@ -5785,7 +5782,7 @@ main {
     // EA SPORTS FC 27 PLAYER CONVERSATIONS, TRIGGERS & MORALE/FORM ENGINE
     // =========================================================================
     const MORALE_LADDER = ["Very Unhappy", "Unhappy", "Content", "Happy", "Very Happy"];
-    const FORM_LADDER   = ["Poor", "Okay", "Good", "Excellent"];
+    const FORM_LADDER   = ["Poor", "Bad", "Okay", "Good", "Excellent"];
 
     let inboxFilter = "all"; // all | player | club | action
     let activeMessageId = null;
@@ -6452,7 +6449,8 @@ main {
     // =========================================================================
     let currentDate = "2026-08-01";
     let devSelectedPlayerId = "bouaddi";
-    let devSubView = "plans"; // "plans" | "training"
+    let devSubView = "plans"; // "plans" | "recovery"
+    let energyRecoverySetting = "Constant Pace"; // "Constant Pace" | "High Stamina" | "Always Full"
     let devPosFilter = "FIRST";
 
     const DEV_PLANS = {
@@ -6485,13 +6483,52 @@ main {
       ]
     };
 
-    const TRAINING_TIERS = [
-      { name: "All-Out Energy", short: "All-Out Energy", xpMult: 0.75, fitDelta: 12, desc: "Maximum recovery (+12 Fit/day). Slower Development XP." },
-      { name: "Energy Focused", short: "Energy Focus", xpMult: 0.90, fitDelta: 7, desc: "Prioritizes match recovery (+7 Fit/day) with steady growth." },
-      { name: "Balanced", short: "Balanced", xpMult: 1.00, fitDelta: 3, desc: "Equal focus on daily Development XP and Match Sharpness." },
-      { name: "Performance Focused", short: "Perf. Focus", xpMult: 1.15, fitDelta: -1, desc: "+15% daily Development XP & sharpness; slight fatigue." },
-      { name: "All-Out Performance", short: "All-Out Perf.", xpMult: 1.30, fitDelta: -3, desc: "+30% daily Development XP; drains energy faster." }
+    const ENERGY_RECOVERY_MODES = [
+      {
+        name: "Constant Pace",
+        badge: "FC 27 Default",
+        rateLabel: "+11% to +14% / day",
+        desc: "Realistic automatic recovery. Starters finish games Unfit/Low (~45–60%), reach ~80% after 2 rest days, and need 4–5 days to return to Peak."
+      },
+      {
+        name: "High Stamina",
+        badge: "Faster Recovery",
+        rateLabel: "+16% to +20% / day",
+        desc: "Boosted daily regeneration. Starters recover to ~90% on a 2-day turnaround and hit Peak within 3 days."
+      },
+      {
+        name: "Always Full",
+        badge: "100% Every Day",
+        rateLabel: "Instant 100% Peak",
+        desc: "Removes fixture congestion fatigue — every player resets to 100% Peak fitness the day after each match."
+      }
     ];
+
+    function findActiveDevPlan(p) {
+      const plans = DEV_PLANS[p.group] || DEV_PLANS.MID;
+      if (!p.devPlan) return plans[0];
+      return plans.find(pl => pl.name === p.devPlan)
+        || plans.find(pl => p.devPlan.startsWith(pl.name.split(" (")[0]))
+        || plans[0];
+    }
+
+    function calcDailyRecovery(p) {
+      if (energyRecoverySetting === "Always Full") return 100;
+      const phy = p.stats?.[5] ?? 72;
+      const phyBonus = (phy - 70) * 0.08;
+      const agePenalty = p.age >= 32 ? -1.5 : p.age >= 30 ? -0.7 : 0;
+      const base = energyRecoverySetting === "High Stamina" ? 17.5 : 12.2;
+      return Math.max(7, Math.round((base + phyBonus + agePenalty) * 10) / 10);
+    }
+
+    function calcMatchFatigue(p) {
+      if (energyRecoverySetting === "Always Full") return 0;
+      if (p.group === "GK") return 12;
+      const phy = p.stats?.[5] ?? 72;
+      const phySave = Math.max(-4, Math.min(5, (phy - 72) * 0.22));
+      const baseDrain = p.group === "FWD" ? 41 : p.group === "MID" ? 40 : (p.pos === "LB" || p.pos === "RB" ? 37 : 31);
+      return Math.max(22, Math.round(baseDrain - phySave));
+    }
 
     function ensurePlayerDevState() {
       const fitNumMap = { "Unfit": 35, "Low": 55, "Match Ready": 74, "Sharp": 88, "Peak": 97 };
@@ -6516,10 +6553,9 @@ main {
 
       const formMult = { "Excellent": 1.25, "Good": 1.1, "Okay": 1.0, "Bad": 0.85, "Poor": 0.7 }[p.form] || 1.0;
       const morMult = { "Very Happy": 1.15, "Happy": 1.06, "Content": 1.0, "Unhappy": 0.85, "Very Unhappy": 0.7 }[p.morale] || 1.0;
-      const tier = TRAINING_TIERS.find(t => t.name === p.energyPlan) || TRAINING_TIERS[2];
       const loanMult = p.loanClub ? 0.95 : 1.0;
 
-      return Number((base * formMult * morMult * tier.xpMult * loanMult).toFixed(2));
+      return Number((base * formMult * morMult * loanMult).toFixed(2));
     }
 
     function formatEtaWeeks(p) {
@@ -6577,14 +6613,11 @@ main {
       }
     }
 
-    function advanceOneDay() {
-      ensurePlayerDevState();
-      currentDate = addDaysIso(currentDate, 1);
-
-      const levelUps = [];
-      players.forEach(p => {
-        const tier = TRAINING_TIERS.find(t => t.name === p.energyPlan) || TRAINING_TIERS[2];
-        p.fitnessNum = Math.max(30, Math.min(100, (p.fitnessNum ?? 85) + tier.fitDelta));
+    players.forEach(p => {
+        const recov = calcDailyRecovery(p);
+        p.fitnessNum = energyRecoverySetting === "Always Full"
+          ? 100
+          : Math.min(100, Math.round(((p.fitnessNum ?? 85) + recov) * 10) / 10);
         syncFitnessLabel(p);
 
         const gain = calcDailyDevGain(p);
@@ -6593,8 +6626,7 @@ main {
           p.devXp -= 100;
           if (p.ovr < p.pot || (p.age <= 26 && p.ovr < 96)) {
             p.ovr += 1;
-            const plans = DEV_PLANS[p.group] || DEV_PLANS.MID;
-            const activePlan = plans.find(pl => p.devPlan && p.devPlan.includes(pl.name.split(" ")[0])) || plans[0];
+            const activePlan = findActiveDevPlan(p);
             activePlan.targets.slice(0, 2).forEach(statIdx => {
               p.stats[statIdx] = Math.min(99, p.stats[statIdx] + 1);
             });
@@ -6650,7 +6682,10 @@ main {
 
       players.forEach(p => {
         if (starterIds.has(p.id)) {
-          p.fitnessNum = Math.max(42, (p.fitnessNum ?? 90) - 16);
+          const drain = calcMatchFatigue(p);
+          p.fitnessNum = energyRecoverySetting === "Always Full"
+            ? 100
+            : Math.max(36, Math.round((p.fitnessNum ?? 95) - drain));
           syncFitnessLabel(p);
           if (won && p.form !== "Excellent") p.form = shiftLadder(FORM_LADDER, p.form, 1);
           if (!won && !drew && p.form !== "Poor") p.form = shiftLadder(FORM_LADDER, p.form, -1);
@@ -6696,6 +6731,9 @@ main {
       renderHomeWidgets();
       renderSquad();
       renderInspector();
+      if (document.getElementById("development-view")?.style.display !== "none") {
+        renderDevelopmentHub();
+      }
       saveCareerLocal(true);
     }
 
@@ -6733,20 +6771,14 @@ main {
       saveCareerLocal(true);
     }
 
-    function selectTrainingPlan(playerId, energyName) {
-      const p = players.find(pl => pl.id === playerId);
-      if (!p) return;
-      p.energyPlan = energyName;
-      showToast(`${p.name}: Training Focus set to ${energyName}.`);
+    function setEnergyRecoverySetting(modeName) {
+      energyRecoverySetting = modeName;
+      if (modeName === "Always Full") {
+        players.forEach(p => { p.fitnessNum = 100; syncFitnessLabel(p); });
+      }
+      showToast(`FC 27 Energy Recovery set to ${modeName}.`);
       renderDevelopmentHub();
-      renderInspector();
-      saveCareerLocal(true);
-    }
-
-    function applySquadTrainingPreset(energyName) {
-      players.filter(p => !p.loanClub).forEach(p => { p.energyPlan = energyName; });
-      showToast(`All First Team players set to ${energyName}.`);
-      renderDevelopmentHub();
+      renderSquad();
       renderInspector();
       saveCareerLocal(true);
     }
@@ -6767,15 +6799,17 @@ main {
       }
 
       const sel = players.find(p => p.id === devSelectedPlayerId) || players[0];
-      const d = computeDynamicOvr(sel);
       const groupPlans = DEV_PLANS[sel.group] || DEV_PLANS.MID;
       const statLabels = sel.group === "GK" ? ["DIV", "HAN", "KIC", "REF", "SPD", "POS"] : ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"];
-      const activePlanObj = groupPlans.find(pl => sel.devPlan && sel.devPlan.includes(pl.name.split(" ")[0])) || groupPlans[0];
+      const activePlanObj = findActiveDevPlan(sel);
       const dailyGain = calcDailyDevGain(sel);
+      const dailyRecov = calcDailyRecovery(sel);
+      const fitPct = Math.round(sel.fitnessNum ?? 85);
 
       const listHtml = filtered.map(p => {
-        const pd = computeDynamicOvr(p);
         const xp = Math.min(100, Math.round(p.devXp || 0));
+        const pFit = Math.round(p.fitnessNum ?? 85);
+        const fitColor = pFit >= 82 ? "var(--fc-volt)" : pFit >= 68 ? "var(--city-sky-bright)" : "var(--danger)";
         return `
           <div class="dev-player-row ${p.id === sel.id ? "active" : ""}" onclick="devSelectedPlayerId='${p.id}'; renderDevelopmentHub();">
             <span class="pos-tag ${posClass(p.group)}">${p.pos}</span>
@@ -6785,7 +6819,7 @@ main {
                 <span style="font-size:0.68rem; color:var(--text-muted);">Age ${p.age}</span>
               </div>
               <div style="font-size:0.68rem; color:var(--city-sky-bright); font-weight:700; margin-top:2px;">
-                ${p.devPlan} &bull; ${p.energyPlan}
+                ${p.devPlan} &bull; <span style="color:${fitColor}">${p.matchFit} (${pFit}%)</span>
               </div>
               <div class="dev-xp-bar"><div class="dev-xp-fill" style="width:${xp}%;"></div></div>
             </div>
@@ -6801,7 +6835,7 @@ main {
       const rightContent = devSubView === "plans"
         ? `
           <div class="modal-note">
-            <strong>Day-by-Day Growth:</strong> ${sel.name} gains <strong>+${dailyGain}% XP per calendar day</strong> (${Math.round(sel.devXp || 0)}% / 100% toward <strong>${Math.min(99, sel.ovr + 1)} OVR</strong>). Advance days in the top header to progress.
+            <strong>Day-by-Day Growth:</strong> ${sel.name} gains <strong>+${dailyGain}% XP per calendar day</strong> (${Math.round(sel.devXp || 0)}% / 100% toward <strong>${Math.min(99, sel.ovr + 1)} OVR</strong>). Training plans are automatic in FC 27.
           </div>
           <div class="shield-stats-grid" style="margin-top:0;">
             ${sel.stats.map((val, idx) => {
@@ -6832,29 +6866,28 @@ main {
         `
         : `
           <div class="modal-note">
-            <strong>EA FC 27 Training Plans:</strong> Balance daily <strong>Match Sharpness &amp; Development XP</strong> against <strong>Energy Recovery</strong> as you advance day by day.
-          </div>
-          <div style="display:flex; flex-wrap:wrap; gap:6px;">
-            <span style="font-size:0.68rem; color:var(--text-muted); font-weight:800; width:100%;">QUICK SQUAD PRESET (ALL FIRST TEAM):</span>
-            ${TRAINING_TIERS.map(t => `
-              <button class="filter-btn" style="min-height:34px; padding:0 10px; font-size:0.66rem;" onclick="applySquadTrainingPreset('${t.name}')">${t.short}</button>
-            `).join("")}
+            <strong>FC 27 Automatic Match Fitness:</strong> Manual training intensity is gone. ${sel.name} is currently at <strong>${fitPct}% (${sel.matchFit})</strong> and automatically recovers <strong>${energyRecoverySetting === "Always Full" ? "to 100%" : "+" + dailyRecov + "%"} per rest day</strong> under <strong>${energyRecoverySetting}</strong>.
           </div>
           <div style="display:flex; flex-direction:column; gap:8px; margin-top:4px;">
-            ${TRAINING_TIERS.map(t => {
-              const isCur = sel.energyPlan === t.name;
+            ${ENERGY_RECOVERY_MODES.map(m => {
+              const isCur = energyRecoverySetting === m.name;
               return `
-                <div class="dev-plan-card ${isCur ? "active" : ""}" onclick="selectTrainingPlan('${sel.id}', '${t.name}')">
-                  <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <strong style="font-size:0.86rem; color:${isCur ? "var(--fc-volt)" : "#fff"};">${t.name}</strong>
-                    <span class="dev-target-tag">${t.fitDelta >= 0 ? "+" + t.fitDelta : t.fitDelta} Fit/day &bull; ${Math.round(t.xpMult * 100)}% XP</span>
+                <div class="dev-plan-card ${isCur ? "active" : ""}" onclick="setEnergyRecoverySetting('${m.name}')">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                    <strong style="font-size:0.86rem; color:${isCur ? "var(--fc-volt)" : "#fff"};">${m.name}</strong>
+                    <span class="dev-target-tag">${m.rateLabel} &bull; ${m.badge}</span>
                   </div>
-                  <p style="font-size:0.74rem; color:var(--text-secondary);">${t.desc}</p>
+                  <p style="font-size:0.74rem; color:var(--text-secondary); line-height:1.4;">${m.desc}</p>
                 </div>
               `;
             }).join("")}
           </div>
         `;
+
+      const todayMatch = getMatchOnDate(currentDate);
+      const advLabel = todayMatch
+        ? `Matchday vs ${todayMatch.home === "Manchester City" ? todayMatch.away : todayMatch.home}`
+        : `Advance Day +1d (${formatShortDate(currentDate).full})`;
 
       mount.innerHTML = `
         <div class="squad-controls">
@@ -6865,14 +6898,14 @@ main {
               </button>
             `).join("")}
           </div>
-          <button class="day-advance-btn" onclick="handleAdvanceAction()">Advance Day +1d (${formatShortDate(currentDate).full})</button>
+          <button class="day-advance-btn ${todayMatch ? "matchday" : ""}" onclick="handleAdvanceAction()">${advLabel}</button>
         </div>
 
         <div class="dev-layout">
           <div class="card">
             <div class="card-header">
-              <span class="card-title">Squad Development Progress</span>
-              <span class="card-tag">Day-by-Day XP</span>
+              <span class="card-title">Squad Development &amp; Fitness</span>
+              <span class="card-tag">${energyRecoverySetting}</span>
             </div>
             <div style="display:flex; flex-direction:column; gap:8px; max-height:640px; overflow-y:auto; padding-right:4px;">
               ${listHtml}
@@ -6882,11 +6915,11 @@ main {
           <div class="card">
             <div class="card-header">
               <span class="card-title">${sel.name} &bull; ${sel.ovr} OVR (POT ${sel.pot})</span>
-              <span class="card-tag">${sel.matchFit} (${Math.round(sel.fitnessNum ?? 85)}%)</span>
+              <span class="card-tag">${sel.matchFit} (${fitPct}%)</span>
             </div>
             <div class="ts-panel-tabs" style="grid-template-columns:1fr 1fr;">
               <button class="filter-btn ${devSubView === "plans" ? "active" : ""}" onclick="devSubView='plans'; renderDevelopmentHub();">Development Plans</button>
-              <button class="filter-btn ${devSubView === "training" ? "active" : ""}" onclick="devSubView='training'; renderDevelopmentHub();">Training &amp; Recovery</button>
+              <button class="filter-btn ${devSubView === "recovery" ? "active" : ""}" onclick="devSubView='recovery'; renderDevelopmentHub();">Energy Recovery</button>
             </div>
             ${rightContent}
           </div>
@@ -7062,7 +7095,8 @@ main {
         messagesData,
         fixtures2627,
         plClubs2627,
-        currentDate
+        currentDate,
+        energyRecoverySetting
       };
     }
 
@@ -7074,6 +7108,7 @@ main {
       if (typeof data.newManagerBoostActive === "boolean") newManagerBoostActive = data.newManagerBoostActive;
       if (data.selectedPlayerId) selectedPlayerId = data.selectedPlayerId;
       if (data.currentDate) currentDate = data.currentDate;
+      if (data.energyRecoverySetting) energyRecoverySetting = data.energyRecoverySetting;
       
       players.splice(0, players.length, ...data.players);
       if (Array.isArray(data.messagesData)) messagesData.splice(0, messagesData.length, ...data.messagesData);
