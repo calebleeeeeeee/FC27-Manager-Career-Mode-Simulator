@@ -2298,6 +2298,339 @@ main {
       .pitch-node { width: 68px; }
       .fc-mini-shield { width: 50px; height: 54px; }
     }
+
+    /* ============================================================
+       EA SPORTS FC 27 PLAYER CONVERSATIONS & CLUB MAIL
+       ============================================================ */
+    .inbox-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      background:
+        radial-gradient(circle at 85% 50%, rgba(0, 255, 135, 0.12), transparent 48%),
+        linear-gradient(135deg, rgba(20, 34, 62, 0.94), rgba(8, 13, 24, 0.96));
+      border: 1px solid var(--border-hi);
+      border-radius: 14px;
+      padding: 13px 16px;
+    }
+
+    .inbox-filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .inbox-count-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 99px;
+      font-size: 0.68rem;
+      font-weight: 900;
+      background: var(--fc-volt);
+      color: #04090e;
+      margin-left: 6px;
+    }
+
+    .inbox-layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 16px;
+      align-items: stretch;
+      min-height: 580px;
+    }
+
+    .inbox-list-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 680px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .mail-row {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background: linear-gradient(150deg, rgba(16, 26, 46, 0.9), rgba(7, 11, 20, 0.94));
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--city-sky);
+      border-radius: 11px;
+      padding: 11px 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mail-row:hover {
+      border-color: var(--border-hi);
+      transform: translateX(2px);
+    }
+
+    .mail-row.active {
+      border-color: var(--fc-volt);
+      background: linear-gradient(150deg, rgba(0, 255, 135, 0.14), rgba(10, 18, 34, 0.96));
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+    }
+
+    .mail-row.unread {
+      border-left-color: var(--fc-volt);
+    }
+
+    .mail-row.urgent {
+      border-left-color: var(--danger);
+    }
+
+    .mail-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mail-sender {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .mail-unread-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--fc-volt);
+      box-shadow: 0 0 8px var(--fc-volt);
+      flex-shrink: 0;
+    }
+
+    .mail-tag {
+      font-size: 0.6rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(108, 171, 221, 0.16);
+      color: var(--city-sky-bright);
+      border: 1px solid rgba(108, 171, 221, 0.3);
+    }
+
+    .mail-tag.action-req {
+      background: rgba(255, 75, 106, 0.18);
+      color: #ff94a7;
+      border-color: rgba(255, 75, 106, 0.4);
+    }
+
+    .mail-tag.resolved {
+      background: rgba(0, 255, 135, 0.14);
+      color: var(--fc-volt);
+      border-color: rgba(0, 255, 135, 0.35);
+    }
+
+    .mail-subject {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mail-preview {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* RIGHT PANE: FC 27 PLAYER CHAT & THREAD VIEW */
+    .chat-pane {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(170deg, rgba(14, 23, 42, 0.94), rgba(6, 10, 19, 0.97));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      gap: 14px;
+    }
+
+    .chat-player-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chat-player-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .chat-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #1d3c72, #0b1528);
+      border: 1.5px solid var(--city-sky-bright);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .chat-status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chat-stat-chip {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: rgba(7, 11, 20, 0.85);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .chat-thread {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 330px;
+      overflow-y: auto;
+      padding: 4px 2px;
+    }
+
+    .chat-bubble {
+      max-width: 84%;
+      padding: 12px 15px;
+      border-radius: 14px;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      position: relative;
+    }
+
+    .chat-bubble.player {
+      align-self: flex-start;
+      background: linear-gradient(145deg, rgba(25, 41, 72, 0.95), rgba(14, 24, 44, 0.95));
+      border: 1px solid rgba(108, 171, 221, 0.35);
+      border-bottom-left-radius: 4px;
+      color: #fff;
+    }
+
+    .chat-bubble.manager {
+      align-self: flex-end;
+      background: linear-gradient(145deg, rgba(0, 255, 135, 0.18), rgba(0, 180, 110, 0.14));
+      border: 1px solid rgba(0, 255, 135, 0.45);
+      border-bottom-right-radius: 4px;
+      color: #eafff5;
+    }
+
+    .chat-bubble-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--city-sky-bright);
+      margin-bottom: 5px;
+    }
+
+    .chat-bubble.manager .chat-bubble-head {
+      color: var(--fc-volt);
+    }
+
+    .chat-impact-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 255, 135, 0.1);
+      border: 1px solid rgba(0, 255, 135, 0.35);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--fc-volt);
+    }
+
+    /* 3 EA FC 27 MANAGER DIALOGUE CHOICES */
+    .chat-choices {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .chat-choice-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: rgba(9, 15, 28, 0.92);
+      border: 1px solid var(--border-hi);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chat-choice-btn:hover {
+      border-color: var(--fc-volt);
+      background: rgba(0, 255, 135, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .choice-tone {
+      font-size: 0.62rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tone-support { background: rgba(0, 255, 135, 0.18); color: var(--fc-volt); }
+    .tone-balanced { background: rgba(108, 171, 221, 0.2); color: var(--city-sky-bright); }
+    .tone-strict { background: rgba(255, 184, 77, 0.2); color: #ffd085; }
+
+    @media (max-width: 980px) {
+      .inbox-layout { grid-template-columns: 1fr; }
+      .inbox-list-col { max-height: 290px; }
+    }
   </style>
 </head>
 <body>
@@ -5299,6 +5632,666 @@ main {
       `;
     }
     // =========================================================================
+    // EA SPORTS FC 27 PLAYER CONVERSATIONS, TRIGGERS & MORALE/FORM ENGINE
+    // =========================================================================
+    const MORALE_LADDER = ["Very Unhappy", "Unhappy", "Content", "Happy", "Very Happy"];
+    const FORM_LADDER   = ["Poor", "Okay", "Good", "Excellent"];
+    const FIT_LADDER    = ["Low", "Tired", "Match Fit", "Sharp", "Peak"];
+
+    let inboxFilter = "all"; // all | player | club | action
+    let activeMessageId = null;
+
+    function shiftLadder(ladder, currentVal, delta) {
+      const idx = ladder.findIndex(v => v.toLowerCase() === String(currentVal || "").toLowerCase());
+      const base = idx === -1 ? Math.floor(ladder.length / 2) : idx;
+      const next = Math.max(0, Math.min(ladder.length - 1, base + delta));
+      return ladder[next];
+    }
+
+    function normalizeMessagesData() {
+      if (!Array.isArray(messagesData)) return;
+      messagesData.forEach((m, idx) => {
+        if (!m.id) m.id = "msg_legacy_" + idx;
+        if (!m.category) {
+          const matchedPlayer = players.find(p =>
+            (m.sender && p.name.toLowerCase().includes(m.sender.toLowerCase())) ||
+            (m.from && p.name.toLowerCase().includes(m.from.toLowerCase()))
+          );
+          if (matchedPlayer) {
+            m.category = "player";
+            m.playerId = matchedPlayer.id;
+          } else {
+            m.category = "club";
+          }
+        }
+        if (!m.sender) m.sender = m.from || "Club Secretary";
+        if (!m.subject) m.subject = m.title || "Squad Update";
+        if (!Array.isArray(m.thread)) {
+          m.thread = [{
+            author: m.sender,
+            role: m.category === "player" ? "player" : "club",
+            text: m.body || m.text || "",
+            time: m.date || "Dec 2026"
+          }];
+        }
+        if (typeof m.unread !== "boolean") m.unread = Boolean(m.isUnread);
+      });
+    }
+
+    function hasRecentTrigger(playerId, triggerCode) {
+      return messagesData.some(m => m.playerId === playerId && m.triggerCode === triggerCode && !m.resolved);
+    }
+
+    // EVALUATES SQUAD CONDITIONS & GENERATES AUTHENTIC FC 27 PLAYER MESSAGES
+    function evaluatePlayerMessages(notifyToast = false) {
+      normalizeMessagesData();
+      if (typeof getActiveSheet !== "function") return;
+      const sheet = getActiveSheet();
+      const starterIds = new Set(sheet.starters.map(s => s.playerId));
+      const subIds = new Set(sheet.subs || []);
+      let newlyAdded = 0;
+
+      const pushPlayerChat = (p, triggerCode, urgent, subject, openingText, choices) => {
+        if (hasRecentTrigger(p.id, triggerCode)) return;
+        const msg = {
+          id: `msg_${triggerCode}_${p.id}_${Date.now()}_${Math.floor(Math.random() * 999)}`,
+          category: "player",
+          triggerCode,
+          playerId: p.id,
+          sender: p.name,
+          subject,
+          date: "Today",
+          unread: true,
+          urgent,
+          resolved: false,
+          impactSummary: null,
+          thread: [
+            { author: p.name, role: "player", text: openingText, time: "Today" }
+          ],
+          choices
+        };
+        messagesData.unshift(msg);
+        newlyAdded++;
+      };
+
+      players.filter(p => !p.loanClub).forEach(p => {
+        const isStarting = starterIds.has(p.id);
+        const isBench = subIds.has(p.id);
+        const isReserve = !isStarting && !isBench;
+
+        // 1. CRUCIAL / IMPORTANT STAR LEFT OUT OF STARTING XI
+        if (p.ovr >= 85 && !isStarting && p.pos !== "GK") {
+          pushPlayerChat(
+            p,
+            "PLAYTIME_SNUB",
+            true,
+            `Playing Time Concerns (${p.pos})`,
+            isReserve
+              ? `Boss, seeing my name left out of the matchday squad completely was tough to take. A player of my level needs to be starting big games—what's going on?`
+              : `Gaffer, I didn't expect to be on the bench. I feel sharp and ready to start—I need regular minutes in the Starting XI.`,
+            [
+              {
+                label: `"You're huge for us — you'll start the next match."`,
+                tone: "Supportive",
+                toneClass: "tone-support",
+                reply: `You're a key pillar of this squad, ${p.name.split(" ").slice(-1)[0]}. Keep your head right—you'll get your start.`,
+                followUp: `Appreciate the honesty, boss. I'll be ready to deliver as soon as my name is on the team sheet.`,
+                effect: { moraleDelta: 1, formDelta: 0, fitDelta: 0, promise: "Start Next Match" }
+              },
+              {
+                label: `"With our schedule, everyone has to rotate to stay fresh."`,
+                tone: "Balanced",
+                toneClass: "tone-balanced",
+                reply: `We're competing on four fronts—rotation is the only way we win trophies in May. Stay ready.`,
+                followUp: `I understand the bigger picture, gaffer, though I'm always hungry to play every minute.`,
+                effect: { moraleDelta: 0, formDelta: 0, fitDelta: 1 }
+              },
+              {
+                label: `"Nobody is guaranteed a shirt. Earn it in training."`,
+                tone: "Strict",
+                toneClass: "tone-strict",
+                reply: `Spots in this XI are earned on performance, not reputation. Show me more in training.`,
+                followUp: `Message received, boss. I'll do my talking on the pitch.`,
+                effect: { moraleDelta: -1, formDelta: p.ovr >= 88 ? 1 : 0, fitDelta: 0 }
+              }
+            ]
+          );
+        }
+
+        // 2. CONTRACT EXPIRING IN 2027 (6–12 MONTHS LEFT)
+        const expYear = parseInt(String(p.contract || "").replace(/\D/g, ""), 10);
+        if (expYear && expYear <= 2027 && p.ovr >= 80) {
+          pushPlayerChat(
+            p,
+            "CONTRACT_EXPIRY",
+            true,
+            `Contract Extension (${p.contract})`,
+            `Gaffer, my contract expires in ${p.contract} and my agent is already getting calls from abroad. My priority is staying at Manchester City—can we get a renewal sorted?`,
+            [
+              {
+                label: `"You've earned a new deal — I'll speak to the board today."`,
+                tone: "Supportive",
+                toneClass: "tone-support",
+                reply: `We want you here for your peak years. I'll instruct the board to open contract talks right away.`,
+                followUp: `That's all I wanted to hear, boss. Love playing for this club!`,
+                effect: { moraleDelta: 2, formDelta: 0, fitDelta: 0, promise: "Renew Contract" }
+              },
+              {
+                label: `"We'll review contract renewals once the fixtures ease up."`,
+                tone: "Balanced",
+                toneClass: "tone-balanced",
+                reply: `You're valued here, but right now our focus has to be on results. We'll sit down soon.`,
+                followUp: `Fair enough, gaffer—just don't leave it too late.`,
+                effect: { moraleDelta: 0, formDelta: 0, fitDelta: 0 }
+              },
+              {
+                label: `"Show me consistent top form first before we discuss wages."`,
+                tone: "Strict",
+                toneClass: "tone-strict",
+                reply: `New contracts are rewarded for top-level consistency. Keep performing and the deal will follow.`,
+                followUp: `Alright boss, I'll prove my worth every single week.`,
+                effect: { moraleDelta: -1, formDelta: 1, fitDelta: 0 }
+              }
+            ]
+          );
+        }
+
+        // 3. UNHAPPY / VERY UNHAPPY MORALE INTERVENTION
+        if (["Unhappy", "Very Unhappy"].includes(p.morale)) {
+          pushPlayerChat(
+            p,
+            "MORALE_CRISIS",
+            true,
+            `Dressing Room Mood & Role`,
+            `Boss, I have to be straight with you—I'm really unhappy with how things are going for me right now. It's affecting my confidence out there.`,
+            [
+              {
+                label: `"My door is always open — let's turn this around together."`,
+                tone: "Supportive",
+                toneClass: "tone-support",
+                reply: `I back your ability 100%. Keep your head up—better days are right around the corner.`,
+                followUp: `Thanks for backing me, gaffer. That takes a lot of weight off my shoulders.`,
+                effect: { moraleDelta: 1, formDelta: 1, fitDelta: 0 }
+              },
+              {
+                label: `"Put the work in on the grass and things will click."`,
+                tone: "Balanced",
+                toneClass: "tone-balanced",
+                reply: `Control what you can control—work hard in sessions and your chance will come.`,
+                followUp: `Understood, boss. Keeping my head down.`,
+                effect: { moraleDelta: 1, formDelta: 0, fitDelta: 1 }
+              },
+              {
+                label: `"If you aren't committed here, we can explore a move."`,
+                tone: "Strict",
+                toneClass: "tone-strict",
+                reply: `I only want players fully committed to the badge. Tell me now if your head is elsewhere.`,
+                followUp: `I'll think carefully about my future, boss.`,
+                effect: { moraleDelta: -1, formDelta: 0, fitDelta: 0 }
+              }
+            ]
+          );
+        }
+
+        // 4. EXCELLENT FORM & TACTICAL PRAISE
+        if (p.form === "Excellent" && isStarting) {
+          pushPlayerChat(
+            p,
+            "FORM_PRAISE",
+            false,
+            `Feeling Sharp In Your System`,
+            `Gaffer, just wanted to say the tactical setup right now suits my game down to the ground. I feel electric every time I step onto the pitch!`,
+            [
+              {
+                label: `"You've been sensational — keep setting the standard."`,
+                tone: "Supportive",
+                toneClass: "tone-support",
+                reply: `You're in world-class form right now. Keep driving this team forward!`,
+                followUp: `Buzzing to hear that, boss. Let's keep the streak rolling!`,
+                effect: { moraleDelta: 1, formDelta: 0, fitDelta: 1 }
+              },
+              {
+                label: `"Stay hungry — the biggest matches are still ahead."`,
+                tone: "Balanced",
+                toneClass: "tone-balanced",
+                reply: `Great standards, now maintain that level every three days.`,
+                followUp: `100%, gaffer. No taking the foot off the gas.`,
+                effect: { moraleDelta: 0, formDelta: 0, fitDelta: 1 }
+              },
+              {
+                label: `"Credit to the whole team — keep working off the ball."`,
+                tone: "Strict",
+                toneClass: "tone-strict",
+                reply: `The system works because everyone presses together. Keep up the defensive shift too.`,
+                followUp: `Always, boss—team comes first.`,
+                effect: { moraleDelta: 0, formDelta: 0, fitDelta: 0 }
+              }
+            ]
+          );
+        }
+
+        // 5. POOR FORM SLUMP
+        if (p.form === "Poor") {
+          pushPlayerChat(
+            p,
+            "FORM_SLUMP",
+            true,
+            `Finding My Rhythm Again`,
+            `Boss, I know my performances haven't been at my usual level lately. I'm staying behind after training to sharpen up.`,
+            [
+              {
+                label: `"Play with freedom — I trust your quality completely."`,
+                tone: "Supportive",
+                toneClass: "tone-support",
+                reply: `Every top player has a dip. Don't overthink it—play your natural game.`,
+                followUp: `Needed to hear that, gaffer. I'll bounce back next match.`,
+                effect: { moraleDelta: 1, formDelta: 1, fitDelta: 0 }
+              },
+              {
+                label: `"Keep it simple on the pitch and build confidence step by step."`,
+                tone: "Balanced",
+                toneClass: "tone-balanced",
+                reply: `Focus on crisp first touches and smart positioning—your rhythm will return.`,
+                followUp: `Good advice, boss. Back to basics.`,
+                effect: { moraleDelta: 0, formDelta: 1, fitDelta: 1 }
+              },
+              {
+                label: `"You need to raise your level fast to keep your spot."`,
+                tone: "Strict",
+                toneClass: "tone-strict",
+                reply: `At City the standards never drop. I need a big response from you immediately.`,
+                followUp: `I know what's expected, boss. Watch me respond.`,
+                effect: { moraleDelta: -1, formDelta: 1, fitDelta: 0 }
+              }
+            ]
+          );
+        }
+
+        // 6. LOW MATCH SHARPNESS / FITNESS
+        if (["Low", "Tired"].includes(p.matchFit) && !isStarting) {
+          pushPlayerChat(
+            p,
+            "SHARPNESS_LOW",
+            false,
+            `Match Sharpness & Fitness`,
+            `Gaffer, my match sharpness is dipping without minutes. Even 20–30 minutes off the bench would get my legs back up to speed.`,
+            [
+              {
+                label: `"I'll look to bring you off the bench next game."`,
+                tone: "Supportive",
+                toneClass: "tone-support",
+                reply: `Stay warmed up and ready—I'll get you minutes to build your match sharpness.`,
+                followUp: `Brilliant, boss. I'll be ready to make an impact.`,
+                effect: { moraleDelta: 1, formDelta: 0, fitDelta: 1 }
+              },
+              {
+                label: `"We're managing your conditioning carefully with the medical team."`,
+                tone: "Balanced",
+                toneClass: "tone-balanced",
+                reply: `Trust the sports science plan—we want you peaking for the run-in.`,
+                followUp: `Makes sense, gaffer. Feeling stronger each session.`,
+                effect: { moraleDelta: 0, formDelta: 0, fitDelta: 2 }
+              },
+              {
+                label: `"Push harder in conditioning drills first."`,
+                tone: "Strict",
+                toneClass: "tone-strict",
+                reply: `Show the fitness coaches top numbers in training before asking for minutes.`,
+                followUp: `On it, boss.`,
+                effect: { moraleDelta: -1, formDelta: 0, fitDelta: 1 }
+              }
+            ]
+          );
+        }
+
+        // 7. YOUNG PROSPECT ASKING FOR LOAN MOVE
+        if (p.age <= 21 && p.ovr <= 80 && p.pot >= 83 && isReserve) {
+          pushPlayerChat(
+            p,
+            "YOUTH_LOAN_REQUEST",
+            false,
+            `Loan Move For First-Team Minutes`,
+            `Boss, training with world-class players every day is amazing, but at ${p.age} I really need senior starts every weekend. Would you let me go out on loan?`,
+            [
+              {
+                label: `"Good idea — we'll look for a loan where you start every week."`,
+                tone: "Supportive",
+                toneClass: "tone-support",
+                reply: `Your development comes first. We'll find the right club for regular senior football.`,
+                followUp: `Thank you, gaffer! I'll come back ready to fight for a City shirt.`,
+                effect: { moraleDelta: 2, formDelta: 0, fitDelta: 0, promise: "Arrange Loan" }
+              },
+              {
+                label: `"Stay here and learn — cup minutes will open up for you."`,
+                tone: "Balanced",
+                toneClass: "tone-balanced",
+                reply: `Developing inside our environment is priceless. Be patient—opportunities are coming.`,
+                followUp: `I trust your plan for me, boss. I'll keep grinding.`,
+                effect: { moraleDelta: 0, formDelta: 0, fitDelta: 1 }
+              },
+              {
+                label: `"You're not ready yet. Keep proving yourself in the academy."`,
+                tone: "Strict",
+                toneClass: "tone-strict",
+                reply: `You still have plenty to master here before going out on loan.`,
+                followUp: `Disappointed, boss, but I'll keep working.`,
+                effect: { moraleDelta: -1, formDelta: 0, fitDelta: 0 }
+              }
+            ]
+          );
+        }
+      });
+
+      // Keep inbox tidy (cap at 35 messages)
+      if (messagesData.length > 35) messagesData.length = 35;
+      updateInboxBadges();
+
+      if (newlyAdded > 0 && notifyToast && typeof showToast === "function") {
+        showToast(`New Player Message in Inbox (${newlyAdded})`);
+      }
+    }
+
+    function updateInboxBadges() {
+      const unreadCount = messagesData.filter(m => m.unread).length;
+      document.querySelectorAll("[data-tab='messages'] .badge, [data-tab='inbox'] .badge, #unread-msg-badge").forEach(el => {
+        el.textContent = unreadCount;
+        el.style.display = unreadCount > 0 ? "inline-flex" : "none";
+      });
+    }
+
+    function selectInboxMessage(msgId) {
+      activeMessageId = msgId;
+      const msg = messagesData.find(m => m.id === msgId);
+      if (msg && msg.unread) {
+        msg.unread = false;
+        updateInboxBadges();
+        if (typeof saveCareerLocal === "function") saveCareerLocal(true);
+      }
+      renderFc27Inbox();
+    }
+
+    function replyToPlayerMessage(msgId, choiceIdx) {
+      const msg = messagesData.find(m => m.id === msgId);
+      if (!msg || msg.resolved || !msg.choices || !msg.choices[choiceIdx]) return;
+
+      const choice = msg.choices[choiceIdx];
+      const p = players.find(pl => pl.id === msg.playerId);
+
+      msg.thread.push({
+        author: "Manager",
+        role: "manager",
+        text: choice.reply,
+        time: "Just now"
+      });
+
+      if (choice.followUp) {
+        msg.thread.push({
+          author: msg.sender,
+          role: "player",
+          text: choice.followUp,
+          time: "Just now"
+        });
+      }
+
+      msg.resolved = true;
+      msg.unread = false;
+
+      if (p && choice.effect) {
+        const beforeOvr = computeDynamicOvr(p).dynOvr;
+        const oldMorale = p.morale;
+        const oldForm = p.form;
+        const oldFit = p.matchFit;
+
+        if (choice.effect.moraleDelta) {
+          p.morale = shiftLadder(MORALE_LADDER, p.morale, choice.effect.moraleDelta);
+        }
+        if (choice.effect.formDelta) {
+          p.form = shiftLadder(FORM_LADDER, p.form, choice.effect.formDelta);
+        }
+        if (choice.effect.fitDelta) {
+          p.matchFit = shiftLadder(FIT_LADDER, p.matchFit, choice.effect.fitDelta);
+        }
+        if (choice.effect.promise) {
+          p.activePromise = choice.effect.promise;
+        }
+
+        const afterOvr = computeDynamicOvr(p).dynOvr;
+        const changes = [];
+        if (oldMorale !== p.morale) changes.push(`Morale: ${oldMorale} → ${p.morale}`);
+        if (oldForm !== p.form) changes.push(`Form: ${oldForm} → ${p.form}`);
+        if (oldFit !== p.matchFit) changes.push(`Sharpness: ${oldFit} → ${p.matchFit}`);
+        if (choice.effect.promise) changes.push(`Promise: ${choice.effect.promise}`);
+        if (beforeOvr !== afterOvr) {
+          const diff = afterOvr - beforeOvr;
+          changes.push(`Dynamic OVR: ${beforeOvr} → ${afterOvr} (${diff > 0 ? "+" + diff : diff})`);
+        }
+        msg.impactSummary = changes.length ? changes.join("  •  ") : `Morale held at ${p.morale}`;
+
+        if (typeof showToast === "function") {
+          showToast(`${p.name}: ${msg.impactSummary}`);
+        }
+      }
+
+      // Sync changes across Squad Hub, Inspector, Team Sheet & GitHub Save
+      if (typeof renderSquad === "function") renderSquad();
+      if (typeof renderInspector === "function") renderInspector();
+      if (typeof renderTeamSheet === "function") renderTeamSheet();
+      if (typeof saveCareerLocal === "function") saveCareerLocal(true);
+      updateInboxBadges();
+      renderFc27Inbox();
+    }
+
+    function markAllMessagesRead() {
+      messagesData.forEach(m => { m.unread = false; });
+      updateInboxBadges();
+      if (typeof saveCareerLocal === "function") saveCareerLocal(true);
+      renderFc27Inbox();
+    }
+
+    function renderFc27Inbox() {
+      const mount = document.getElementById("fc27-inbox-mount")
+        || document.getElementById("messages")
+        || document.getElementById("inbox")
+        || document.getElementById("mail");
+      if (!mount) return;
+
+      normalizeMessagesData();
+
+      const filtered = messagesData.filter(m => {
+        if (inboxFilter === "player") return m.category === "player";
+        if (inboxFilter === "club") return m.category !== "player";
+        if (inboxFilter === "action") return m.category === "player" && !m.resolved;
+        return true;
+      });
+
+      if (!activeMessageId || !filtered.some(m => m.id === activeMessageId)) {
+        activeMessageId = filtered[0]?.id || messagesData[0]?.id || null;
+      }
+
+      const activeMsg = messagesData.find(m => m.id === activeMessageId) || null;
+      if (activeMsg && activeMsg.unread) {
+        activeMsg.unread = false;
+        updateInboxBadges();
+      }
+
+      const unreadTotal = messagesData.filter(m => m.unread).length;
+      const actionTotal = messagesData.filter(m => m.category === "player" && !m.resolved).length;
+
+      const listHtml = filtered.length
+        ? filtered.map(m => {
+            const isActive = activeMsg && m.id === activeMsg.id;
+            const lastLine = m.thread?.[m.thread.length - 1]?.text || "";
+            const badgeHtml = m.category === "player"
+              ? (m.resolved
+                  ? `<span class="mail-tag resolved">Replied</span>`
+                  : `<span class="mail-tag action-req">Reply Needed</span>`)
+              : `<span class="mail-tag">Club Mail</span>`;
+            return `
+              <div class="mail-row ${isActive ? "active" : ""} ${m.unread ? "unread" : ""} ${m.urgent && !m.resolved ? "urgent" : ""}"
+                   onclick="selectInboxMessage('${m.id}')">
+                <div class="mail-row-top">
+                  <div class="mail-sender">
+                    ${m.unread ? `<span class="mail-unread-dot"></span>` : ""}
+                    <span>${m.sender}</span>
+                  </div>
+                  ${badgeHtml}
+                </div>
+                <div class="mail-subject">${m.subject}</div>
+                <div class="mail-preview">${lastLine}</div>
+              </div>
+            `;
+          }).join("")
+        : `<div style="padding:20px; text-align:center; color:var(--text-muted); font-size:0.8rem;">No messages in this filter.</div>`;
+
+      let rightHtml = `<div class="chat-pane" style="align-items:center; justify-content:center; color:var(--text-muted);">Select a message to read</div>`;
+
+      if (activeMsg) {
+        const p = activeMsg.playerId ? players.find(pl => pl.id === activeMsg.playerId) : null;
+        const dyn = p ? computeDynamicOvr(p) : null;
+
+        const headerHtml = p
+          ? `
+            <div class="chat-player-banner">
+              <div class="chat-player-meta">
+                <div class="chat-avatar">
+                  <span style="font-size:1.15rem; color:var(--fc-volt);">${dyn.dynOvr}</span>
+                  <span style="font-size:0.58rem; color:var(--city-sky-bright);">${p.pos}</span>
+                </div>
+                <div>
+                  <div style="font-size:0.96rem; font-weight:800; color:#fff;">${p.name} <span style="color:var(--text-muted); font-size:0.76rem;">#${p.num} &bull; Age ${p.age}</span></div>
+                  <div style="font-size:0.74rem; color:var(--city-sky-bright); font-weight:700;">${activeMsg.subject}</div>
+                </div>
+              </div>
+              <div class="chat-status-pills">
+                <span class="chat-stat-chip">Morale: <strong style="color:var(--fc-volt);">${p.morale}</strong></span>
+                <span class="chat-stat-chip">Form: <strong style="color:var(--fc-cyan);">${p.form}</strong></span>
+                <span class="chat-stat-chip">Sharpness: <strong>${p.matchFit}</strong></span>
+                <span class="chat-stat-chip">Contract: <strong>${p.contract}</strong></span>
+                ${p.activePromise ? `<span class="chat-stat-chip" style="border-color:var(--gold); color:var(--gold);">Promise: ${p.activePromise}</span>` : ""}
+              </div>
+            </div>
+          `
+          : `
+            <div class="chat-player-banner">
+              <div>
+                <div style="font-size:0.98rem; font-weight:800; color:#fff;">${activeMsg.subject}</div>
+                <div style="font-size:0.74rem; color:var(--city-sky-bright); font-weight:700;">From: ${activeMsg.sender} &bull; ${activeMsg.date || "Dec 2026"}</div>
+              </div>
+              <span class="mail-tag">Official Club Mail</span>
+            </div>
+          `;
+
+        const bubblesHtml = (activeMsg.thread || []).map(b => `
+          <div class="chat-bubble ${b.role === "manager" ? "manager" : "player"}">
+            <div class="chat-bubble-head">
+              <span>${b.author}</span>
+              <span>${b.time || ""}</span>
+            </div>
+            <div>${b.text}</div>
+          </div>
+        `).join("");
+
+        const impactHtml = activeMsg.impactSummary
+          ? `<div class="chat-impact-banner">&#9889; Outcome Applied: ${activeMsg.impactSummary}</div>`
+          : "";
+
+        const choicesHtml = (activeMsg.category === "player" && !activeMsg.resolved && Array.isArray(activeMsg.choices))
+          ? `
+            <div class="chat-choices">
+              <div style="font-size:0.68rem; font-weight:800; text-transform:uppercase; letter-spacing:0.8px; color:var(--text-muted);">
+                Choose Manager Response (Affects Morale, Form &amp; Dynamic OVR)
+              </div>
+              ${activeMsg.choices.map((c, idx) => `
+                <button class="chat-choice-btn" onclick="replyToPlayerMessage('${activeMsg.id}', ${idx})">
+                  <span>${c.label}</span>
+                  <span class="choice-tone ${c.toneClass || "tone-balanced"}">${c.tone}</span>
+                </button>
+              `).join("")}
+            </div>
+          `
+          : "";
+
+        rightHtml = `
+          <div class="chat-pane">
+            ${headerHtml}
+            <div class="chat-thread">${bubblesHtml}</div>
+            ${impactHtml}
+            ${choicesHtml}
+          </div>
+        `;
+      }
+
+      mount.innerHTML = `
+        <div class="inbox-topbar">
+          <div class="inbox-filters">
+            <button class="filter-btn ${inboxFilter === "all" ? "active" : ""}" onclick="inboxFilter='all'; renderFc27Inbox();">
+              All Inbox ${unreadTotal ? `<span class="inbox-count-pill">${unreadTotal}</span>` : ""}
+            </button>
+            <button class="filter-btn ${inboxFilter === "action" ? "active" : ""}" onclick="inboxFilter='action'; renderFc27Inbox();">
+              Action Needed ${actionTotal ? `<span class="inbox-count-pill" style="background:var(--danger); color:#fff;">${actionTotal}</span>` : ""}
+            </button>
+            <button class="filter-btn ${inboxFilter === "player" ? "active" : ""}" onclick="inboxFilter='player'; renderFc27Inbox();">Player Chats</button>
+            <button class="filter-btn ${inboxFilter === "club" ? "active" : ""}" onclick="inboxFilter='club'; renderFc27Inbox();">Club Mail</button>
+          </div>
+          <div class="inbox-filters">
+            <button class="filter-btn" onclick="markAllMessagesRead()">Mark All Read</button>
+            <button class="filter-btn active" onclick="evaluatePlayerMessages(true); renderFc27Inbox();">&#9889; Check Squad Pulse</button>
+          </div>
+        </div>
+
+        <div class="inbox-layout">
+          <div class="inbox-list-col">${listHtml}</div>
+          ${rightHtml}
+        </div>
+      `;
+    }
+
+    window.renderMessages = renderFc27Inbox;
+    window.renderInbox = renderFc27Inbox;
+    window.renderMail = renderFc27Inbox;
+
+    // Auto-locate the Messages/Mail tab section (replaces Step 2)
+    (function patchInboxMount() {
+      const _baseRender = renderFc27Inbox;
+      renderFc27Inbox = function() {
+        if (!document.getElementById("fc27-inbox-mount")) {
+          const navBtn = Array.from(document.querySelectorAll("[data-tab], [onclick]")).find(el => {
+            const raw = ((el.getAttribute("data-tab") || "") + " " + (el.getAttribute("onclick") || "") + " " + (el.textContent || "")).toLowerCase();
+            return raw.includes("message") || raw.includes("inbox") || raw.includes("mail");
+          });
+          const tabId = navBtn
+            ? (navBtn.getAttribute("data-tab") || (navBtn.getAttribute("onclick") || "").match(/['"]([^'"]+)['"]/)?.[1])
+            : null;
+          const sec = (tabId && document.getElementById(tabId))
+            || document.getElementById("messages")
+            || document.getElementById("inbox")
+            || document.getElementById("mail");
+          if (sec) sec.innerHTML = `<div id="fc27-inbox-mount"></div>`;
+        }
+        _baseRender();
+      };
+      window.renderMessages = renderFc27Inbox;
+      window.renderInbox = renderFc27Inbox;
+      window.renderMail = renderFc27Inbox;
+    })();
+
+    // Auto-hook lineup & tactic changes (replaces Step 4B)
+    if (typeof persistSheetChange === "function" && !persistSheetChange._fc27Hooked) {
+      const _origPersistSheet = persistSheetChange;
+      persistSheetChange = function() {
+        _origPersistSheet.apply(this, arguments);
+        clearTimeout(window._msgEvalTimer);
+        window._msgEvalTimer = setTimeout(() => evaluatePlayerMessages(true), 450);
+      };
+      persistSheetChange._fc27Hooked = true;
+    }
+
+    // Auto-boot after full script loads (replaces Step 4C)
+    setTimeout(() => {
+      evaluatePlayerMessages(false);
+      renderFc27Inbox();
+    }, 60);
+    // =========================================================================
     // TAB SWITCHING (SYNCED ACROSS DESKTOP NAV & IPAD BOTTOM DOCK)
     // =========================================================================
     function switchTab(tabId) {
@@ -5445,6 +6438,7 @@ main {
       _origRenderSquad();
       renderInspector();
       renderTeamSheet();
+      renderFc27Inbox();
       isHydrating = false;
       updateSaveDiagnostics();
     }
