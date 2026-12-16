@@ -5786,7 +5786,6 @@ main {
     // =========================================================================
     const MORALE_LADDER = ["Very Unhappy", "Unhappy", "Content", "Happy", "Very Happy"];
     const FORM_LADDER   = ["Poor", "Okay", "Good", "Excellent"];
-    const FITNESS_LEVELS    = ["Low", "Tired", "Match Fit", "Sharp", "Peak"];
 
     let inboxFilter = "all"; // all | player | club | action
     let activeMessageId = null;
@@ -6091,7 +6090,7 @@ main {
         }
 
         // 6. LOW MATCH SHARPNESS / FITNESS
-        if (["Low", "Tired"].includes(p.matchFit) && !isStarting) {
+        if (["Unfit", "Low"].includes(p.matchFit) && !isStarting) {
           pushPlayerChat(
             p,
             "SHARPNESS_LOW",
