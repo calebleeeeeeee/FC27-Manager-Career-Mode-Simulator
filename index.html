@@ -3401,36 +3401,66 @@ main {
     const FITNESS_LEVELS = ["Unfit", "Low", "Match Ready", "Sharp", "Peak"];
     const SQUAD_ROLES = ["Crucial", "Important", "Rotation", "Sporadic", "Prospect"];
 
+    function getPlayerFcStatusTag(p) {
+      if (p.loanClub) return `On Loan • ${p.loanClub}`;
+      if (p.ovr >= 90) return "One of the World's Best";
+      if (p.age <= 22 && p.pot >= 90) return "Has Potential to Be Special";
+      if (p.age <= 22 && p.pot >= 86) return "An Exciting Prospect";
+      if (p.age <= 22 && p.pot >= 81) return "Showing Great Potential";
+      if (p.captain === "C" || p.captain === "VC") return "Team Leader";
+      if (p.age >= 31) return "Experienced Pro";
+      return "At Club Since 2026";
+    }
+
     function computeDynamicOvr(p) {
       const headroom = Math.max(0, p.pot - p.ovr);
-      const youthSurge = (p.age <= 23 && headroom >= 4) ? 1 : 0;
+      const isBreakoutYouth = p.age <= 22 && headroom >= 5;
 
       let formMod = 0;
-      if (p.form === "Excellent") formMod = 2 + youthSurge;
+      if (p.form === "Excellent") formMod = isBreakoutYouth ? 2 : 1;
       else if (p.form === "Good") formMod = 1;
       else if (p.form === "Bad") formMod = -1;
       else if (p.form === "Poor") formMod = -2;
 
-      const moraleMap = { "Very Happy": 1, "Happy": 1, "Content": 0, "Unhappy": -1, "Very Unhappy": -2 };
+      const moraleMap = { "Very Happy": 1, "Happy": 0, "Content": 0, "Unhappy": -1, "Very Unhappy": -2 };
       let moraleMod = moraleMap[p.morale] ?? 0;
-      if (p.morale === "Very Happy" && p.rank === "Crucial") moraleMod = 2;
+      if (p.morale === "Happy" && (p.captain === "C" || p.rank === "Crucial")) moraleMod = 1;
 
-      const fitnessMap = { "Peak": 0, "Sharp": 0, "Match Ready": -1, "Low": -2, "Unfit": -4 };
-      const fitnessMod = fitnessMap[p.matchFit] ?? 0;
+      const fitNum = p.fitnessNum ?? (p.matchFit === "Peak" ? 96 : p.matchFit === "Sharp" ? 88 : 76);
+      let fitnessMod = 0;
+      if (p.matchFit === "Peak" && fitNum >= 95) fitnessMod = 1;
+      else if (p.matchFit === "Low") fitnessMod = -1;
+      else if (p.matchFit === "Unfit") fitnessMod = -3;
 
-      const mgrMod = (newManagerBoostActive && !p.loanClub) ? 1 : 0;
-      const totalDelta = Math.max(-6, Math.min(5, formMod + moraleMod + fitnessMod + mgrMod));
+      let roleFitMod = 0;
+      if (!p.loanClub && typeof getActiveSheet === "function") {
+        const sheet = getActiveSheet();
+        const slot = sheet?.starters?.find(s => s.playerId === p.id);
+        if (slot && (slot.pos === p.pos || (p.altPos || []).includes(slot.pos))) {
+          roleFitMod = 1;
+        }
+      }
+
+      const maxCap = p.ovr >= 90 ? 2 : (isBreakoutYouth ? 4 : 3);
+      const rawSum = formMod + moraleMod + fitnessMod + roleFitMod;
+      const totalDelta = Math.max(-4, Math.min(maxCap, rawSum));
       const dynOvr = Math.max(45, Math.min(99, p.ovr + totalDelta));
 
-      const primaryIdxByGroup = { GK: [0, 3, 5], DEF: [4, 5, 2], MID: [2, 3, 4], FWD: [1, 0, 3] };
-      const targets = primaryIdxByGroup[p.group] || [0, 1, 2];
+      // Scale only relevant role attributes; never boost DEF on strikers or SHO on CBs
+      const primaryIdxByGroup = { GK: [0, 3, 5], DEF: [4, 5, 2], MID: [2, 3, 0], FWD: [1, 0, 3] };
+      const secondaryIdxByGroup = { GK: [1, 2], DEF: [0, 3], MID: [1, 5], FWD: [2, 5] };
+      const primary = primaryIdxByGroup[p.group] || [0, 1, 2];
+      const secondary = secondaryIdxByGroup[p.group] || [];
 
       const liveStats = p.stats.map((baseVal, idx) => {
-        const shift = targets.includes(idx) ? totalDelta : Math.trunc(totalDelta / 2);
+        let shift = 0;
+        if (primary.includes(idx)) shift = totalDelta;
+        else if (secondary.includes(idx)) shift = totalDelta > 0 ? Math.max(0, totalDelta - 1) : Math.trunc(totalDelta / 2);
+        else shift = totalDelta < 0 ? Math.trunc(totalDelta / 2) : 0;
         return { base: baseVal, live: Math.max(25, Math.min(99, baseVal + shift)), diff: shift };
       });
 
-      return { dynOvr, totalDelta, formMod, moraleMod, fitnessMod, mgrMod, liveStats };
+      return { dynOvr, totalDelta, formMod, moraleMod, fitnessMod, roleFitMod, liveStats };
     }
 
     // =========================================================================
@@ -4078,6 +4108,12 @@ main {
           <button class="action-btn danger" style="grid-column:1 / -1;" onclick="openActionModal('release')">&#10005; Release Player From Contract</button>
         `;
 
+      const fitPct = Math.round(p.fitnessNum ?? (p.matchFit === "Peak" ? 96 : p.matchFit === "Sharp" ? 88 : 76));
+      const formColor = p.form === "Excellent" || p.form === "Good" ? "var(--fc-volt)" : p.form === "Okay" ? "var(--city-sky-bright)" : "var(--danger)";
+      const moraleColor = p.morale === "Very Happy" || p.morale === "Happy" ? "var(--fc-volt)" : p.morale === "Content" ? "var(--city-sky-bright)" : "var(--danger)";
+      const fitColor = fitPct >= 85 ? "var(--fc-volt)" : fitPct >= 65 ? "var(--gold)" : "var(--danger)";
+      const fcStatusTag = getPlayerFcStatusTag(p);
+
       document.getElementById("player-inspector").innerHTML = `
         <div class="drawer-close-bar">
           <span>Player Profile &amp; Actions</span>
@@ -4089,7 +4125,7 @@ main {
             <div>
               <div class="shield-ovr-row">
                 <div class="shield-ovr">${d.dynOvr}</div>
-                <span class="shield-pot">POT ${p.pot}</span>
+                <span class="shield-pot">${fcStatusTag}</span>
               </div>
               <div class="shield-dyn-banner">
                 <span>Base ${p.ovr}</span>
@@ -4117,26 +4153,21 @@ main {
             <div class="pillar-chip"><small>Form</small><strong>${fmtMod(d.formMod)}</strong></div>
             <div class="pillar-chip"><small>Morale</small><strong>${fmtMod(d.moraleMod)}</strong></div>
             <div class="pillar-chip"><small>Fitness</small><strong>${fmtMod(d.fitnessMod)}</strong></div>
-            <div class="pillar-chip"><small>Mgr Boost</small><strong>${fmtMod(d.mgrMod)}</strong></div>
+            <div class="pillar-chip"><small>Role Fit</small><strong>${fmtMod(d.roleFitMod)}</strong></div>
           </div>
           <div class="dyn-tester-row">
-            <div class="mini-select-wrap">
-              <label>Form</label>
-              <select class="mini-select" onchange="updatePillar('form', this.value)">
-                ${FORM_LEVELS.map(v => `<option ${p.form === v ? 'selected' : ''}>${v}</option>`).join("")}
-              </select>
+            <div class="pillar-chip" style="padding:7px 6px;">
+              <small>Match Form</small>
+              <strong style="font-size:0.78rem; color:${formColor}; font-family:var(--font-ui);">${p.form}</strong>
             </div>
-            <div class="mini-select-wrap">
-              <label>Morale</label>
-              <select class="mini-select" onchange="updatePillar('morale', this.value)">
-                ${MORALE_LEVELS.map(v => `<option ${p.morale === v ? 'selected' : ''}>${v}</option>`).join("")}
-              </select>
+            <div class="pillar-chip" style="padding:7px 6px;">
+              <small>Morale</small>
+              <strong style="font-size:0.78rem; color:${moraleColor}; font-family:var(--font-ui);">${p.morale}</strong>
             </div>
-            <div class="mini-select-wrap">
-              <label>Match Fit</label>
-              <select class="mini-select" onchange="updatePillar('matchFit', this.value)">
-                ${FITNESS_LEVELS.map(v => `<option ${p.matchFit === v ? 'selected' : ''}>${v}</option>`).join("")}
-              </select>
+            <div class="pillar-chip" style="padding:7px 6px;">
+              <small>Match Fit (${fitPct}%)</small>
+              <strong style="font-size:0.78rem; color:${fitColor}; font-family:var(--font-ui);">${p.matchFit}</strong>
+              <div class="stat-mini-bar" style="margin-top:4px;"><div class="stat-mini-fill" style="width:${fitPct}%; background:${fitColor};"></div></div>
             </div>
           </div>
         </div>
@@ -4150,6 +4181,10 @@ main {
         </div>
 
         <div class="inspector-rows">
+          <div class="insp-row">
+            <span>Squad Role</span>
+            <strong style="color:var(--gold)">${p.rank}</strong>
+          </div>
           <div class="insp-row">
             <span>Status</span>
             <strong>${p.loanClub ? `<span style="color:var(--purple)">On Loan (${p.loanClub})</span>` : `<span style="color:var(--fc-volt)">Active First Team</span>`}</strong>
@@ -4172,20 +4207,6 @@ main {
           </div>
         </div>
       `;
-    }
-
-    function updatePillar(field, value) {
-      const p = players.find(pl => pl.id === selectedPlayerId);
-      if (!p) return;
-      p[field] = value;
-      if (field === "matchFit") {
-        const fitNumMap = { "Unfit": 38, "Low": 56, "Match Ready": 75, "Sharp": 88, "Peak": 97 };
-        p.fitnessNum = fitNumMap[value] ?? 85;
-      }
-      computeSummaries();
-      renderSquad();
-      renderInspector();
-      showToast(`${p.name}: ${field === "matchFit" ? "Match Fitness" : field.toUpperCase()} set to ${value}.`);
     }
 
     function toggleFlag(flag) {
@@ -4239,36 +4260,8 @@ main {
       modalFeedback.textContent = "";
 
       if (type === "contract") {
-        modalTitle.textContent = `Contract Negotiation — ${p.name}`;
-        const minExpectedWage = Math.round(p.wage * (p.ovr >= 85 ? 1.05 : 0.95));
-        modalBody.innerHTML = `
-          <div class="modal-note">
-            Current: <strong>${p.rank}</strong> &bull; <strong>£${p.wage}K/wk</strong> &bull; Ends <strong>Jun ${p.contract}</strong>.<br/>
-            Agent Expectation: At least <strong>£${minExpectedWage}K/wk</strong> and a fair Squad Role.
-          </div>
-          <div class="form-group">
-            <label>Promised Squad Role</label>
-            <select id="neg-role" class="fc-select">${SQUAD_ROLES.map(r => `<option ${p.rank === r ? 'selected' : ''}>${r}</option>`).join("")}</select>
-          </div>
-          <div class="form-group">
-            <label>Extension Length</label>
-            <select id="neg-years" class="fc-select">
-              <option value="1">+1 Year (until ${p.contract + 1})</option>
-              <option value="2" selected>+2 Years (until ${p.contract + 2})</option>
-              <option value="3">+3 Years (until ${p.contract + 3})</option>
-              <option value="4">+4 Years (until ${p.contract + 4})</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Weekly Wage (£K / week)</label>
-            <input type="number" id="neg-wage" class="fc-input" value="${Math.round(p.wage * 1.1)}" min="5" max="750" />
-          </div>
-          <div class="form-group">
-            <label>Release Clause (£M — optional)</label>
-            <input type="number" id="neg-clause" class="fc-input" placeholder="e.g. ${Math.round(p.xtv * 1.5)}" value="${p.releaseClause || ''}" />
-          </div>
-        `;
-        modalFooter.innerHTML = `<button class="btn-fc cancel" onclick="closeModal()">Walk Away</button><button class="btn-fc confirm" onclick="submitContract('${p.id}')">Submit Offer</button>`;
+        startContractNegotiation(p);
+        return;
       } else if (type === "delegate") {
         modalTitle.textContent = `Delegate Renewal — ${p.name}`;
         modalBody.innerHTML = `
@@ -4338,27 +4331,296 @@ main {
       modal.classList.add("open");
     }
 
-    function submitContract(id) {
-      const p = players.find(pl => pl.id === id);
-      const role = document.getElementById("neg-role").value;
-      const addYrs = parseInt(document.getElementById("neg-years").value, 10);
-      const wage = parseInt(document.getElementById("neg-wage").value, 10);
-      const clauseRaw = document.getElementById("neg-clause").value;
-      const minWage = Math.round(p.wage * (p.ovr >= 85 ? 1.02 : 0.92));
+    let activeNeg = null;
 
-      if (wage < minWage) return setFeedback("warn", `Agent Counter: We need at least £${minWage}K/wk to sign.`);
-      if (SQUAD_ROLES.indexOf(role) > SQUAD_ROLES.indexOf(p.rank) + 1) {
-        p.morale = "Unhappy";
-        renderSquad(); renderInspector();
-        return setFeedback("err", `Agent Rejected: ${p.name} refuses a role demotion to ${role}.`);
+    function getRealisticExpectedRole(p) {
+      if (p.ovr >= 86) return "Crucial";
+      if (p.ovr >= 82) return "Important";
+      if (p.ovr >= 77) return "Rotation";
+      if (p.age >= 29) return "Sporadic";
+      return "Prospect";
+    }
+
+    function startContractNegotiation(p) {
+      modalTitle.textContent = `Contract Room — ${p.name}`;
+      modalFeedback.className = "modal-feedback";
+      modalFeedback.textContent = "";
+
+      // Realistic FC 27 pre-negotiation blocks
+      if (p.loanClub) {
+        modalBody.innerHTML = `<div class="modal-note" style="border-color:rgba(255,75,106,0.45); background:rgba(255,75,106,0.1);"><strong>Agent Statement:</strong> "${p.name} is currently on loan at ${p.loanClub}. Recall him before opening contract talks."</div>`;
+        modalFooter.innerHTML = `<button class="btn-fc cancel" onclick="closeModal()">Close</button>`;
+        modal.classList.add("open");
+        return;
+      }
+      if (p.transferListed || p.morale === "Very Unhappy") {
+        modalBody.innerHTML = `<div class="modal-note" style="border-color:rgba(255,75,106,0.45); background:rgba(255,75,106,0.1);"><strong>Agent Statement:</strong> "${p.name} is unwilling to discuss a new contract while ${p.transferListed ? "transfer listed" : "very unhappy with the club"}."</div>`;
+        modalFooter.innerHTML = `<button class="btn-fc cancel" onclick="closeModal()">Leave Room</button>`;
+        modal.classList.add("open");
+        return;
+      }
+      if (p.negLockUntil && currentDate < p.negLockUntil) {
+        modalBody.innerHTML = `<div class="modal-note" style="border-color:rgba(255,75,106,0.45); background:rgba(255,75,106,0.1);"><strong>Negotiations Blocked:</strong> Talks broke down recently. Agent refuses to meet again until <strong>${formatShortDate(p.negLockUntil).full}</strong>.</div>`;
+        modalFooter.innerHTML = `<button class="btn-fc cancel" onclick="closeModal()">Close</button>`;
+        modal.classList.add("open");
+        return;
+      }
+      const seasonYear = parseInt((currentDate || "2026-08-01").slice(0, 4), 10);
+      if (p.contract - seasonYear >= 6 || (p.lastRenewedDate && addDaysIso(p.lastRenewedDate, 180) > currentDate)) {
+        modalBody.innerHTML = `<div class="modal-note"><strong>Agent Statement:</strong> "${p.name} is committed until <strong>Jun ${p.contract}</strong> and has recently signed terms. We are not looking to renegotiate at this time."</div>`;
+        modalFooter.innerHTML = `<button class="btn-fc cancel" onclick="closeModal()">Close</button>`;
+        modal.classList.add("open");
+        return;
       }
 
-      p.rank = role; p.contract += addYrs; p.wage = wage;
-      p.releaseClause = clauseRaw ? parseInt(clauseRaw, 10) : null;
-      p.morale = "Very Happy";
-      pushHomeMessage(p.name, p.pos, `Delighted to commit my future to Manchester City until ${p.contract}, Boss!`, p.id);
-      closeModal(); computeSummaries(); renderSquad(); renderInspector();
-      showToast(`Signed! ${p.name} extended until ${p.contract} (£${wage}K/wk).`);
+      const expectedRole = getRealisticExpectedRole(p);
+      const maxExpiryYear = Math.max(p.contract + 1, seasonYear + 5); // FIFA 5-year max cap
+      const maxAddYears = Math.max(1, Math.min(p.age >= 32 ? 2 : 5, maxExpiryYear - p.contract));
+      const preferredAddYears = Math.min(maxAddYears, p.age >= 32 ? 1 : p.age <= 24 ? 4 : 3);
+      const wantsClause = p.age <= 24 && p.ovr >= 80 && p.rank !== "Crucial";
+      const fairClause = Math.max(10, Math.round(p.xtv * 1.65));
+
+      activeNeg = {
+        playerId: p.id,
+        step: 1, // 1: Role, 2: Years, 3: Release Clause, 4: Wage & Bonus
+        patience: 100,
+        expectedRole,
+        agreedRole: expectedRole,
+        roleWagePenalty: 1.0,
+        maxAddYears,
+        preferredAddYears,
+        agreedAddYears: preferredAddYears,
+        wantsClause,
+        fairClause,
+        agreedClause: null,
+        clauseWagePenalty: 1.0,
+        agentQuote: `"Good to meet you, Boss. ${p.name} sees himself as a <strong>${expectedRole}</strong> player in your squad. What role are you offering?"`,
+        targetWage: null,
+        targetBonus: null,
+        wageRounds: 0
+      };
+
+      renderContractStep();
+      modal.classList.add("open");
+    }
+
+    function damageNegPatience(p, amount, stormOutMsg) {
+      activeNeg.patience = Math.max(0, activeNeg.patience - amount);
+      if (activeNeg.patience <= 0) {
+        p.morale = MORALE_LEVELS[Math.max(0, MORALE_LEVELS.indexOf(p.morale) - 1)];
+        p.negLockUntil = addDaysIso(currentDate || "2026-08-01", 14);
+        modalBody.innerHTML = `
+          <div class="modal-note" style="border-color:rgba(255,75,106,0.5); background:rgba(255,75,106,0.12);">
+            <strong style="color:var(--danger);">Agent Walked Out!</strong><br/><br/>
+            "${stormOutMsg}"<br/><br/>
+            <span style="font-size:0.74rem; color:var(--text-muted);">Talks locked for 14 days (until ${formatShortDate(p.negLockUntil).full}). ${p.name}'s morale dropped to ${p.morale}.</span>
+          </div>
+        `;
+        modalFooter.innerHTML = `<button class="btn-fc danger" onclick="closeModal(); computeSummaries(); renderSquad(); renderInspector();">Close</button>`;
+        return true;
+      }
+      return false;
+    }
+
+    function renderContractStep() {
+      const p = players.find(pl => pl.id === activeNeg.playerId);
+      if (!p) return;
+      modalFeedback.className = "modal-feedback";
+      modalFeedback.textContent = "";
+
+      const patColor = activeNeg.patience > 60 ? "var(--fc-volt)" : activeNeg.patience > 30 ? "var(--gold)" : "var(--danger)";
+      const headerHtml = `
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.72rem; font-weight:800; color:var(--text-muted);">
+          <span>STAGE ${activeNeg.step} OF 4 &bull; ${["", "SQUAD ROLE", "CONTRACT LENGTH", "RELEASE CLAUSE", "WAGE & BONUS"][activeNeg.step]}</span>
+          <span style="color:${patColor};">AGENT PATIENCE: ${activeNeg.patience}%</span>
+        </div>
+        <div class="stat-mini-bar" style="height:5px; margin-top:-6px;"><div class="stat-mini-fill" style="width:${activeNeg.patience}%; background:${patColor};"></div></div>
+        <div class="modal-note">${activeNeg.agentQuote}</div>
+      `;
+
+      if (activeNeg.step === 1) {
+        modalBody.innerHTML = `
+          ${headerHtml}
+          <div class="form-group">
+            <label>Propose Squad Role (Current: ${p.rank})</label>
+            <select id="neg-step-role" class="fc-select">
+              ${SQUAD_ROLES.map(r => `<option value="${r}" ${r === activeNeg.expectedRole ? "selected" : ""}>${r}</option>`).join("")}
+            </select>
+          </div>
+        `;
+        modalFooter.innerHTML = `<button class="btn-fc cancel" onclick="closeModal()">Walk Away</button><button class="btn-fc confirm" onclick="submitContractStep()">Propose Role</button>`;
+      } else if (activeNeg.step === 2) {
+        const opts = [];
+        for (let y = 1; y <= activeNeg.maxAddYears; y++) {
+          opts.push(`<option value="${y}" ${y === activeNeg.preferredAddYears ? "selected" : ""}>+${y} Year${y > 1 ? "s" : ""} (Until Jun ${p.contract + y})</option>`);
+        }
+        modalBody.innerHTML = `
+          ${headerHtml}
+          <div class="form-group">
+            <label>Contract Extension (Max 5-Yr Total Cap${p.age >= 32 ? " • Veteran Limit" : ""})</label>
+            <select id="neg-step-years" class="fc-select">${opts.join("")}</select>
+          </div>
+        `;
+        modalFooter.innerHTML = `<button class="btn-fc cancel" onclick="closeModal()">Walk Away</button><button class="btn-fc confirm" onclick="submitContractStep()">Propose Length</button>`;
+      } else if (activeNeg.step === 3) {
+        modalBody.innerHTML = `
+          ${headerHtml}
+          <div class="form-group">
+            <label>Release Clause Option (Player xTV: ${formatXtv(p.xtv)})</label>
+            <select id="neg-step-clause-mode" class="fc-select" onchange="document.getElementById('neg-clause-wrap').style.display = this.value === 'yes' ? 'flex' : 'none'">
+              <option value="no" ${!activeNeg.wantsClause ? "selected" : ""}>No Release Clause (Standard)</option>
+              <option value="yes" ${activeNeg.wantsClause ? "selected" : ""}>Include Release Clause</option>
+            </select>
+          </div>
+          <div class="form-group" id="neg-clause-wrap" style="display:${activeNeg.wantsClause ? "flex" : "none"};">
+            <label>Release Clause Amount (£M)</label>
+            <input type="number" id="neg-step-clause-val" class="fc-input" value="${activeNeg.fairClause}" min="${Math.max(5, Math.round(p.xtv))}" max="900" />
+          </div>
+        `;
+        modalFooter.innerHTML = `<button class="btn-fc cancel" onclick="closeModal()">Walk Away</button><button class="btn-fc confirm" onclick="submitContractStep()">Propose Clause</button>`;
+      } else if (activeNeg.step === 4) {
+        if (!activeNeg.targetWage) {
+          const ovrFactor = p.ovr >= 88 ? 1.12 : p.ovr >= 83 ? 1.08 : 1.04;
+          activeNeg.targetWage = Math.max(p.wage + 5, Math.round(p.wage * ovrFactor * activeNeg.roleWagePenalty * activeNeg.clauseWagePenalty));
+          activeNeg.targetBonus = Math.round(activeNeg.targetWage * 6500);
+          activeNeg.agentQuote = `"Agreed on <strong>${activeNeg.agreedRole}</strong> until <strong>Jun ${p.contract + activeNeg.agreedAddYears}</strong>${activeNeg.agreedClause ? ` (£${activeNeg.agreedClause}M clause)` : ""}. Now for finances: we want <strong>£${activeNeg.targetWage}K/wk</strong> and a <strong>${formatMoney(activeNeg.targetBonus)}</strong> signing bonus."`;
+        }
+        const offerWage = parseInt(document.getElementById("neg-step-wage")?.value || activeNeg.targetWage, 10);
+        const offerBonus = parseInt(document.getElementById("neg-step-bonus")?.value || activeNeg.targetBonus, 10);
+        modalBody.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.72rem; font-weight:800; color:var(--text-muted);">
+            <span>STAGE 4 OF 4 &bull; WAGE &amp; SIGNING BONUS</span>
+            <span style="color:${patColor};">AGENT PATIENCE: ${activeNeg.patience}%</span>
+          </div>
+          <div class="stat-mini-bar" style="height:5px; margin-top:-6px;"><div class="stat-mini-fill" style="width:${activeNeg.patience}%; background:${patColor};"></div></div>
+          <div class="modal-note">${activeNeg.agentQuote}<br/><span style="font-size:0.73rem; color:var(--city-sky-bright);">Current Wage: £${p.wage}K/wk &bull; Transfer Budget: ${formatMoney(transferBudget)}</span></div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div class="form-group">
+              <label>Weekly Wage (£K/wk)</label>
+              <input type="number" id="neg-step-wage" class="fc-input" value="${offerWage}" min="5" max="750" />
+            </div>
+            <div class="form-group">
+              <label>Signing Bonus (£)</label>
+              <input type="number" id="neg-step-bonus" class="fc-input" value="${offerBonus}" min="0" step="50000" />
+            </div>
+          </div>
+        `;
+        modalFooter.innerHTML = `<button class="btn-fc cancel" onclick="closeModal()">Walk Away</button><button class="btn-fc confirm" onclick="submitContractStep()">Submit Wage Offer</button>`;
+      }
+    }
+
+    function submitContractStep() {
+      const p = players.find(pl => pl.id === activeNeg?.playerId);
+      if (!p) return;
+
+      if (activeNeg.step === 1) {
+        const offeredRole = document.getElementById("neg-step-role").value;
+        const expIdx = SQUAD_ROLES.indexOf(activeNeg.expectedRole);
+        const offIdx = SQUAD_ROLES.indexOf(offeredRole);
+
+        if (offIdx <= expIdx) {
+          activeNeg.agreedRole = offeredRole;
+          activeNeg.step = 2;
+          activeNeg.agentQuote = `"<strong>${offeredRole}</strong> works for us. Next, we're looking at a <strong>+${activeNeg.preferredAddYears}-year</strong> extension (until Jun ${p.contract + activeNeg.preferredAddYears})."`;
+          renderContractStep();
+        } else if (offIdx === expIdx + 1) {
+          if (damageNegPatience(p, 35, `We won't accept a role downgrade when ${p.name} deserves ${activeNeg.expectedRole}!`)) return;
+          activeNeg.agreedRole = offeredRole;
+          activeNeg.roleWagePenalty = 1.12;
+          activeNeg.step = 2;
+          activeNeg.agentQuote = `"${offeredRole} is lower than expected, so we'll expect stronger wages later. Now, what contract length are you proposing?"`;
+          renderContractStep();
+        } else {
+          if (damageNegPatience(p, 60, `${offeredRole} is completely disrespectful for a player of ${p.name}'s stature. We're done here.`)) return;
+          setFeedback("warn", `Agent Rejected: "${p.name} refuses ${offeredRole}. We need at least ${SQUAD_ROLES[Math.min(SQUAD_ROLES.length - 1, expIdx + 1)]}."`);
+        }
+        return;
+      }
+
+      if (activeNeg.step === 2) {
+        const yrs = parseInt(document.getElementById("neg-step-years").value, 10);
+        if (Math.abs(yrs - activeNeg.preferredAddYears) <= 1) {
+          activeNeg.agreedAddYears = yrs;
+          activeNeg.step = 3;
+          activeNeg.agentQuote = activeNeg.wantsClause
+            ? `"Jun ${p.contract + yrs} is acceptable. Because of ${p.name}'s age and ambitions, we would like a <strong>£${activeNeg.fairClause}M Release Clause</strong> included."`
+            : `"Jun ${p.contract + yrs} works well. Next, let's clarify whether there will be a Release Clause."`;
+          renderContractStep();
+        } else {
+          if (damageNegPatience(p, 40, `We cannot agree on contract length. We're ending talks.`)) return;
+          setFeedback("warn", `Agent Counter: "We want closer to +${activeNeg.preferredAddYears} year(s) for ${p.name}."`);
+        }
+        return;
+      }
+
+      if (activeNeg.step === 3) {
+        const mode = document.getElementById("neg-step-clause-mode").value;
+        if (mode === "no") {
+          if (activeNeg.wantsClause) {
+            if (damageNegPatience(p, 30, `Without a release clause, we can't move forward.`)) return;
+            activeNeg.clauseWagePenalty = 1.08;
+            activeNeg.agreedClause = null;
+            activeNeg.step = 4;
+            renderContractStep();
+          } else {
+            activeNeg.agreedClause = null;
+            activeNeg.step = 4;
+            renderContractStep();
+          }
+        } else {
+          const val = parseInt(document.getElementById("neg-step-clause-val").value, 10);
+          if (isNaN(val) || val < Math.round(p.xtv * 1.15)) {
+            return setFeedback("warn", `Board Rule: Release clause cannot be below ${formatXtv(p.xtv * 1.15)}.`);
+          }
+          if (val > Math.round(p.xtv * 2.4)) {
+            if (damageNegPatience(p, 35, `£${val}M is an unrealistic trap clause. We're walking away.`)) return;
+            return setFeedback("warn", `Agent Counter: "£${val}M is way too high. Keep it around £${activeNeg.fairClause}M."`);
+          }
+          activeNeg.agreedClause = val;
+          activeNeg.step = 4;
+          renderContractStep();
+        }
+        return;
+      }
+
+      if (activeNeg.step === 4) {
+        const wage = parseInt(document.getElementById("neg-step-wage").value, 10);
+        const bonus = Math.max(0, parseInt(document.getElementById("neg-step-bonus").value, 10) || 0);
+
+        if (bonus > transferBudget) {
+          return setFeedback("err", `Insufficient Transfer Budget (${formatMoney(transferBudget)}) for that signing bonus.`);
+        }
+        const totalValueOffered = wage * 52 + bonus / 1000;
+        const totalValueDemanded = activeNeg.targetWage * 52 + activeNeg.targetBonus / 1000;
+
+        if (totalValueOffered >= totalValueDemanded * 0.96) {
+          // Deal Agreed!
+          transferBudget = Math.max(0, transferBudget - bonus);
+          p.rank = activeNeg.agreedRole;
+          p.contract += activeNeg.agreedAddYears;
+          p.wage = wage;
+          p.releaseClause = activeNeg.agreedClause;
+          p.morale = "Very Happy";
+          p.lastRenewedDate = currentDate || "2026-08-01";
+          activeNeg = null;
+
+          pushHomeMessage(p.name, p.pos, `Delighted to sign my new Manchester City deal until Jun ${p.contract}, Boss!`, p.id);
+          closeModal();
+          computeSummaries();
+          renderSquad();
+          renderInspector();
+          showToast(`Deal Signed! ${p.name} extended to Jun ${p.contract} (£${wage}K/wk).`);
+        } else if (totalValueOffered >= totalValueDemanded * 0.84 && activeNeg.wageRounds < 2) {
+          if (damageNegPatience(p, 35, `That offer is still below ${p.name}'s market value. Talks are over.`)) return;
+          activeNeg.wageRounds += 1;
+          activeNeg.targetWage = Math.round((activeNeg.targetWage + wage) / 2);
+          activeNeg.targetBonus = Math.round((activeNeg.targetBonus + bonus) / 2);
+          activeNeg.agentQuote = `"We're getting closer, Boss, but we need at least <strong>£${activeNeg.targetWage}K/wk</strong> and a <strong>${formatMoney(activeNeg.targetBonus)}</strong> signing bonus to sign today."`;
+          renderContractStep();
+        } else {
+          damageNegPatience(p, 100, `That wage package is nowhere near what ${p.name} expects. Negotiations are over.`);
+        }
+      }
     }
 
     function submitDelegate(id) {
