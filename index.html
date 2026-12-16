@@ -6130,9 +6130,6 @@ main {
 
     function renderFc27Inbox() {
       const mount = document.getElementById("fs-body");
-        || document.getElementById("messages")
-        || document.getElementById("inbox")
-        || document.getElementById("mail");
       if (!mount) return;
 
       normalizeMessagesData();
@@ -6290,7 +6287,6 @@ main {
     window.renderMessages = renderFc27Inbox;
     window.renderInbox = renderFc27Inbox;
     window.renderMail = renderFc27Inbox;
-    })();
 
     // Auto-hook lineup & tactic changes (replaces Step 4B)
     if (typeof persistSheetChange === "function" && !persistSheetChange._fc27Hooked) {
