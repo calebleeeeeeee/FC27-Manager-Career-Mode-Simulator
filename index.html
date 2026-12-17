@@ -3643,42 +3643,42 @@ main {
     // =========================================================================
     const players = [
       // GOALKEEPERS
-      { id: "donnarumma", num: 1, name: "Gianluigi Donnarumma", nat: "Italy", pos: "GK", altPos: [], group: "GK", age: 27, ovr: 88, pot: 89, stats: [90, 85, 75, 90, 54, 87], sm: 1, wf: 3, morale: "Very Happy", form: "Excellent", matchFit: "Peak", rank: "Crucial", growth: "Peak Prime", xtv: 66, wage: 135, contract: 2030, captain: "VC", isNew: false, loanClub: null, devPlan: "Sweeper Keeper (Balanced)", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Footwork+", "Cross Claimer", "Far Reach"] },
-      { id: "rulli", num: 28, name: "Gerónimo Rulli", nat: "Argentina", pos: "GK", altPos: [], group: "GK", age: 34, ovr: 80, pot: 83, stats: [81, 78, 79, 82, 52, 79], sm: 1, wf: 3, morale: "Happy", form: "Good", matchFit: "Match Ready", rank: "Rotation", growth: "Veteran", xtv: 6.8, wage: 75, contract: 2028, captain: null, isNew: true, loanClub: null, devPlan: "Shot Stopper", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Rush Out", "Sweeper Keeper"] },
+      { id: "donnarumma", num: 1, name: "Gianluigi Donnarumma", nat: "Italy", pos: "GK", altPos: [], group: "GK", age: 27, ovr: 88, pot: 89, stats: [90, 85, 75, 90, 54, 87], sm: 1, wf: 3, morale: "Very Happy", form: "Excellent", matchFit: "Peak", rank: "Crucial", growth: "Peak Prime", xtv: 66, wage: 135, contract: 2030, captain: "VC", isNew: false, loanClub: null, devPlan: "Sweeper Keeper", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Footwork+", "Cross Claimer", "Far Reach"] },
+      { id: "rulli", num: 28, name: "Gerónimo Rulli", nat: "Argentina", pos: "GK", altPos: [], group: "GK", age: 34, ovr: 80, pot: 83, stats: [81, 78, 79, 82, 52, 79], sm: 1, wf: 3, morale: "Happy", form: "Good", matchFit: "Match Ready", rank: "Rotation", growth: "Veteran", xtv: 6.8, wage: 75, contract: 2028, captain: null, isNew: true, loanClub: null, devPlan: "Goalkeeper", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Rush Out", "Sweeper Keeper"] },
       { id: "bettinelli", num: 13, name: "Marcus Bettinelli", nat: "England", pos: "GK", altPos: [], group: "GK", age: 34, ovr: 72, pot: 72, stats: [72, 71, 69, 73, 44, 72], sm: 1, wf: 2, morale: "Content", form: "Okay", matchFit: "Match Ready", rank: "Sporadic", growth: "Veteran", xtv: 0.9, wage: 35, contract: 2027, captain: null, isNew: false, loanClub: null, devPlan: "Balanced", energyPlan: "Energy Focused", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Long Throw"] },
 
       // DEFENDERS
       { id: "dias", num: 3, name: "Rúben Dias", nat: "Portugal", pos: "CB", altPos: [], group: "DEF", age: 29, ovr: 86, pot: 89, stats: [66, 41, 71, 69, 87, 86], sm: 2, wf: 4, morale: "Very Happy", form: "Good", matchFit: "Peak", rank: "Crucial", growth: "Peak Prime", xtv: 61, wage: 190, contract: 2029, captain: "C", isNew: false, loanClub: null, devPlan: "Ball-Playing Defender", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Bruiser+", "Block", "Leadership", "Intercept"] },
-      { id: "gvardiol", num: 24, name: "Joško Gvardiol", nat: "Croatia", pos: "CB", altPos: ["LB"], group: "DEF", age: 24, ovr: 85, pot: 88, stats: [78, 70, 76, 77, 85, 82], sm: 3, wf: 5, morale: "Happy", form: "Good", matchFit: "Peak", rank: "Crucial", growth: "World Class", xtv: 56, wage: 145, contract: 2031, captain: null, isNew: false, loanClub: null, devPlan: "Stopper / Wide Back", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Block+", "Jockey", "Aerial Fortress"] },
+      { id: "gvardiol", num: 24, name: "Joško Gvardiol", nat: "Croatia", pos: "CB", altPos: ["LB"], group: "DEF", age: 24, ovr: 85, pot: 88, stats: [78, 70, 76, 77, 85, 82], sm: 3, wf: 5, morale: "Happy", form: "Good", matchFit: "Peak", rank: "Crucial", growth: "World Class", xtv: 56, wage: 145, contract: 2031, captain: null, isNew: false, loanClub: null, devPlan: "Stopper", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Block+", "Jockey", "Aerial Fortress"] },
       { id: "guehi", num: 6, name: "Marc Guéhi", nat: "England", pos: "CB", altPos: [], group: "DEF", age: 25, ovr: 85, pot: 86, stats: [69, 46, 70, 72, 85, 82], sm: 2, wf: 5, morale: "Very Happy", form: "Excellent", matchFit: "Peak", rank: "Crucial", growth: "Peak Prime", xtv: 48, wage: 160, contract: 2031, captain: "VC", isNew: false, loanClub: null, devPlan: "Ball-Playing Defender", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Anticipate+", "Slide Tackle", "Composed"] },
-      { id: "oreilly", num: 33, name: "Nico O'Reilly", nat: "England", pos: "LB", altPos: ["CM", "LM", "CDM"], group: "DEF", age: 21, ovr: 83, pot: 87, stats: [82, 74, 81, 82, 79, 82], sm: 3, wf: 2, morale: "Very Happy", form: "Excellent", matchFit: "Peak", rank: "Important", growth: "Breakout Star", xtv: 42, wage: 100, contract: 2030, captain: null, isNew: false, loanClub: null, devPlan: "Falseback (Balanced)", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Technical", "Intercept", "Whipped Pass"] },
+      { id: "oreilly", num: 33, name: "Nico O'Reilly", nat: "England", pos: "LB", altPos: ["CM", "LM", "CDM"], group: "DEF", age: 21, ovr: 83, pot: 87, stats: [82, 74, 81, 82, 79, 82], sm: 3, wf: 2, morale: "Very Happy", form: "Excellent", matchFit: "Peak", rank: "Important", growth: "Breakout Star", xtv: 42, wage: 100, contract: 2030, captain: null, isNew: false, loanClub: null, devPlan: "Falseback", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Technical", "Intercept", "Whipped Pass"] },
       { id: "nunes", num: 27, name: "Matheus Nunes", nat: "Portugal", pos: "RB", altPos: ["CM", "RM"], group: "DEF", age: 27, ovr: 83, pot: 84, stats: [86, 72, 80, 83, 77, 81], sm: 3, wf: 3, morale: "Happy", form: "Good", matchFit: "Sharp", rank: "Important", growth: "Peak Prime", xtv: 32, wage: 140, contract: 2028, captain: null, isNew: false, loanClub: null, devPlan: "Attacking Wingback", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Rapid", "Relentless", "Press Proven"] },
       { id: "khusanov", num: 45, name: "Abdukodir Khusanov", nat: "Uzbekistan", pos: "CB", altPos: ["RB"], group: "DEF", age: 22, ovr: 82, pot: 87, stats: [84, 42, 68, 69, 82, 83], sm: 2, wf: 3, morale: "Happy", form: "Good", matchFit: "Sharp", rank: "Rotation", growth: "Wonderkid", xtv: 36, wage: 110, contract: 2031, captain: null, isNew: false, loanClub: null, devPlan: "Stopper", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Quick Step", "Slide Tackle", "Bruiser"] },
-      { id: "aitnouri", num: 21, name: "Rayan Aït-Nouri", nat: "Algeria", pos: "LB", altPos: ["LM"], group: "DEF", age: 25, ovr: 80, pot: 83, stats: [84, 67, 76, 83, 76, 73], sm: 5, wf: 3, morale: "Happy", form: "Good", matchFit: "Sharp", rank: "Rotation", growth: "Standard", xtv: 22, wage: 105, contract: 2030, captain: null, isNew: false, loanClub: null, devPlan: "Wingback (Attack)", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Technical", "Trickster", "Jockey"] },
-      { id: "lewis", num: 82, name: "Rico Lewis", nat: "England", pos: "RB", altPos: ["LB", "CM", "RM"], group: "DEF", age: 21, ovr: 77, pot: 83, stats: [77, 62, 78, 80, 74, 67], sm: 3, wf: 3, morale: "Happy", form: "Okay", matchFit: "Match Ready", rank: "Rotation", growth: "Early Peaker", xtv: 13.5, wage: 64, contract: 2030, captain: null, isNew: false, loanClub: null, devPlan: "Falseback (Defend)", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Tiki Taka", "Press Proven"] },
+      { id: "aitnouri", num: 21, name: "Rayan Aït-Nouri", nat: "Algeria", pos: "LB", altPos: ["LM"], group: "DEF", age: 25, ovr: 80, pot: 83, stats: [84, 67, 76, 83, 76, 73], sm: 5, wf: 3, morale: "Happy", form: "Good", matchFit: "Sharp", rank: "Rotation", growth: "Standard", xtv: 22, wage: 105, contract: 2030, captain: null, isNew: false, loanClub: null, devPlan: "Wingback", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Technical", "Trickster", "Jockey"] },
+      { id: "lewis", num: 82, name: "Rico Lewis", nat: "England", pos: "RB", altPos: ["LB", "CM", "RM", "CDM"], group: "DEF", age: 21, ovr: 77, pot: 83, stats: [77, 62, 78, 80, 74, 67], sm: 3, wf: 3, morale: "Happy", form: "Okay", matchFit: "Match Ready", rank: "Rotation", growth: "Early Peaker", xtv: 13.5, wage: 64, contract: 2030, captain: null, isNew: false, loanClub: null, devPlan: "Falseback", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Tiki Taka", "Press Proven"] },
       { id: "reis", num: 22, name: "Vitor Reis", nat: "Brazil", pos: "CB", altPos: [], group: "DEF", age: 20, ovr: 76, pot: 86, stats: [75, 44, 68, 69, 77, 75], sm: 2, wf: 3, morale: "Happy", form: "Good", matchFit: "Match Ready", rank: "Prospect", growth: "Wonderkid", xtv: 13, wage: 60, contract: 2029, captain: null, isNew: false, loanClub: null, devPlan: "Ball-Playing Defender", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Anticipate", "Long Ball Pass"] },
-      { id: "braithwaite", num: 61, name: "Kaden Braithwaite", nat: "England", pos: "CB", altPos: ["LB"], group: "DEF", age: 18, ovr: 65, pot: 83, stats: [71, 35, 58, 60, 66, 65], sm: 2, wf: 3, morale: "Content", form: "Okay", matchFit: "Match Ready", rank: "Prospect", growth: "Academy Graduate", xtv: 1.5, wage: 15, contract: 2030, captain: null, isNew: false, loanClub: null, devPlan: "Defender (Balanced)", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Jockey"] },
+      { id: "braithwaite", num: 61, name: "Kaden Braithwaite", nat: "England", pos: "CB", altPos: ["LB"], group: "DEF", age: 18, ovr: 65, pot: 83, stats: [71, 35, 58, 60, 66, 65], sm: 2, wf: 3, morale: "Content", form: "Okay", matchFit: "Match Ready", rank: "Prospect", growth: "Academy Graduate", xtv: 1.5, wage: 15, contract: 2030, captain: null, isNew: false, loanClub: null, devPlan: "Defender", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Jockey"] },
 
       // MIDFIELDERS
-      { id: "enzo", num: 17, name: "Enzo Fernández", nat: "Argentina", pos: "CM", altPos: ["CDM", "CAM"], group: "MID", age: 25, ovr: 86, pot: 88, stats: [68, 78, 86, 83, 74, 76], sm: 3, wf: 4, morale: "Very Happy", form: "Excellent", matchFit: "Peak", rank: "Crucial", growth: "World Class", xtv: 72, wage: 180, contract: 2031, captain: null, isNew: true, loanClub: null, devPlan: "Deep-Lying Playmaker+", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Incisive Pass+", "Long Ball Pass", "Relentless", "Pinged Pass"] },
-      { id: "anderson", num: 5, name: "Elliot Anderson", nat: "England", pos: "CDM", altPos: ["CM"], group: "MID", age: 23, ovr: 85, pot: 88, stats: [75, 75, 83, 84, 81, 81], sm: 3, wf: 4, morale: "Very Happy", form: "Excellent", matchFit: "Peak", rank: "Crucial", growth: "Breakout Star", xtv: 56.5, wage: 145, contract: 2031, captain: null, isNew: true, loanClub: null, devPlan: "Holding / Box-to-Box", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Press Proven+", "Relentless", "Intercept"] },
-      { id: "foden", num: 47, name: "Phil Foden", nat: "England", pos: "CAM", altPos: ["CM", "RW", "RM"], group: "MID", age: 26, ovr: 84, pot: 88, stats: [77, 82, 82, 88, 57, 53], sm: 4, wf: 2, morale: "Happy", form: "Good", matchFit: "Sharp", rank: "Important", growth: "Peak Prime", xtv: 49.5, wage: 165, contract: 2030, captain: null, isNew: false, loanClub: null, devPlan: "Half-Winger / Playmaker", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Technical+", "First Touch", "Finesse Shot"] },
+      { id: "enzo", num: 17, name: "Enzo Fernández", nat: "Argentina", pos: "CM", altPos: ["CDM", "CAM"], group: "MID", age: 25, ovr: 86, pot: 88, stats: [68, 78, 86, 83, 74, 76], sm: 3, wf: 4, morale: "Very Happy", form: "Excellent", matchFit: "Peak", rank: "Crucial", growth: "World Class", xtv: 72, wage: 180, contract: 2031, captain: null, isNew: true, loanClub: null, devPlan: "Deep-Lying Playmaker", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Incisive Pass+", "Long Ball Pass", "Relentless", "Pinged Pass"] },
+      { id: "anderson", num: 5, name: "Elliot Anderson", nat: "England", pos: "CDM", altPos: ["CM"], group: "MID", age: 23, ovr: 85, pot: 88, stats: [75, 75, 83, 84, 81, 81], sm: 3, wf: 4, morale: "Very Happy", form: "Excellent", matchFit: "Peak", rank: "Crucial", growth: "Breakout Star", xtv: 56.5, wage: 145, contract: 2031, captain: null, isNew: true, loanClub: null, devPlan: "Holding", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Press Proven+", "Relentless", "Intercept"] },
+      { id: "foden", num: 47, name: "Phil Foden", nat: "England", pos: "CAM", altPos: ["CM", "RW", "RM"], group: "MID", age: 26, ovr: 84, pot: 88, stats: [77, 82, 82, 88, 57, 53], sm: 4, wf: 2, morale: "Happy", form: "Good", matchFit: "Sharp", rank: "Important", growth: "Peak Prime", xtv: 49.5, wage: 165, contract: 2030, captain: null, isNew: false, loanClub: null, devPlan: "Playmaker", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Technical+", "First Touch", "Finesse Shot"] },
       { id: "ndiaye", num: 7, name: "Iliman Ndiaye", nat: "Senegal", pos: "LM", altPos: ["RM", "LW", "RW"], group: "MID", age: 26, ovr: 82, pot: 83, stats: [84, 78, 77, 86, 48, 72], sm: 4, wf: 4, morale: "Very Happy", form: "Good", matchFit: "Sharp", rank: "Important", growth: "Peak Prime", xtv: 31, wage: 135, contract: 2031, captain: null, isNew: true, loanClub: null, devPlan: "Inside Forward", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Technical", "Flair", "First Touch"] },
       { id: "kovacic", num: 8, name: "Mateo Kovačić", nat: "Croatia", pos: "CM", altPos: ["CDM", "CAM"], group: "MID", age: 32, ovr: 81, pot: 84, stats: [72, 69, 82, 85, 74, 72], sm: 3, wf: 4, morale: "Content", form: "Okay", matchFit: "Match Ready", rank: "Rotation", growth: "Veteran", xtv: 21.5, wage: 130, contract: 2027, captain: null, isNew: false, loanClub: null, devPlan: "Deep-Lying Playmaker", energyPlan: "Energy Focused", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Press Proven+", "Tiki Taka"] },
-      { id: "bouaddi", num: 32, name: "Ayyoub Bouaddi", nat: "France", pos: "CDM", altPos: ["CM"], group: "MID", age: 18, ovr: 80, pot: 88, stats: [77, 60, 77, 82, 78, 79], sm: 3, wf: 3, morale: "Very Happy", form: "Excellent", matchFit: "Sharp", rank: "Important", growth: "Wonderkid", xtv: 35.5, wage: 70, contract: 2031, captain: null, isNew: true, loanClub: null, devPlan: "Holding / Deep Playmaker", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Press Proven", "Intercept", "Tiki Taka"] },
+      { id: "bouaddi", num: 32, name: "Ayyoub Bouaddi", nat: "France", pos: "CDM", altPos: ["CM"], group: "MID", age: 18, ovr: 80, pot: 88, stats: [77, 60, 77, 82, 78, 79], sm: 3, wf: 3, morale: "Very Happy", form: "Excellent", matchFit: "Sharp", rank: "Important", growth: "Wonderkid", xtv: 35.5, wage: 70, contract: 2031, captain: null, isNew: true, loanClub: null, devPlan: "Holding", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Press Proven", "Intercept", "Tiki Taka"] },
       { id: "samba", num: 75, name: "Floyd Samba", nat: "Germany", pos: "CM", altPos: ["ST", "CDM"], group: "MID", age: 17, ovr: 64, pot: 83, stats: [73, 63, 64, 69, 44, 58], sm: 3, wf: 3, morale: "Happy", form: "Okay", matchFit: "Match Ready", rank: "Prospect", growth: "Academy Graduate", xtv: 1.3, wage: 12, contract: 2031, captain: null, isNew: false, loanClub: null, devPlan: "Box-to-Box", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Flair"] },
 
       // FORWARDS
-      { id: "haaland", num: 9, name: "Erling Haaland", nat: "Norway", pos: "ST", altPos: [], group: "FWD", age: 25, ovr: 91, pot: 93, stats: [87, 92, 71, 80, 47, 89], sm: 3, wf: 3, morale: "Very Happy", form: "Excellent", matchFit: "Peak", rank: "Crucial", growth: "World Class", xtv: 142, wage: 430, contract: 2034, captain: "VC", isNew: false, loanClub: null, devPlan: "Advanced Forward+", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Acrobatic+", "Power Shot+", "Quick Step", "Aerial Fortress"] },
-      { id: "cherki", num: 10, name: "Rayan Cherki", nat: "France", pos: "RW", altPos: ["RM", "CAM", "CM"], group: "FWD", age: 22, ovr: 86, pot: 90, stats: [74, 79, 85, 91, 41, 67], sm: 5, wf: 5, morale: "Very Happy", form: "Excellent", matchFit: "Peak", rank: "Crucial", growth: "World Class", xtv: 84, wage: 180, contract: 2030, captain: null, isNew: false, loanClub: null, devPlan: "Wide Playmaker / Shadow Striker", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Technical+", "Trickster+", "Flair", "Incisive Pass"] },
-      { id: "semenyo", num: 42, name: "Antoine Semenyo", nat: "Ghana", pos: "RW", altPos: ["LW", "RM", "LM"], group: "FWD", age: 26, ovr: 85, pot: 86, stats: [88, 84, 77, 84, 58, 85], sm: 3, wf: 5, morale: "Very Happy", form: "Good", matchFit: "Peak", rank: "Crucial", growth: "Peak Prime", xtv: 54, wage: 185, contract: 2031, captain: null, isNew: false, loanClub: null, devPlan: "Inside Forward+", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Low Driven Shot", "Press Proven", "Enforcer", "Aerial Fortress"] },
-      { id: "doku", num: 11, name: "Jérémy Doku", nat: "Belgium", pos: "LW", altPos: ["LM", "RW", "RM"], group: "FWD", age: 24, ovr: 84, pot: 87, stats: [91, 75, 78, 88, 40, 72], sm: 4, wf: 4, morale: "Happy", form: "Good", matchFit: "Peak", rank: "Important", growth: "Standard", xtv: 49, wage: 150, contract: 2031, captain: null, isNew: false, loanClub: null, devPlan: "Winger (Attack)", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Rapid+", "Quick Step", "Trickster"] },
-      { id: "allan", num: 37, name: "Allan", nat: "Brazil", pos: "RW", altPos: ["LW", "RB", "RM"], group: "FWD", age: 22, ovr: 77, pot: 84, stats: [85, 72, 74, 81, 63, 70], sm: 4, wf: 4, morale: "Happy", form: "Good", matchFit: "Sharp", rank: "Rotation", growth: "Wonderkid", xtv: 18.5, wage: 87, contract: 2031, captain: null, isNew: true, loanClub: null, devPlan: "Winger (Balanced)", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Rapid", "Whipped Pass"] },
+      { id: "haaland", num: 9, name: "Erling Haaland", nat: "Norway", pos: "ST", altPos: [], group: "FWD", age: 25, ovr: 91, pot: 93, stats: [87, 92, 71, 80, 47, 89], sm: 3, wf: 3, morale: "Very Happy", form: "Excellent", matchFit: "Peak", rank: "Crucial", growth: "World Class", xtv: 142, wage: 430, contract: 2034, captain: "VC", isNew: false, loanClub: null, devPlan: "Advanced Forward", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Acrobatic+", "Power Shot+", "Quick Step", "Aerial Fortress"] },
+      { id: "cherki", num: 10, name: "Rayan Cherki", nat: "France", pos: "RW", altPos: ["RM", "CAM", "CM"], group: "FWD", age: 22, ovr: 86, pot: 90, stats: [74, 79, 85, 91, 41, 67], sm: 5, wf: 5, morale: "Very Happy", form: "Excellent", matchFit: "Peak", rank: "Crucial", growth: "World Class", xtv: 84, wage: 180, contract: 2030, captain: null, isNew: false, loanClub: null, devPlan: "Wide Playmaker", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Technical+", "Trickster+", "Flair", "Incisive Pass"] },
+      { id: "semenyo", num: 42, name: "Antoine Semenyo", nat: "Ghana", pos: "RW", altPos: ["LW", "RM", "LM"], group: "FWD", age: 26, ovr: 85, pot: 86, stats: [88, 84, 77, 84, 58, 85], sm: 3, wf: 5, morale: "Very Happy", form: "Good", matchFit: "Peak", rank: "Crucial", growth: "Peak Prime", xtv: 54, wage: 185, contract: 2031, captain: null, isNew: false, loanClub: null, devPlan: "Inside Forward", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Low Driven Shot", "Press Proven", "Enforcer", "Aerial Fortress"] },
+      { id: "doku", num: 11, name: "Jérémy Doku", nat: "Belgium", pos: "LW", altPos: ["LM", "RW", "RM"], group: "FWD", age: 24, ovr: 84, pot: 87, stats: [91, 75, 78, 88, 40, 72], sm: 4, wf: 4, morale: "Happy", form: "Good", matchFit: "Peak", rank: "Important", growth: "Standard", xtv: 49, wage: 150, contract: 2031, captain: null, isNew: false, loanClub: null, devPlan: "Winger", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Rapid+", "Quick Step", "Trickster"] },
+      { id: "allan", num: 37, name: "Allan", nat: "Brazil", pos: "RW", altPos: ["LW", "RB", "RM"], group: "FWD", age: 22, ovr: 77, pot: 84, stats: [85, 72, 74, 81, 63, 70], sm: 4, wf: 4, morale: "Happy", form: "Good", matchFit: "Sharp", rank: "Rotation", growth: "Wonderkid", xtv: 18.5, wage: 87, contract: 2031, captain: null, isNew: true, loanClub: null, devPlan: "Winger", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Rapid", "Whipped Pass"] },
       { id: "mcaidoo", num: 56, name: "Ryan McAidoo", nat: "England", pos: "RW", altPos: ["RM"], group: "FWD", age: 18, ovr: 66, pot: 84, stats: [80, 62, 61, 72, 34, 56], sm: 3, wf: 3, morale: "Happy", form: "Okay", matchFit: "Match Ready", rank: "Prospect", growth: "Academy Graduate", xtv: 1.9, wage: 22, contract: 2030, captain: null, isNew: false, loanClub: null, devPlan: "Inside Forward", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Quick Step"] },
 
       // LOANED OUT (21)
       { id: "marmoush", num: "—", name: "Omar Marmoush", nat: "Egypt", pos: "ST", altPos: ["LW", "CAM"], group: "FWD", age: 27, ovr: 84, pot: 85, stats: [88, 84, 77, 85, 44, 75], sm: 4, wf: 4, morale: "Happy", form: "Good", matchFit: "Sharp", rank: "Important", growth: "Peak Prime", xtv: 49, wage: 160, contract: 2029, captain: null, isNew: false, loanClub: "Tottenham Hotspur", devPlan: "Poacher", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Finesse Shot", "Quick Step", "Dead Ball"] },
-      { id: "grealish", num: "—", name: "Jack Grealish", nat: "England", pos: "LW", altPos: ["CAM", "LM"], group: "MID", age: 30, ovr: 81, pot: 81, stats: [75, 74, 82, 86, 51, 72], sm: 4, wf: 3, morale: "Content", form: "Okay", matchFit: "Match Ready", rank: "Rotation", growth: "Veteran", xtv: 19, wage: 210, contract: 2027, captain: null, isNew: false, loanClub: "Everton", devPlan: "Wide Playmaker", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Technical", "Press Proven", "Flair"] },
+      { id: "grealish", num: "—", name: "Jack Grealish", nat: "England", pos: "LW", altPos: ["CAM", "LM"], group: "FWD", age: 30, ovr: 81, pot: 81, stats: [75, 74, 82, 86, 51, 72], sm: 4, wf: 3, morale: "Content", form: "Okay", matchFit: "Match Ready", rank: "Rotation", growth: "Veteran", xtv: 19, wage: 210, contract: 2027, captain: null, isNew: false, loanClub: "Everton", devPlan: "Wide Playmaker", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Technical", "Press Proven", "Flair"] },
       { id: "echeverri", num: "—", name: "Claudio Echeverri", nat: "Argentina", pos: "CAM", altPos: ["LW", "RW"], group: "MID", age: 20, ovr: 78, pot: 87, stats: [82, 74, 77, 84, 42, 60], sm: 4, wf: 4, morale: "Very Happy", form: "Excellent", matchFit: "Sharp", rank: "Prospect", growth: "Wonderkid", xtv: 28, wage: 65, contract: 2030, captain: null, isNew: false, loanClub: "Benfica", devPlan: "Playmaker", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Trickster", "Incisive Pass", "Technical"] },
       { id: "phillips", num: "—", name: "Kalvin Phillips", nat: "England", pos: "CDM", altPos: ["CM"], group: "MID", age: 30, ovr: 75, pot: 75, stats: [66, 65, 76, 73, 75, 76], sm: 3, wf: 3, morale: "Content", form: "Okay", matchFit: "Match Ready", rank: "Sporadic", growth: "Veteran", xtv: 7.2, wage: 110, contract: 2028, captain: null, isNew: false, loanClub: "Sheffield United", devPlan: "Holding", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Long Ball Pass"] },
       { id: "nypan", num: "—", name: "Sverre Nypan", nat: "Norway", pos: "CM", altPos: ["CAM", "CDM"], group: "MID", age: 19, ovr: 75, pot: 86, stats: [75, 70, 76, 79, 68, 70], sm: 4, wf: 4, morale: "Happy", form: "Good", matchFit: "Sharp", rank: "Prospect", growth: "Wonderkid", xtv: 18, wage: 42, contract: 2030, captain: null, isNew: false, loanClub: "Lommel", devPlan: "Box-to-Box", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Incisive Pass", "First Touch"] },
@@ -3689,14 +3689,14 @@ main {
       { id: "monga", num: "—", name: "Jeremy Monga", nat: "England", pos: "LW", altPos: ["RW"], group: "FWD", age: 17, ovr: 71, pot: 86, stats: [83, 66, 66, 77, 32, 56], sm: 4, wf: 3, morale: "Very Happy", form: "Excellent", matchFit: "Sharp", rank: "Prospect", growth: "Wonderkid", xtv: 10.5, wage: 24, contract: 2031, captain: null, isNew: true, loanClub: "Swansea City", devPlan: "Inside Forward", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Trickster", "Rapid"] },
       { id: "charles", num: "—", name: "Pierce Charles", nat: "N. Ireland", pos: "GK", altPos: [], group: "GK", age: 21, ovr: 71, pot: 81, stats: [72, 70, 74, 73, 46, 70], sm: 1, wf: 3, morale: "Happy", form: "Good", matchFit: "Match Ready", rank: "Prospect", growth: "Late Bloomer", xtv: 3.6, wage: 22, contract: 2031, captain: null, isNew: true, loanClub: "QPR", devPlan: "Sweeper Keeper", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Long Ball Pass"] },
       { id: "mukasa", num: "—", name: "Divine Mukasa", nat: "England", pos: "CAM", altPos: ["CM"], group: "MID", age: 18, ovr: 70, pot: 85, stats: [75, 67, 72, 74, 48, 63], sm: 4, wf: 3, morale: "Happy", form: "Good", matchFit: "Match Ready", rank: "Prospect", growth: "Wonderkid", xtv: 7.6, wage: 24, contract: 2030, captain: null, isNew: false, loanClub: "West Ham United", devPlan: "Playmaker", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Incisive Pass"] },
-      { id: "mcfarlane", num: "—", name: "Christian McFarlane", nat: "England", pos: "LB", altPos: ["LWB"], group: "DEF", age: 19, ovr: 70, pot: 82, stats: [81, 51, 64, 70, 67, 68], sm: 3, wf: 3, morale: "Happy", form: "Okay", matchFit: "Match Ready", rank: "Prospect", growth: "Standard", xtv: 4.7, wage: 20, contract: 2030, captain: null, isNew: false, loanClub: "Leicester City", devPlan: "Wingback", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Whipped Pass"] },
+      { id: "mcfarlane", num: "—", name: "Christian McFarlane", nat: "England", pos: "LB", altPos: ["LM"], group: "DEF", age: 19, ovr: 70, pot: 82, stats: [81, 51, 64, 70, 67, 68], sm: 3, wf: 3, morale: "Happy", form: "Okay", matchFit: "Match Ready", rank: "Prospect", growth: "Standard", xtv: 4.7, wage: 20, contract: 2030, captain: null, isNew: false, loanClub: "Leicester City", devPlan: "Wingback", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Whipped Pass"] },
       { id: "mfuni", num: "—", name: "Stephen Mfuni", nat: "England", pos: "CB", altPos: ["LB"], group: "DEF", age: 18, ovr: 68, pot: 83, stats: [74, 36, 61, 63, 69, 71], sm: 2, wf: 3, morale: "Happy", form: "Good", matchFit: "Match Ready", rank: "Prospect", growth: "Wonderkid", xtv: 4.1, wage: 16, contract: 2030, captain: null, isNew: false, loanClub: "Coventry City", devPlan: "Ball-Playing Defender", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Block"] },
       { id: "lawrence", num: "—", name: "Emilio Lawrence", nat: "Scotland", pos: "LW", altPos: ["RW", "CAM"], group: "FWD", age: 20, ovr: 68, pot: 80, stats: [80, 64, 65, 73, 35, 58], sm: 4, wf: 3, morale: "Happy", form: "Okay", matchFit: "Match Ready", rank: "Prospect", growth: "Standard", xtv: 3.1, wage: 16, contract: 2029, captain: null, isNew: false, loanClub: "Luton Town", devPlan: "Winger", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Quick Step"] },
       { id: "heskey", num: "—", name: "Jaden Heskey", nat: "England", pos: "CM", altPos: ["CDM"], group: "MID", age: 20, ovr: 67, pot: 79, stats: [71, 61, 67, 68, 65, 72], sm: 3, wf: 3, morale: "Happy", form: "Okay", matchFit: "Match Ready", rank: "Prospect", growth: "Standard", xtv: 2.5, wage: 14, contract: 2029, captain: null, isNew: false, loanClub: "Sheffield Wednesday", devPlan: "Box-to-Box", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Relentless"] },
-      { id: "samuel", num: "—", name: "Lakyle Samuel", nat: "England", pos: "RB", altPos: ["RWB"], group: "DEF", age: 20, ovr: 66, pot: 78, stats: [78, 48, 62, 66, 65, 65], sm: 3, wf: 3, morale: "Content", form: "Okay", matchFit: "Match Ready", rank: "Prospect", growth: "Standard", xtv: 1.9, wage: 13, contract: 2028, captain: null, isNew: false, loanClub: "Exeter City", devPlan: "Fullback", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Jockey"] },
+      { id: "samuel", num: "—", name: "Lakyle Samuel", nat: "England", pos: "RB", altPos: ["RM"], group: "DEF", age: 20, ovr: 66, pot: 78, stats: [78, 48, 62, 66, 65, 65], sm: 3, wf: 3, morale: "Content", form: "Okay", matchFit: "Match Ready", rank: "Prospect", growth: "Standard", xtv: 1.9, wage: 13, contract: 2028, captain: null, isNew: false, loanClub: "Exeter City", devPlan: "Fullback", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Jockey"] },
       { id: "gray", num: "—", name: "Charlie Gray", nat: "England", pos: "CDM", altPos: ["CM"], group: "MID", age: 20, ovr: 66, pot: 78, stats: [68, 56, 67, 66, 66, 68], sm: 3, wf: 3, morale: "Content", form: "Okay", matchFit: "Match Ready", rank: "Prospect", growth: "Standard", xtv: 1.8, wage: 13, contract: 2029, captain: null, isNew: false, loanClub: "Wigan Athletic", devPlan: "Holding", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Intercept"] },
       { id: "dada", num: "—", name: "Isaiah Dada-Mascoll", nat: "England", pos: "CDM", altPos: ["CB"], group: "MID", age: 20, ovr: 66, pot: 78, stats: [69, 53, 65, 65, 67, 73], sm: 2, wf: 3, morale: "Content", form: "Okay", matchFit: "Match Ready", rank: "Prospect", growth: "Standard", xtv: 1.7, wage: 12, contract: 2029, captain: null, isNew: false, loanClub: "Lommel", devPlan: "Holding", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Bruiser"] },
-      { id: "whatmuff", num: "—", name: "Oliver Whatmuff", nat: "England", pos: "GK", altPos: [], group: "GK", age: 18, ovr: 64, pot: 80, stats: [65, 63, 64, 66, 42, 63], sm: 1, wf: 3, morale: "Happy", form: "Good", matchFit: "Match Ready", rank: "Prospect", growth: "Academy Graduate", xtv: 1.2, wage: 10, contract: 2030, captain: null, isNew: false, loanClub: "Stockport County", devPlan: "Shot Stopper", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Footwork"] },
+      { id: "whatmuff", num: "—", name: "Oliver Whatmuff", nat: "England", pos: "GK", altPos: [], group: "GK", age: 18, ovr: 64, pot: 80, stats: [65, 63, 64, 66, 42, 63], sm: 1, wf: 3, morale: "Happy", form: "Good", matchFit: "Match Ready", rank: "Prospect", growth: "Academy Graduate", xtv: 1.2, wage: 10, contract: 2030, captain: null, isNew: false, loanClub: "Stockport County", devPlan: "Goalkeeper", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Footwork"] },
       { id: "brits", num: "—", name: "Spike Brits", nat: "England", pos: "GK", altPos: [], group: "GK", age: 19, ovr: 63, pot: 79, stats: [64, 62, 65, 64, 41, 62], sm: 1, wf: 3, morale: "Content", form: "Okay", matchFit: "Match Ready", rank: "Prospect", growth: "Academy Graduate", xtv: 1.0, wage: 9, contract: 2029, captain: null, isNew: false, loanClub: "Sutton United", devPlan: "Sweeper Keeper", energyPlan: "Balanced", transferListed: false, loanListed: false, blockOffers: false, releaseClause: null, playstyles: ["Long Throw"] }
     ];
 
@@ -4602,17 +4602,20 @@ main {
           modalFooter.innerHTML = `<button class="btn-fc cancel" onclick="closeModal()">Cancel</button><button class="btn-fc confirm" onclick="submitDelegate('${p.id}')">Delegate</button>`;
         }
       } else if (type === "devplan") {
-        modalTitle.textContent = `Development Plan — ${p.name}`;
-        const rolePlans = p.group === "GK"
-          ? ["Balanced", "Sweeper Keeper (Build-Up)", "Shot Stopper (Reflexes)", "Goalkeeper (Defend)"]
-          : p.group === "DEF"
-            ? ["Balanced", "Ball-Playing Defender", "Stopper (Physical)", "Falseback (Inverted)", "Attacking Wingback"]
-            : p.group === "MID"
-              ? ["Balanced", "Deep-Lying Playmaker+", "Holding Midfielder", "Box-to-Box Engine", "Half-Winger / Shadow Striker"]
-              : ["Balanced", "Advanced Forward+", "Poacher (Finishing)", "Inside Forward (Cut Inside)", "Wide Playmaker"];
+        modalTitle.textContent = `Development Plan — ${p.name} (${p.pos})`;
+        const posRoles = Object.keys(FC27_ROLES[p.pos] || FC27_ROLES.CM);
+        const rolePlans = ["Balanced", ...posRoles];
+        const activeRoleName = findActiveDevPlan(p).name;
+        const posTargets = getAvailablePosTargets(p);
+        const posOptionsHtml = p.pos === "GK"
+          ? `<option value="">Goalkeepers cannot convert to outfield positions</option>`
+          : `<option value="">None (Keep ${p.pos})</option>` + posTargets.map(t =>
+              `<option value="${t.pos}" ${p.posChangeTarget === t.pos ? "selected" : ""}>${t.pos} (~${t.weeks} wks${t.isAlt ? " · Known Alt" : ""})</option>`
+            ).join("");
         modalBody.innerHTML = `
-          <div class="modal-note"><strong>FC 27 System:</strong> Training plans are removed — players recover Match Fitness automatically after games while Development Plans guide attribute growth.</div>
-          <div class="form-group"><label>Role Development Plan</label><select id="dev-role-sel" class="fc-select">${rolePlans.map(rp => `<option ${p.devPlan === rp ? 'selected' : ''}>${rp}</option>`).join("")}</select></div>
+          <div class="modal-note"><strong>FC 27 Role &amp; Position System:</strong> Only valid <strong>${p.pos}</strong> roles are shown below. Converting positions trains over time and unlocks the new position's roles when finished.</div>
+          <div class="form-group"><label>Role Development Plan (${p.pos})</label><select id="dev-role-sel" class="fc-select">${rolePlans.map(rp => `<option value="${rp}" ${activeRoleName === rp ? "selected" : ""}>${rp}</option>`).join("")}</select></div>
+          <div class="form-group"><label>Position Conversion Plan</label><select id="dev-pos-sel" class="fc-select" ${p.pos === "GK" ? "disabled" : ""}>${posOptionsHtml}</select></div>
         `;
         modalFooter.innerHTML = `<button class="btn-fc cancel" onclick="closeModal()">Cancel</button><button class="btn-fc confirm" onclick="submitDevPlan('${p.id}')">Apply</button>`;
       } else if (type === "kit") {
@@ -5336,9 +5339,27 @@ main {
 
     function submitDevPlan(id) {
       const p = players.find(pl => pl.id === id);
-      p.devPlan = document.getElementById("dev-role-sel").value;
-      closeModal(); computeSummaries(); renderSquad(); renderInspector();
-      showToast(`${p.name}: Development Plan set to ${p.devPlan}.`);
+      if (!p) return;
+      const allowed = ["Balanced", ...Object.keys(FC27_ROLES[p.pos] || FC27_ROLES.CM)];
+      const chosenRole = document.getElementById("dev-role-sel").value;
+      p.devPlan = allowed.includes(chosenRole) ? chosenRole : "Balanced";
+
+      const posSel = document.getElementById("dev-pos-sel");
+      if (posSel && !posSel.disabled) {
+        const nextPos = posSel.value || null;
+        if (nextPos !== (p.posChangeTarget || null)) {
+          p.posChangeTarget = nextPos && nextPos !== p.pos && nextPos !== "GK" ? nextPos : null;
+          p.posChangeProgress = 0;
+        }
+      }
+
+      closeModal();
+      computeSummaries();
+      renderSquad();
+      renderInspector();
+      if (typeof renderDevelopmentHub === "function") renderDevelopmentHub();
+      saveCareerLocal(true);
+      showToast(`${p.name}: Plan set to ${p.devPlan}${p.posChangeTarget ? ` (converting → ${p.posChangeTarget})` : ""}.`);
     }
 
     function submitKitNum(id) {
@@ -5800,7 +5821,7 @@ main {
         return { badge: "", oop: false };
       }
       const dp = (p.devPlan || "").toLowerCase();
-      if (dp.includes(roleName.toLowerCase())) return { badge: "+", oop: false };
+      if (dp === roleName.toLowerCase()) return { badge: "+", oop: false };
       return { badge: "", oop: false };
     }
 
@@ -5809,15 +5830,76 @@ main {
       return Math.round(77 - ((lineHeight - 1) / 99) * 25);
     }
 
-    // WITHOUT BALL POSITIONS (Shifts defensive/midfield block cleanly with Line Height)
+    // WITHOUT BALL POSITIONS (Role-accurate defending shape + Line Height shift)
     function getWithoutBallPositions(sheet) {
       const shift = Math.round(((sheet.lineHeight - 60) / 40) * 5.5); // -8% (Deep) to +5.5% (Aggressive)
       return sheet.starters.map(slot => {
-        if (slot.pos === "GK") return { x: slot.x, y: 85 };
-        const factor = slot.y >= 65 ? 1.0 : slot.y >= 45 ? 0.65 : 0.25;
+        let x = slot.x;
+        let y = slot.y;
+        const r = slot.role;
+        const f = slot.focus;
+        const isLeft = slot.x < 45;
+        const isRight = slot.x > 55;
+        const focusMod = f === "Defend" ? 3 : (f === "Attack" || f === "Roaming") ? -3 : 0;
+
+        if (slot.pos === "GK") {
+          return { x: slot.x, y: (r === "Sweeper Keeper" || r === "Ball-Playing Keeper") ? 81 : 85 };
+        }
+        else if (slot.pos === "CB") {
+          if (r === "Stopper") y = slot.y - 3;
+          else if (r === "Ball-Playing Defender") y = f === "Aggressive" ? slot.y - 3 : f === "Defend" ? slot.y + 1 : slot.y;
+          else if (r === "Wide Back") { x = isLeft ? Math.max(16, slot.x - 4) : isRight ? Math.min(84, slot.x + 4) : slot.x; y = slot.y; }
+          else y = slot.y + 1;
+        }
+        else if (slot.pos === "LB" || slot.pos === "RB") {
+          // ALL fullback/wingback roles recover wide out of possession (including Falseback & IWB)
+          if (r === "Fullback") { x = isLeft ? 18 : 82; y = slot.y + (f === "Defend" ? 2 : 0); }
+          else if (r === "Falseback") { x = isLeft ? 18 : 82; y = slot.y + (f === "Defend" ? 2 : 0); }
+          else if (r === "Inverted Wingback") { x = isLeft ? 18 : 82; y = slot.y - 1; }
+          else if (r === "Wingback") { x = isLeft ? 15 : 85; y = slot.y - 3; }
+          else if (r === "Attacking Wingback") { x = isLeft ? 14 : 86; y = f === "Support" ? slot.y - 3 : slot.y - 6; }
+        }
+        else if (slot.pos === "CDM") {
+          if (r === "Centre-Half") { x = 50; y = Math.max(slot.y + 4, 63); }
+          else if (r === "Wide Half") { x = isLeft ? 28 : isRight ? 72 : slot.x; y = slot.y + 2; }
+          else if (r === "Box Crasher") { y = slot.y - 4; }
+          else { y = slot.y + (f === "Defend" ? 2 : 0); } // Holding / Deep-Lying Playmaker
+        }
+        else if (slot.pos === "CM") {
+          if (r === "Holding" || r === "Deep-Lying Playmaker") y = slot.y + 4;
+          else if (r === "Box-to-Box") y = slot.y + 1;
+          else if (r === "Playmaker") y = slot.y - 3;
+          else if (r === "Half-Winger") { x = isLeft ? 28 : isRight ? 72 : slot.x; y = slot.y - 1; }
+        }
+        else if (slot.pos === "CAM") {
+          if (r === "Shadow Striker") y = slot.y - 6;
+          else if (r === "Classic 10") { x = slot.x === 50 ? 50 : slot.x; y = slot.y - 5; }
+          else if (r === "Half-Winger") { x = isLeft ? 28 : isRight ? 72 : slot.x; y = slot.y - 1; }
+          else y = slot.y + 2; // Playmaker screens CDMs
+        }
+        else if (slot.pos === "LM" || slot.pos === "RM") {
+          // Deeper than LW/RW: Wide Midfielder drops into flat bank of 4
+          if (r === "Wide Midfielder") { x = isLeft ? 15 : 85; y = Math.max(slot.y, 44); }
+          else if (r === "Winger") { x = isLeft ? 14 : 86; y = f === "Attack" ? slot.y - 4 : Math.max(slot.y, 40); }
+          else if (r === "Wide Playmaker") { x = isLeft ? 20 : 80; y = Math.max(slot.y, 38); }
+          else if (r === "Inside Forward") { x = isLeft ? 24 : 76; y = slot.y - 4; }
+        }
+        else if (slot.pos === "LW" || slot.pos === "RW") {
+          // Stay higher in the front line without the ball
+          if (r === "Winger") { x = isLeft ? 13 : 87; y = f === "Attack" ? slot.y - 2 : slot.y + 3; }
+          else if (r === "Inside Forward") { x = isLeft ? 26 : 74; y = f === "Attack" ? slot.y - 2 : slot.y; }
+          else if (r === "Wide Playmaker") { x = isLeft ? 23 : 77; y = slot.y + 2; }
+        }
+        else if (slot.pos === "ST") {
+          if (r === "False 9") y = Math.min(34, slot.y + 7); // Presses CDMs
+          else if (r === "Poacher") y = slot.y - 2;
+          else y = slot.y;
+        }
+
+        const factor = y >= 65 ? 1.0 : y >= 45 ? 0.65 : 0.25;
         return {
-          x: slot.x,
-          y: Math.max(12, Math.min(78, Math.round(slot.y - shift * factor)))
+          x: Math.max(9, Math.min(91, Math.round(x))),
+          y: Math.max(11, Math.min(80, Math.round(y + focusMod - shift * factor)))
         };
       });
     }
@@ -7420,34 +7502,127 @@ main {
     let energyRecoverySetting = "Constant Pace"; // "Constant Pace" | "High Stamina" | "Always Full"
     let devPosFilter = "FIRST";
 
+    // POSITION-KEYED DEV PLANS (1:1 match with FC27_ROLES — never leaks CB roles to LB/RB)
+    // Outfield stats: 0=PAC, 1=SHO, 2=PAS, 3=DRI, 4=DEF, 5=PHY
+    // GK stats:       0=DIV, 1=HAN, 2=KIC, 3=REF, 4=SPD, 5=POS
     const DEV_PLANS = {
       GK: [
-        { name: "Balanced", targets: [0, 1, 2, 3, 4, 5], labels: ["DIV", "HAN", "KIC", "REF", "SPD", "POS"], desc: "All-round goalkeeper growth across distribution, reflexes, and positioning." },
-        { name: "Sweeper Keeper (Build-Up)", targets: [2, 4, 3], labels: ["KIC", "SPD", "REF"], desc: "Improves long passing, rushing speed, and 1v1 reactions for high-line possession." },
-        { name: "Shot Stopper (Reflexes)", targets: [3, 0, 5], labels: ["REF", "DIV", "POS"], desc: "Maximizes close-range reflexes, diving reach, and penalty box positioning." },
-        { name: "Goalkeeper (Defend)", targets: [1, 5, 0], labels: ["HAN", "POS", "DIV"], desc: "Focuses on clean handling, cross claiming, and penalty area command." }
+        { name: "Balanced", targets: [0, 1, 2, 3, 4, 5], labels: ["DIV", "HAN", "KIC", "REF", "SPD", "POS"], desc: "Even growth across all 6 goalkeeper attributes." },
+        { name: "Goalkeeper", targets: [1, 5, 0], labels: ["HAN", "POS", "DIV"], desc: "Clean handling, box command, and safe shot-stopping." },
+        { name: "Sweeper Keeper", targets: [4, 2, 3], labels: ["SPD", "KIC", "REF"], desc: "Rushing speed, distribution range, and 1v1 reactions." },
+        { name: "Ball-Playing Keeper", targets: [2, 1, 5], labels: ["KIC", "HAN", "POS"], desc: "Calm build-up passing under press plus high positioning." }
       ],
-      DEF: [
-        { name: "Balanced", targets: [0, 1, 2, 3, 4, 5], labels: ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"], desc: "Balanced defensive, physical, and on-ball development." },
-        { name: "Ball-Playing Defender", targets: [2, 3, 4], labels: ["PAS", "DRI", "DEF"], desc: "Sharpens line-breaking passing, press resistance, and composure." },
-        { name: "Stopper (Physical)", targets: [4, 5, 0], labels: ["DEF", "PHY", "PAC"], desc: "Builds tackling, aerial strength, and recovery sprint speed." },
-        { name: "Falseback (Inverted)", targets: [2, 3, 4], labels: ["PAS", "DRI", "DEF"], desc: "Trains fullbacks to tuck into midfield pivots and dictate tempo." },
-        { name: "Attacking Wingback", targets: [0, 3, 2], labels: ["PAC", "DRI", "PAS"], desc: "Boosts overlapping pace, dribbling, and whipped crossing." }
+      CB: [
+        { name: "Balanced", targets: [0, 1, 2, 3, 4, 5], labels: ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"], desc: "All-round growth; slightly softer physical drop on veterans." },
+        { name: "Defender", targets: [4, 5, 0], labels: ["DEF", "PHY", "PAC"], desc: "Pure defending, aerial strength, and recovery speed." },
+        { name: "Stopper", targets: [4, 5, 2], labels: ["DEF", "PHY", "PAS"], desc: "Aggressive front-foot duels and sharp outlet passing." },
+        { name: "Ball-Playing Defender", targets: [2, 3, 4], labels: ["PAS", "DRI", "DEF"], desc: "Line-breaking passes, press resistance, and composure." },
+        { name: "Wide Back", targets: [0, 4, 2], labels: ["PAC", "DEF", "PAS"], desc: "Channel defending pace and wide progression." }
       ],
-      MID: [
-        { name: "Balanced", targets: [0, 1, 2, 3, 4, 5], labels: ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"], desc: "Complete midfield growth across passing, dribbling, and work rate." },
-        { name: "Deep-Lying Playmaker+", targets: [2, 3, 4], labels: ["PAS", "DRI", "DEF"], desc: "Enhances vision, long-range passing, and defensive interception positioning." },
-        { name: "Box-to-Box Engine", targets: [5, 2, 1], labels: ["PHY", "PAS", "SHO"], desc: "Develops stamina, late box arrivals, and progressive passing." },
-        { name: "Holding Midfielder", targets: [4, 5, 2], labels: ["DEF", "PHY", "PAS"], desc: "Focuses on ball-winning, screening the back four, and quick distribution." },
-        { name: "Half-Winger / Shadow Striker", targets: [1, 3, 0], labels: ["SHO", "DRI", "PAC"], desc: "Sharpens half-space dribbling, finishing, and attacking runs." }
+      LB: [
+        { name: "Balanced", targets: [0, 1, 2, 3, 4, 5], labels: ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"], desc: "Even LB growth; softer physical decay on aging players." },
+        { name: "Fullback", targets: [4, 2, 5], labels: ["DEF", "PAS", "PHY"], desc: "Defend-first wide tackling, positioning, and stamina." },
+        { name: "Wingback", targets: [0, 3, 2], labels: ["PAC", "DRI", "PAS"], desc: "High touchline sprint speed, carrying, and crossing." },
+        { name: "Falseback", targets: [2, 3, 4], labels: ["PAS", "DRI", "DEF"], desc: "Inverted pivot passing, composure, and central screening." },
+        { name: "Attacking Wingback", targets: [0, 3, 1], labels: ["PAC", "DRI", "SHO"], desc: "Aggressive overlaps, dribbling, and back-post threat." },
+        { name: "Inverted Wingback", targets: [2, 3, 0], labels: ["PAS", "DRI", "PAC"], desc: "Half-space progression and recovery pace." }
       ],
-      FWD: [
-        { name: "Balanced", targets: [0, 1, 2, 3, 4, 5], labels: ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"], desc: "All-round attacking development across movement, shooting, and link-up." },
-        { name: "Advanced Forward+", targets: [1, 0, 3], labels: ["SHO", "PAC", "DRI"], desc: "Hones clinical finishing, sprint burst behind the line, and ball control." },
-        { name: "Poacher (Finishing)", targets: [1, 0, 5], labels: ["SHO", "PAC", "PHY"], desc: "Maximizes penalty-box instinct, shot power, and physical hold-up." },
-        { name: "Inside Forward", targets: [3, 1, 0], labels: ["DRI", "SHO", "PAC"], desc: "Develops cutting inside off the flank onto the stronger foot." },
-        { name: "Wide Playmaker", targets: [2, 3, 0], labels: ["PAS", "DRI", "PAC"], desc: "Builds creative final-third passing and close control in tight pockets." }
+      RB: [
+        { name: "Balanced", targets: [0, 1, 2, 3, 4, 5], labels: ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"], desc: "Even RB growth; softer physical decay on aging players." },
+        { name: "Fullback", targets: [4, 2, 5], labels: ["DEF", "PAS", "PHY"], desc: "Defend-first wide tackling, positioning, and stamina." },
+        { name: "Wingback", targets: [0, 3, 2], labels: ["PAC", "DRI", "PAS"], desc: "High touchline sprint speed, carrying, and crossing." },
+        { name: "Falseback", targets: [2, 3, 4], labels: ["PAS", "DRI", "DEF"], desc: "Inverted pivot passing, composure, and central screening." },
+        { name: "Attacking Wingback", targets: [0, 3, 1], labels: ["PAC", "DRI", "SHO"], desc: "Aggressive overlaps, dribbling, and back-post threat." },
+        { name: "Inverted Wingback", targets: [2, 3, 0], labels: ["PAS", "DRI", "PAC"], desc: "Half-space progression and recovery pace." }
+      ],
+      CDM: [
+        { name: "Balanced", targets: [0, 1, 2, 3, 4, 5], labels: ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"], desc: "Balanced midfield growth across all 6 stats." },
+        { name: "Holding", targets: [4, 5, 2], labels: ["DEF", "PHY", "PAS"], desc: "Lane screening, ball-winning, and safe distribution." },
+        { name: "Deep-Lying Playmaker", targets: [2, 3, 4], labels: ["PAS", "DRI", "DEF"], desc: "Tempo control, press resistance, and interceptions." },
+        { name: "Centre-Half", targets: [4, 5, 2], labels: ["DEF", "PHY", "PAS"], desc: "Drops between CBs in build-up; strong tackling & passing." },
+        { name: "Wide Half", targets: [4, 0, 2], labels: ["DEF", "PAC", "PAS"], desc: "Wide channel cover and progressive switches." },
+        { name: "Box Crasher", targets: [1, 5, 2], labels: ["SHO", "PHY", "PAS"], desc: "Late box runs, physical duels, and link passing." }
+      ],
+      CM: [
+        { name: "Balanced", targets: [0, 1, 2, 3, 4, 5], labels: ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"], desc: "Complete CM growth across all 6 attributes." },
+        { name: "Box-to-Box", targets: [5, 2, 1], labels: ["PHY", "PAS", "SHO"], desc: "Engine work rate, progressive passes, and late shots." },
+        { name: "Holding", targets: [4, 5, 2], labels: ["DEF", "PHY", "PAS"], desc: "Central ball-winning and disciplined recycling." },
+        { name: "Deep-Lying Playmaker", targets: [2, 3, 4], labels: ["PAS", "DRI", "DEF"], desc: "Deep vision, tight dribbling, and lane positioning." },
+        { name: "Playmaker", targets: [2, 3, 1], labels: ["PAS", "DRI", "SHO"], desc: "Creative pocket play and final-third passing." },
+        { name: "Half-Winger", targets: [3, 2, 0], labels: ["DRI", "PAS", "PAC"], desc: "Half-space carries, wide combinations, and acceleration." }
+      ],
+      CAM: [
+        { name: "Balanced", targets: [0, 1, 2, 3, 4, 5], labels: ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"], desc: "Balanced attacking midfielder growth." },
+        { name: "Playmaker", targets: [2, 3, 1], labels: ["PAS", "DRI", "SHO"], desc: "Line-splitting passes and tight control between lines." },
+        { name: "Half-Winger", targets: [3, 2, 0], labels: ["DRI", "PAS", "PAC"], desc: "Drifts into wide half-spaces to isolate defenders." },
+        { name: "Shadow Striker", targets: [1, 0, 3], labels: ["SHO", "PAC", "DRI"], desc: "Sharp late runs into the box and clinical finishing." },
+        { name: "Classic 10", targets: [2, 3, 1], labels: ["PAS", "DRI", "SHO"], desc: "Central vision, first touch, and long-shot craft." }
+      ],
+      LM: [
+        { name: "Balanced", targets: [0, 1, 2, 3, 4, 5], labels: ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"], desc: "Even wide midfielder development." },
+        { name: "Winger", targets: [0, 3, 2], labels: ["PAC", "DRI", "PAS"], desc: "Touchline bursts, take-ons, and crossing delivery." },
+        { name: "Wide Playmaker", targets: [2, 3, 0], labels: ["PAS", "DRI", "PAC"], desc: "Tucks inside to link play and unlock channels." },
+        { name: "Wide Midfielder", targets: [2, 4, 5], labels: ["PAS", "DEF", "PHY"], desc: "Disciplined tracking back, crossing, and work rate." },
+        { name: "Inside Forward", targets: [1, 3, 0], labels: ["SHO", "DRI", "PAC"], desc: "Cuts inside off the left flank into shooting zones." }
+      ],
+      RM: [
+        { name: "Balanced", targets: [0, 1, 2, 3, 4, 5], labels: ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"], desc: "Even wide midfielder development." },
+        { name: "Winger", targets: [0, 3, 2], labels: ["PAC", "DRI", "PAS"], desc: "Touchline bursts, take-ons, and crossing delivery." },
+        { name: "Wide Playmaker", targets: [2, 3, 0], labels: ["PAS", "DRI", "PAC"], desc: "Tucks inside to link play and unlock channels." },
+        { name: "Wide Midfielder", targets: [2, 4, 5], labels: ["PAS", "DEF", "PHY"], desc: "Disciplined tracking back, crossing, and work rate." },
+        { name: "Inside Forward", targets: [1, 3, 0], labels: ["SHO", "DRI", "PAC"], desc: "Cuts inside off the right flank into shooting zones." }
+      ],
+      LW: [
+        { name: "Balanced", targets: [0, 1, 2, 3, 4, 5], labels: ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"], desc: "All-round winger development." },
+        { name: "Winger", targets: [0, 3, 2], labels: ["PAC", "DRI", "PAS"], desc: "Explosive wide dribbling and end-line delivery." },
+        { name: "Wide Playmaker", targets: [2, 3, 0], labels: ["PAS", "DRI", "PAC"], desc: "Inside creative link-up and final-ball vision." },
+        { name: "Inside Forward", targets: [1, 3, 0], labels: ["SHO", "DRI", "PAC"], desc: "Cutting into the box for high-value shots." }
+      ],
+      RW: [
+        { name: "Balanced", targets: [0, 1, 2, 3, 4, 5], labels: ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"], desc: "All-round winger development." },
+        { name: "Winger", targets: [0, 3, 2], labels: ["PAC", "DRI", "PAS"], desc: "Explosive wide dribbling and end-line delivery." },
+        { name: "Wide Playmaker", targets: [2, 3, 0], labels: ["PAS", "DRI", "PAC"], desc: "Inside creative link-up and final-ball vision." },
+        { name: "Inside Forward", targets: [1, 3, 0], labels: ["SHO", "DRI", "PAC"], desc: "Cutting into the box for high-value shots." }
+      ],
+      ST: [
+        { name: "Balanced", targets: [0, 1, 2, 3, 4, 5], labels: ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"], desc: "Complete striker growth across all 6 attributes." },
+        { name: "Advanced Forward", targets: [1, 0, 3], labels: ["SHO", "PAC", "DRI"], desc: "Channel runs, clinical finishing, and close control." },
+        { name: "Target Forward", targets: [5, 1, 2], labels: ["PHY", "SHO", "PAS"], desc: "Pinning CBs, aerial hold-up, and lay-off passing." },
+        { name: "False 9", targets: [2, 3, 1], labels: ["PAS", "DRI", "SHO"], desc: "Drops into CAM zone to create and link runners." },
+        { name: "Poacher", targets: [1, 0, 5], labels: ["SHO", "PAC", "PHY"], desc: "Box movement, shot instinct, and physical edge." }
       ]
+    };
+
+    const OUTFIELD_POSITIONS = ["CB", "LB", "RB", "CDM", "CM", "CAM", "LM", "RM", "LW", "RW", "ST"];
+
+    // Position OVR weights (each row sums to 1.00 across the 6 player.stats indices)
+    const POS_STAT_WEIGHTS = {
+      GK:  [0.24, 0.21, 0.09, 0.24, 0.04, 0.18],
+      CB:  [0.10, 0.02, 0.10, 0.08, 0.44, 0.26],
+      LB:  [0.18, 0.03, 0.16, 0.14, 0.30, 0.19],
+      RB:  [0.18, 0.03, 0.16, 0.14, 0.30, 0.19],
+      CDM: [0.08, 0.05, 0.24, 0.13, 0.30, 0.20],
+      CM:  [0.10, 0.12, 0.28, 0.22, 0.16, 0.12],
+      CAM: [0.12, 0.20, 0.28, 0.30, 0.04, 0.06],
+      LM:  [0.24, 0.14, 0.20, 0.26, 0.08, 0.08],
+      RM:  [0.24, 0.14, 0.20, 0.26, 0.08, 0.08],
+      LW:  [0.26, 0.22, 0.16, 0.28, 0.03, 0.05],
+      RW:  [0.26, 0.22, 0.16, 0.28, 0.03, 0.05],
+      ST:  [0.20, 0.36, 0.08, 0.18, 0.02, 0.16]
+    };
+
+    const POS_ADJACENCY = {
+      CB: ["CDM", "LB", "RB"],
+      LB: ["LM", "RB", "CB", "CDM", "LW"],
+      RB: ["RM", "LB", "CB", "CDM", "RW"],
+      CDM: ["CM", "CB", "CAM"],
+      CM: ["CDM", "CAM", "LM", "RM"],
+      CAM: ["CM", "ST", "LW", "RW", "LM", "RM"],
+      LM: ["LW", "LB", "RM", "CM", "CAM"],
+      RM: ["RW", "RB", "LM", "CM", "CAM"],
+      LW: ["LM", "RW", "ST", "CAM"],
+      RW: ["RM", "LW", "ST", "CAM"],
+      ST: ["LW", "RW", "CAM"]
     };
 
     const ENERGY_RECOVERY_MODES = [
@@ -7471,12 +7646,63 @@ main {
       }
     ];
 
+    function posToGroup(pos) {
+      if (pos === "GK") return "GK";
+      if (["CB", "LB", "RB"].includes(pos)) return "DEF";
+      if (["CDM", "CM", "CAM", "LM", "RM"].includes(pos)) return "MID";
+      return "FWD";
+    }
+
+    function getPlansForPlayer(p) {
+      return DEV_PLANS[p.pos] || DEV_PLANS.CM;
+    }
+
     function findActiveDevPlan(p) {
-      const plans = DEV_PLANS[p.group] || DEV_PLANS.MID;
+      const plans = getPlansForPlayer(p);
       if (!p.devPlan) return plans[0];
+      const clean = p.devPlan.replace(/\+$/, "").split(" (")[0].trim();
       return plans.find(pl => pl.name === p.devPlan)
-        || plans.find(pl => p.devPlan.startsWith(pl.name.split(" (")[0]))
+        || plans.find(pl => pl.name === clean)
         || plans[0];
+    }
+
+    function estimatePosFitOvr(p, targetPos) {
+      const w = POS_STAT_WEIGHTS[targetPos] || POS_STAT_WEIGHTS.CM;
+      return w.reduce((sum, wt, i) => sum + (p.stats?.[i] ?? 70) * wt, 0);
+    }
+
+    function estimatePosChangeWeeks(p, targetPos) {
+      if (!p || !targetPos || p.pos === "GK" || targetPos === "GK" || p.pos === targetPos) return null;
+      const curFit = estimatePosFitOvr(p, p.pos);
+      const tgtFit = estimatePosFitOvr(p, targetPos);
+      const gap = Math.max(0, curFit - tgtFit);
+      const isAlt = (p.altPos || []).includes(targetPos);
+      const isAdj = (POS_ADJACENCY[p.pos] || []).includes(targetPos);
+
+      let baseWeeks = isAlt ? 2.5 : isAdj ? (4 + gap * 1.1) : (14 + gap * 2.6);
+      const ageMult = p.age <= 21 ? 0.78 : p.age <= 25 ? 0.95 : p.age <= 28 ? 1.15 : p.age <= 30 ? 1.45 : 1.9;
+      const formMult = { "Poor": 1.25, "Bad": 1.12, "Okay": 1.0, "Good": 0.9, "Excellent": 0.82 }[p.form] || 1.0;
+      const coachMult = typeof getCoachGrowthMultiplier === "function" ? Math.max(0.65, 1 / Math.sqrt(getCoachGrowthMultiplier(p))) : 1.0;
+      return Math.max(2, Math.min(120, Math.round(baseWeeks * ageMult * formMult * coachMult)));
+    }
+
+    function getAvailablePosTargets(p) {
+      if (!p || p.pos === "GK") return [];
+      return OUTFIELD_POSITIONS
+        .filter(pos => pos !== p.pos)
+        .map(pos => ({
+          pos,
+          weeks: estimatePosChangeWeeks(p, pos),
+          isAlt: (p.altPos || []).includes(pos)
+        }))
+        .sort((a, b) => a.weeks - b.weeks);
+    }
+
+    function calcDailyPosChangeGain(p) {
+      if (!p || !p.posChangeTarget) return 0;
+      const wks = estimatePosChangeWeeks(p, p.posChangeTarget);
+      if (!wks) return 0;
+      return Number((100 / (wks * 7)).toFixed(3));
     }
 
     function calcDailyRecovery(p) {
@@ -7506,12 +7732,20 @@ main {
         if (typeof p.fitnessNum !== "number") {
           p.fitnessNum = fitNumMap[p.matchFit] ?? 85;
         }
+        if (!Array.isArray(p.statProgress) || p.statProgress.length !== 6) {
+          p.statProgress = [0, 0, 0, 0, 0, 0];
+        }
+        if (typeof p.posChangeTarget === "undefined") p.posChangeTarget = null;
+        if (typeof p.posChangeProgress !== "number") p.posChangeProgress = 0;
+        // Keep devPlan valid for p.pos if loading an old save
+        p.devPlan = findActiveDevPlan(p).name;
       });
     }
 
     function calcDailyDevGain(p) {
       if (typeof computeRealisticDevMetrics === "function") {
-        const dm = computeRealisticDevMetrics(p, p.devPlan || "Balanced");
+        const dm = computeRealisticDevMetrics(p, findActiveDevPlan(p).name);
+        if (dm.isDeclining) return 0;
         return Number(((dm.weeklyXp / dm.xpPerOvr) * 100 / 7).toFixed(2));
       }
       return 0.5;
@@ -7519,7 +7753,7 @@ main {
 
     function formatEtaWeeks(p) {
       const dm = typeof computeRealisticDevMetrics === "function"
-        ? computeRealisticDevMetrics(p, p.devPlan || "Balanced")
+        ? computeRealisticDevMetrics(p, findActiveDevPlan(p).name)
         : null;
       if (dm?.isDeclining) return "Veteran Phase";
       if (dm && dm.weeksToNext === null) return "Peak Reached";
@@ -7576,10 +7810,93 @@ main {
       }
     }
 
+    function applyPlayerDevAndPosTick(p, daysEquiv, levelUps, declines, posDone) {
+      const activePlan = findActiveDevPlan(p);
+      const isBalanced = activePlan.name === "Balanced" || activePlan.targets.length >= 6;
+      const dm = computeRealisticDevMetrics(p, activePlan.name);
+
+      // 1) Stat & OVR progression OR aging decline
+      if (dm.isDeclining) {
+        const yrFrac = daysEquiv / 365;
+        const physIdx = p.group === "GK" ? [4] : [0, 5];
+        for (let i = 0; i < 6; i++) {
+          const isPhys = physIdx.includes(i);
+          const baseDecay = isPhys ? dm.physDecayPerYr : dm.techDecayPerYr;
+          const share = isBalanced
+            ? (1 / 6)
+            : (activePlan.targets.includes(i) ? 0.82 / activePlan.targets.length : 0.18 / Math.max(1, 6 - activePlan.targets.length));
+          const netDelta = (baseDecay + dm.counterPoolPerYr * share) * yrFrac;
+          p.statProgress[i] = (p.statProgress[i] || 0) + netDelta;
+
+          while (p.statProgress[i] >= 1) {
+            p.statProgress[i] -= 1;
+            p.stats[i] = Math.min(99, p.stats[i] + 1);
+          }
+          while (p.statProgress[i] <= -1) {
+            p.statProgress[i] += 1;
+            p.stats[i] = Math.max(30, p.stats[i] - 1);
+          }
+        }
+        const fitOvr = Math.round(estimatePosFitOvr(p, p.pos));
+        if (fitOvr < p.ovr && p.ovr > 50) {
+          p.ovr -= 1;
+          declines.push(`${p.name} (-1 OVR → ${p.ovr})`);
+        }
+      } else {
+        const dailyGain = Number(((dm.weeklyXp / dm.xpPerOvr) * 100 / 7).toFixed(2));
+        const xpGain = dailyGain * daysEquiv;
+        p.devXp = (p.devXp || 0) + xpGain;
+
+        // Track fractional growth across all 6 stats (82/18 split on Specific vs 1/6 each on Balanced)
+        const totalStatPts = (xpGain / 100) * 6;
+        for (let i = 0; i < 6; i++) {
+          const share = isBalanced
+            ? (1 / 6)
+            : (activePlan.targets.includes(i) ? 0.82 / activePlan.targets.length : 0.18 / Math.max(1, 6 - activePlan.targets.length));
+          p.statProgress[i] = (p.statProgress[i] || 0) + totalStatPts * share;
+          while (p.statProgress[i] >= 1) {
+            p.statProgress[i] -= 1;
+            p.stats[i] = Math.min(99, p.stats[i] + 1);
+          }
+        }
+
+        while (p.devXp >= 100) {
+          p.devXp -= 100;
+          if (p.ovr < p.pot || (p.age <= 26 && p.ovr < 96)) {
+            p.ovr += 1;
+            levelUps.push(`${p.name} (+1 OVR → ${p.ovr})`);
+          } else {
+            p.devXp = 0;
+            break;
+          }
+        }
+      }
+
+      // 2) Position conversion progress
+      if (p.posChangeTarget && p.posChangeTarget !== p.pos && p.pos !== "GK") {
+        p.posChangeProgress = Math.min(100, (p.posChangeProgress || 0) + calcDailyPosChangeGain(p) * daysEquiv);
+        if (p.posChangeProgress >= 100) {
+          const oldPos = p.pos;
+          const newPos = p.posChangeTarget;
+          if (!Array.isArray(p.altPos)) p.altPos = [];
+          if (!p.altPos.includes(oldPos)) p.altPos.unshift(oldPos);
+          p.altPos = p.altPos.filter(ap => ap !== newPos);
+          p.pos = newPos;
+          p.group = posToGroup(newPos);
+          p.devPlan = "Balanced";
+          p.posChangeTarget = null;
+          p.posChangeProgress = 0;
+          posDone.push(`${p.name} (${oldPos} → ${newPos})`);
+        }
+      }
+    }
+
     function advanceOneDay() {
       ensurePlayerDevState();
       currentDate = addDaysIso(currentDate, 1);
       const levelUps = [];
+      const declines = [];
+      const posDone = [];
 
       players.forEach(p => {
         const recov = calcDailyRecovery(p);
@@ -7587,28 +7904,21 @@ main {
           ? 100
           : Math.min(100, Math.round(((p.fitnessNum ?? 85) + recov) * 10) / 10);
         syncFitnessLabel(p);
-
-        const gain = calcDailyDevGain(p);
-        p.devXp = (p.devXp || 0) + gain;
-        if (p.devXp >= 100) {
-          p.devXp -= 100;
-          if (p.ovr < p.pot || (p.age <= 26 && p.ovr < 96)) {
-            p.ovr += 1;
-            const activePlan = findActiveDevPlan(p);
-            activePlan.targets.slice(0, 2).forEach(statIdx => {
-              p.stats[statIdx] = Math.min(99, p.stats[statIdx] + 1);
-            });
-            levelUps.push(`${p.name} (+1 OVR → ${p.ovr})`);
-          }
-        }
+        applyPlayerDevAndPosTick(p, 1, levelUps, declines, posDone);
       });
 
       const dtLabel = formatShortDate(currentDate).full;
       const upcomingToday = getMatchOnDate(currentDate);
 
-      if (levelUps.length) {
+      if (posDone.length) {
+        pushHomeMessage("Coaching Staff", "Position Change", `Position Conversion Complete (${dtLabel}): ${posDone.join(", ")}. New role plans are now active.`);
+        showToast(`${dtLabel}: ${posDone[0]} complete!`);
+      } else if (levelUps.length) {
         pushHomeMessage("Coaching Staff", "Development", `Daily Development Update (${dtLabel}): ${levelUps.join(", ")} leveled up via their Development Plans!`);
         showToast(`${dtLabel}: ${levelUps[0]} leveled up!`);
+      } else if (declines.length) {
+        pushHomeMessage("Coaching Staff", "Fitness & Age", `Veteran Update (${dtLabel}): ${declines.join(", ")} entered natural physical decline.`);
+        showToast(`${dtLabel}: ${declines[0]} aged down.`);
       } else if (upcomingToday) {
         const opp = upcomingToday.home === "Manchester City" ? upcomingToday.away : upcomingToday.home;
         showToast(`${dtLabel} — Matchday vs ${opp} (${upcomingToday.comp})!`);
@@ -7648,6 +7958,7 @@ main {
       const won = cityGoals > oppGoals;
       const drew = cityGoals === oppGoals;
 
+      const mLevelUps = [], mDeclines = [], mPosDone = [];
       players.forEach(p => {
         if (starterIds.has(p.id)) {
           const drain = calcMatchFatigue(p);
@@ -7657,10 +7968,12 @@ main {
           syncFitnessLabel(p);
           if (won && p.form !== "Excellent") p.form = shiftLadder(FORM_LADDER, p.form, 1);
           if (!won && !drew && p.form !== "Poor") p.form = shiftLadder(FORM_LADDER, p.form, -1);
-          const matchGain = Number((calcDailyDevGain(p) * (won ? 3.5 : drew ? 2.5 : 1.8)).toFixed(2));
-          p.devXp = Math.min(100, Number(((p.devXp || 0) + matchGain).toFixed(2)));
+          const matchDaysEquiv = won ? 3.5 : drew ? 2.5 : 1.8;
+          applyPlayerDevAndPosTick(p, matchDaysEquiv, mLevelUps, mDeclines, mPosDone);
         }
       });
+      if (mPosDone.length) pushHomeMessage("Coaching Staff", "Position Change", `Matchday Conversion Complete: ${mPosDone.join(", ")}.`);
+      if (mLevelUps.length) pushHomeMessage("Coaching Staff", "Development", `Matchday Level-Up: ${mLevelUps.join(", ")}.`);
 
       // Update Premier League table if PL match
       if (match.code === "PL") {
@@ -7734,8 +8047,25 @@ main {
     function selectDevPlan(playerId, planName) {
       const p = players.find(pl => pl.id === playerId);
       if (!p) return;
-      p.devPlan = planName;
-      showToast(`${p.name}: Development Plan set to ${planName}.`);
+      const allowed = getPlansForPlayer(p).map(pl => pl.name);
+      p.devPlan = allowed.includes(planName) ? planName : "Balanced";
+      showToast(`${p.name}: Development Plan set to ${p.devPlan}.`);
+      renderDevelopmentHub();
+      renderInspector();
+      saveCareerLocal(true);
+    }
+
+    function selectPosChange(playerId, targetPos) {
+      const p = players.find(pl => pl.id === playerId);
+      if (!p || p.pos === "GK") return;
+      const nextPos = targetPos && targetPos !== p.pos && targetPos !== "GK" ? targetPos : null;
+      if (nextPos !== (p.posChangeTarget || null)) {
+        p.posChangeTarget = nextPos;
+        p.posChangeProgress = 0;
+      }
+      showToast(nextPos
+        ? `${p.name}: Position conversion started (${p.pos} → ${nextPos}, ~${estimatePosChangeWeeks(p, nextPos)} wks).`
+        : `${p.name}: Position conversion cancelled.`);
       renderDevelopmentHub();
       renderInspector();
       saveCareerLocal(true);
@@ -7769,17 +8099,23 @@ main {
       }
 
       const sel = players.find(p => p.id === devSelectedPlayerId) || players[0];
-      const groupPlans = DEV_PLANS[sel.group] || DEV_PLANS.MID;
+      const posPlans = getPlansForPlayer(sel);
       const statLabels = sel.group === "GK" ? ["DIV", "HAN", "KIC", "REF", "SPD", "POS"] : ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"];
       const activePlanObj = findActiveDevPlan(sel);
       const dailyGain = calcDailyDevGain(sel);
       const dailyRecov = calcDailyRecovery(sel);
       const fitPct = Math.round(sel.fitnessNum ?? 85);
+      const activeDm = computeRealisticDevMetrics(sel, activePlanObj.name);
+      const balDm = computeRealisticDevMetrics(sel, "Balanced");
+      const posTargets = getAvailablePosTargets(sel);
+      const convPct = Math.min(100, Math.round(sel.posChangeProgress || 0));
+      const convWks = sel.posChangeTarget ? estimatePosChangeWeeks(sel, sel.posChangeTarget) : null;
 
       const listHtml = filtered.map(p => {
         const xp = Math.min(100, Math.round(p.devXp || 0));
         const pFit = Math.round(p.fitnessNum ?? 85);
         const fitColor = pFit >= 82 ? "var(--fc-volt)" : pFit >= 68 ? "var(--city-sky-bright)" : "var(--danger)";
+        const convTag = p.posChangeTarget ? ` &bull; &rarr;${p.posChangeTarget} (${Math.round(p.posChangeProgress || 0)}%)` : "";
         return `
           <div class="dev-player-row ${p.id === sel.id ? "active" : ""}" onclick="devSelectedPlayerId='${p.id}'; renderDevelopmentHub();">
             <span class="pos-tag ${posClass(p.group)}">${p.pos}</span>
@@ -7789,7 +8125,7 @@ main {
                 <span style="font-size:0.68rem; color:var(--text-muted);">Age ${p.age}</span>
               </div>
               <div style="font-size:0.68rem; color:var(--city-sky-bright); font-weight:700; margin-top:2px;">
-                ${p.devPlan} &bull; <span style="color:${fitColor}">${p.matchFit} (${pFit}%)</span>
+                ${p.devPlan}${convTag} &bull; <span style="color:${fitColor}">${p.matchFit} (${pFit}%)</span>
               </div>
               <div class="dev-xp-bar"><div class="dev-xp-fill" style="width:${xp}%;"></div></div>
             </div>
@@ -7802,11 +8138,31 @@ main {
         `;
       }).join("");
 
+      const compareNote = activeDm.isDeclining
+        ? `<strong>Veteran Tradeoff (${activePlanObj.name} vs Balanced):</strong> Focus tech/mental <strong>${activeDm.focusDeltaYr >= 0 ? "+" : ""}${activeDm.focusDeltaYr}/yr</strong> vs Balanced <strong>${balDm.focusDeltaYr >= 0 ? "+" : ""}${balDm.focusDeltaYr}/yr</strong> &bull; Physicals <strong>${activeDm.physDeltaYr}/yr</strong> vs Balanced <strong>${balDm.physDeltaYr}/yr</strong>. Specific protects role tech/mental stats; Balanced softens physical drop slightly better.`
+        : `<strong>Growth Check (${activePlanObj.name} vs Balanced):</strong> <strong>+${dailyGain}% XP/day</strong> (OVR efficiency <strong>${activeDm.ovrEfficiency.toFixed(2)}&times;</strong>) vs Balanced <strong>${balDm.weeklyXp} XP/wk</strong> (1.00&times; even across all 6 stats). 82% of XP goes into the 3 highlighted stats on Specific plans.`;
+
+      const posConvHtml = sel.pos === "GK"
+        ? `<div class="modal-note" style="margin-top:4px;"><strong>Position Conversion:</strong> Goalkeepers cannot train into outfield positions.</div>`
+        : `
+          <div class="dev-plan-card" style="cursor:default; margin-top:4px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <strong style="font-size:0.84rem;">Position Conversion (${sel.pos}${(sel.altPos || []).length ? ` &bull; Alt: ${sel.altPos.join(", ")}` : ""})</strong>
+              <select class="fc-select" style="width:auto; min-height:32px; font-size:0.74rem;" onchange="selectPosChange('${sel.id}', this.value)">
+                <option value="">None (Stay ${sel.pos})</option>
+                ${posTargets.map(t => `<option value="${t.pos}" ${sel.posChangeTarget === t.pos ? "selected" : ""}>${t.pos} (~${t.weeks} wks${t.isAlt ? " · Alt" : ""})</option>`).join("")}
+              </select>
+            </div>
+            ${sel.posChangeTarget
+              ? `<div style="font-size:0.72rem; color:var(--city-sky-bright); margin-top:6px;">Training <strong>${sel.pos} &rarr; ${sel.posChangeTarget}</strong>: ${convPct}% complete (~${Math.max(1, Math.round(convWks * (1 - convPct / 100)))} wks left). Switching resets Role Plan to ${sel.posChangeTarget} roles.</div>
+                 <div class="dev-xp-bar" style="margin-top:6px;"><div class="dev-xp-fill" style="width:${convPct}%;"></div></div>`
+              : `<p style="font-size:0.72rem; color:var(--text-secondary); margin-top:4px;">Pick a target position to convert over time based on stat overlap, age, form, and coach stars.</p>`}
+          </div>
+        `;
+
       const rightContent = devSubView === "plans"
         ? `
-          <div class="modal-note">
-            <strong>Day-by-Day Growth:</strong> ${sel.name} gains <strong>+${dailyGain}% XP per calendar day</strong> (${Math.round(sel.devXp || 0)}% / 100% toward <strong>${Math.min(99, sel.ovr + 1)} OVR</strong>). Training plans are automatic in FC 27.
-          </div>
+          <div class="modal-note">${compareNote}</div>
           <div class="shield-stats-grid" style="margin-top:0;">
             ${sel.stats.map((val, idx) => {
               const isTarget = activePlanObj.targets.includes(idx);
@@ -7818,8 +8174,9 @@ main {
               `;
             }).join("")}
           </div>
+          ${posConvHtml}
           <div style="display:flex; flex-direction:column; gap:8px;">
-            ${groupPlans.map(pl => {
+            ${posPlans.map(pl => {
               const isCur = activePlanObj.name === pl.name;
               const tags = pl.labels.map(l => `<span class="dev-target-tag">+${l}</span>`).join(" ");
               return `
@@ -8170,7 +8527,7 @@ main {
       const profile = getPlayerGrowthProfile(p);
       const coachMult = getCoachGrowthMultiplier(p);
 
-      // Base weekly XP required per +1 OVR scales sharply above 84 & 90 OVR (FC 27 realism)
+      // Base weekly XP required per +1 OVR scales sharply above 84 & 90 OVR
       const xpPerOvr =
         p.ovr >= 91 ? 2600 :
         p.ovr >= 88 ? 2050 :
@@ -8184,43 +8541,64 @@ main {
       else if (p.age <= 22) ageMult = 1.08 * profile.early;
       else if (p.age <= profile.peakEnd) ageMult = 0.78 * profile.mid;
       else if (p.age <= profile.peakEnd + 2) ageMult = 0.35 * profile.late;
-      else ageMult = 0.08; // Plateau / veteran decline window
+      else ageMult = 0.08;
 
-      // Form multiplier (Good/Excellent form adds up to +25% speed in FC 26/27)
       const formMap = { "Poor": 0.70, "Bad": 0.85, "Okay": 0.95, "Good": 1.15, "Excellent": 1.25 };
       const formMult = formMap[p.form] || 1.0;
-
-      // Morale & Match Fitness readiness
       const moraleMap = { "Very Unhappy": 0.72, "Unhappy": 0.85, "Content": 1.0, "Happy": 1.08, "Very Happy": 1.14 };
       const moraleMult = moraleMap[p.morale] || 1.0;
       const fitMap = { "Unfit": 0.65, "Low": 0.82, "Match Ready": 1.0, "Sharp": 1.10, "Peak": 1.14 };
       const fitMult = fitMap[p.matchFit] || 1.0;
 
-      // Focused plans trade breadth for ~15% faster OVR progress on key role stats
-      const focusMult = focus && focus !== "Balanced" ? 1.15 : 1.0;
+      // Real position-weighted efficiency (82% into 3 role targets + 18% into 3 others vs 1/6 each on Balanced)
+      const plans = getPlansForPlayer(p);
+      const planObj = plans.find(pl => pl.name === focus) || plans[0];
+      const isBalanced = planObj.name === "Balanced" || planObj.targets.length >= 6;
+      const weights = POS_STAT_WEIGHTS[p.pos] || POS_STAT_WEIGHTS.CM;
+      const coreWeight = isBalanced ? 1.0 : planObj.targets.reduce((s, i) => s + (weights[i] || 0), 0);
+      const rawEff = isBalanced
+        ? 1.0
+        : (((0.82 / planObj.targets.length) * coreWeight) + ((0.18 / Math.max(1, 6 - planObj.targets.length)) * (1 - coreWeight))) * 6;
+      const ovrEfficiency = Math.max(0.90, Math.min(1.45, +rawEff.toFixed(2)));
       const gapMult = gap <= 0 ? 0.12 : gap <= 2 ? 0.52 : gap <= 5 ? 0.88 : 1.12;
 
       const baseWeeklyXp = p.loanClub ? 48 : 56;
-      const weeklyXp = Math.max(4, Math.round(baseWeeklyXp * ageMult * coachMult * formMult * moraleMult * fitMult * focusMult * gapMult));
+      const weeklyXp = Math.max(4, Math.round(baseWeeklyXp * ageMult * coachMult * formMult * moraleMult * fitMult * ovrEfficiency * gapMult));
       const weeksToNext = gap <= 0 && p.age > profile.peakEnd ? null : Math.max(4, Math.round(xpPerOvr / weeklyXp));
 
-      // Decline phase check for veterans (GK ages slower than outfielders)
+      // Veteran decline math (Specific preserves focus tech/mental stats; Balanced softens physical decay)
       const declineStart = p.group === "GK" ? 34 : (p.group === "DEF" ? 32 : 30);
       const isDeclining = p.age >= declineStart && gap === 0;
+      const physDecayPerYr = p.age >= declineStart + 4 ? -5.2 : p.age >= declineStart + 2 ? -4.2 : -2.8;
+      const techDecayPerYr = p.age >= declineStart + 4 ? -3.2 : p.age >= declineStart + 2 ? -2.5 : -2.0;
+      const counterPoolPerYr = Math.min(16, Math.max(6, +(8.5 * coachMult * formMult).toFixed(1)));
+
+      const focusShare = isBalanced ? (1 / 6) : (0.82 / planObj.targets.length);
+      const nonFocusShare = isBalanced ? (1 / 6) : (0.18 / Math.max(1, 6 - planObj.targets.length));
+      const physIdx = p.group === "GK" ? [4] : [0, 5];
+      const physIsTargeted = !isBalanced && planObj.targets.some(i => physIdx.includes(i));
+      const focusDeltaYr = +(techDecayPerYr + counterPoolPerYr * focusShare).toFixed(1);
+      const physDeltaYr = +(physDecayPerYr + counterPoolPerYr * (physIsTargeted ? focusShare : nonFocusShare)).toFixed(1);
 
       return {
         profile: profile.name,
         coachMult,
         formMult,
+        ovrEfficiency,
         weeklyXp,
         xpPerOvr,
         weeksToNext,
         isDeclining,
+        physDecayPerYr,
+        techDecayPerYr,
+        counterPoolPerYr,
+        focusDeltaYr,
+        physDeltaYr,
         summary: isDeclining
-          ? `${profile.name} — Veteran management phase (slow decline risk from age ${declineStart})`
+          ? `${profile.name} — Veteran (${focusDeltaYr >= 0 ? "+" : ""}${focusDeltaYr}/yr focus · ${physDeltaYr}/yr phys)`
           : weeksToNext === null
-            ? `${profile.name} — Peak ceiling reached (Dynamic Potential needed to rise further)`
-            : `~${weeksToNext} wks to +1 OVR (${weeklyXp} XP/wk · ${coachMult.toFixed(2)}× Coach · ${formMult.toFixed(2)}× Form)`
+            ? `${profile.name} — Peak ceiling reached`
+            : `~${weeksToNext} wks to +1 OVR (${weeklyXp} XP/wk · ${ovrEfficiency.toFixed(2)}× Plan · ${coachMult.toFixed(2)}× Coach)`
       };
     }
 
