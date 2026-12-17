@@ -3753,7 +3753,7 @@ main {
       const mgrMod = (newManagerBoostActive && !p.loanClub) ? 1 : 0;
       const coachBoost = typeof getCoachTacticalBonus === "function" ? getCoachTacticalBonus(p) : 0;
       const coachMod = Math.floor(coachBoost / 2); // Bronze 0, Silver +1, Gold +1 OVR
-      const totalDelta = Math.max(-6, Math.min(5, formMod + moraleMod + fitnessMod + mgrMod + coachMod));
+      const totalDelta = Math.max(-6, Math.min(maxCap, formMod + moraleMod + fitnessMod + roleFitMod + mgrMod + coachMod));
       const dynOvr = Math.max(45, Math.min(99, p.ovr + totalDelta));
 
       // Scale only relevant role attributes; never boost DEF on strikers or SHO on CBs
@@ -3770,7 +3770,7 @@ main {
         return { base: baseVal, live: Math.max(25, Math.min(99, baseVal + shift)), diff: shift };
       });
       
-      return { dynOvr, totalDelta, formMod, moraleMod, fitnessMod, mgrMod, coachMod, liveStats };
+      return { dynOvr, totalDelta, formMod, moraleMod, fitnessMod, roleFitMod, mgrMod, coachMod, liveStats };
     }
 
     // =========================================================================
@@ -4030,7 +4030,7 @@ main {
       `;
 
       if (fsStandingsTab === "PL") {
-        const rows = plClubs2627.map((c, i) => {
+        const rows = [...plClubs2627].sort((a, b) => b.pts - a.pts || (b.gf - b.ga) - (a.gf - a.ga) || b.gf - a.gf || a.name.localeCompare(b.name)).map((c, i) => {
           const rank = i + 1;
           const zCls = rank <= 4 ? "zone-ucl" : rank === 5 ? "zone-uel" : rank >= 18 ? "zone-rel" : "";
           const hl = c.name === "Manchester City" ? "background:rgba(108,171,221,0.18); font-weight:800;" : "";
@@ -4873,11 +4873,7 @@ main {
       const expTxt = activeNeg.agreedAddYears === 0
         ? `keeping Jun ${p.contract} expiry`
         : `until Jun ${p.contract + activeNeg.agreedAddYears}`;
-      pushNegLog(
-        "agent",
-        "",
-        `Agreed on <strong>${activeNeg.agreedRole}</strong> (${expTxt}${clauseTxt}). Now for finances: we want <strong>£${activeNeg.targetWage}K/wk</strong> and a <strong>${formatMoney(activeNeg.targetBonus)}</strong> signing bonus.`
-      );
+      pushNegLog("agent", `Agreed on <strong>${activeNeg.agreedRole}</strong> (${expTxt}${clauseTxt}). Now for finances: we want <strong>£${activeNeg.targetWage}K/wk</strong> and a <strong>${formatMoney(activeNeg.targetBonus)}</strong> signing bonus.`, "");
     }
 
     function renderContractStep() {
@@ -6278,7 +6274,7 @@ main {
       renderTeamSheet();
       showToast("Lineup updated.");
     }
-
+    function previewLineHeight(val) { const h = parseInt(val, 10); const approach = h <= 35 ? "Deep" : h <= 60 ? "Balanced" : h <= 82 ? "High" : "Aggressive"; const lineEl = document.querySelector(".pitch-def-line"); if (lineEl) { lineEl.style.top = getDefLinePercent(h) + "%"; const span = lineEl.querySelector("span"); if (span) span.textContent = "Def Line " + h; } const headVal = document.querySelector(".ts-slider-head span:last-child"); if (headVal) headVal.textContent = h + " • " + approach; }
     function updateTacticField(field, value) {
       const sheet = getActiveSheet();
       if (field === "vision") {
@@ -6528,7 +6524,7 @@ main {
               <span>Line Height</span>
               <span style="color:var(--fc-volt)">${sheet.lineHeight} &bull; ${sheet.defApproach}</span>
             </div>
-            <input type="range" class="ts-range" min="1" max="100" value="${sheet.lineHeight}" oninput="updateTacticField('lineHeight', this.value)" />
+            <input type="range" class="ts-range" min="1" max="100" value="${sheet.lineHeight}" oninput="previewLineHeight(this.value)" onchange="updateTacticField('lineHeight', this.value)" />
             <div style="display:flex; justify-content:space-between; font-size:0.62rem; color:var(--text-muted); font-weight:700;">
               <span>Deep (25)</span><span>Balanced (50)</span><span>High (70)</span><span>Aggressive (95)</span>
             </div>
@@ -6824,9 +6820,7 @@ main {
       });
     }
 
-    function hasRecentTrigger(playerId, triggerCode) {
-      return messagesData.some(m => m.playerId === playerId && m.triggerCode === triggerCode && !m.resolved);
-    }
+    function hasRecentTrigger(playerId, triggerCode) { const p = players.find(pl => pl.id === playerId); if (p?.triggerCooldowns?.[triggerCode] && currentDate < p.triggerCooldowns[triggerCode]) return true; return messagesData.some(m => m.playerId === playerId && m.triggerCode === triggerCode && !m.resolved); }
 
     // EVALUATES SQUAD CONDITIONS & GENERATES AUTHENTIC FC 27 PLAYER MESSAGES
     function evaluatePlayerMessages(notifyToast = false) {
@@ -7141,13 +7135,7 @@ main {
       }
     }
 
-    function updateInboxBadges() {
-      const unreadCount = messagesData.filter(m => m.unread).length;
-      document.querySelectorAll("[data-tab='messages'] .badge, [data-tab='inbox'] .badge, #unread-msg-badge").forEach(el => {
-        el.textContent = unreadCount;
-        el.style.display = unreadCount > 0 ? "inline-flex" : "none";
-      });
-    }
+    function updateInboxBadges() { const unreadCount = messagesData.filter(m => m.unread).length; const homeTag = document.getElementById("msg-count-tag"); if (homeTag) homeTag.textContent = `${unreadCount} Unread`; document.querySelectorAll("[data-tab='messages'] .badge, [data-tab='inbox'] .badge, #unread-msg-badge").forEach(el => { el.textContent = unreadCount; el.style.display = unreadCount > 0 ? "inline-flex" : "none"; }); }
 
     function selectInboxMessage(msgId) {
       activeMessageId = msgId;
@@ -7183,7 +7171,7 @@ main {
         });
       }
 
-      msg.resolved = true;
+      msg.resolved = true; if (p && msg.triggerCode) { p.triggerCooldowns = p.triggerCooldowns || {}; p.triggerCooldowns[msg.triggerCode] = addDaysIso(currentDate, 21); }
       msg.unread = false;
 
       if (p && choice.effect) {
@@ -7413,7 +7401,7 @@ main {
     // Auto-boot after full script loads (replaces Step 4C)
     setTimeout(() => {
       evaluatePlayerMessages(false);
-      renderFc27Inbox();
+      updateInboxBadges();
     }, 60);
     // =========================================================================
     // DAY-BY-DAY CALENDAR & EA SPORTS FC 27 SEPARATED DEVELOPMENT HUB
