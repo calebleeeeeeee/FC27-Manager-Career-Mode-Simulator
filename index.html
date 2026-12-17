@@ -2984,6 +2984,102 @@ main {
     @media (max-width: 680px) {
       .energy-grid { grid-template-columns: repeat(2, 1fr); }
     }
+    /* === FC 27 12-COACH STAFF HUB & TACTICAL VISION ANALYZER === */
+    .coach-hub-wrap { display: flex; flex-direction: column; gap: 18px; }
+
+    .coach-top-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+    }
+
+    .vision-pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .vision-pill {
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border-hi);
+      background: rgba(9, 14, 25, 0.85);
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+    }
+    .vision-pill.active {
+      background: var(--fc-volt-dim);
+      border-color: rgba(0, 255, 135, 0.65);
+      color: var(--fc-volt);
+    }
+
+    .synergy-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .synergy-box {
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: rgba(5, 9, 18, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .synergy-box span { display: block; font-size: 0.67rem; text-transform: uppercase; color: var(--text-muted); font-weight: 800; letter-spacing: 0.6px; }
+    .synergy-box strong { font-size: 0.96rem; color: var(--text-primary); }
+
+    .dept-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .dept-card { display: flex; flex-direction: column; gap: 10px; padding: 16px; }
+    .dept-summary-row { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.72rem; color: var(--text-secondary); }
+    .dept-badge {
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-weight: 800;
+    }
+    .dept-badge.gold { color: var(--gold); border-color: rgba(246, 201, 83, 0.5); background: var(--gold-dim); }
+    .dept-badge.silver { color: #d8e6f8; border-color: rgba(216, 230, 248, 0.45); background: rgba(216, 230, 248, 0.12); }
+    .dept-badge.bronze { color: #d99b66; border-color: rgba(217, 155, 102, 0.45); background: rgba(217, 155, 102, 0.12); }
+
+    .coach-slot-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(6, 11, 21, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .coach-slot-row.head { border-color: rgba(0, 255, 135, 0.35); background: rgba(11, 34, 30, 0.35); }
+    .coach-slot-title { font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; color: var(--city-sky-bright); }
+    .coach-name { font-size: 0.86rem; font-weight: 800; color: #fff; margin: 2px 0; }
+    .coach-meta { font-size: 0.72rem; color: var(--text-muted); }
+    .coach-stars { color: var(--gold); letter-spacing: 1px; font-size: 0.8rem; }
+
+    .coach-market-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 12px;
+    }
+    .market-coach-card {
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(7, 13, 24, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media (max-width: 900px) {
+      .coach-top-grid, .dept-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -3274,10 +3370,7 @@ main {
     </section>
 
     <section id="office" class="tab-section">
-      <div class="card empty-tab">
-        <h2>Office</h2>
-        <p>Board Objectives, Finances, and 12-Coach Staff Hub will be built when requested.</p>
-      </div>
+      <div id="office-coach-hub" class="coach-hub-wrap"></div>
     </section>
 
 <section id="settings" class="tab-section">
@@ -3657,7 +3750,10 @@ main {
 
       const maxCap = p.ovr >= 90 ? 2 : (isBreakoutYouth ? 4 : 3);
       const rawSum = formMod + moraleMod + fitnessMod + roleFitMod;
-      const totalDelta = Math.max(-4, Math.min(maxCap, rawSum));
+      const mgrMod = (newManagerBoostActive && !p.loanClub) ? 1 : 0;
+      const coachBoost = typeof getCoachTacticalBonus === "function" ? getCoachTacticalBonus(p) : 0;
+      const coachMod = Math.floor(coachBoost / 2); // Bronze 0, Silver +1, Gold +1 OVR
+      const totalDelta = Math.max(-6, Math.min(5, formMod + moraleMod + fitnessMod + mgrMod + coachMod));
       const dynOvr = Math.max(45, Math.min(99, p.ovr + totalDelta));
 
       // Scale only relevant role attributes; never boost DEF on strikers or SHO on CBs
@@ -3673,8 +3769,8 @@ main {
         else shift = totalDelta < 0 ? Math.trunc(totalDelta / 2) : 0;
         return { base: baseVal, live: Math.max(25, Math.min(99, baseVal + shift)), diff: shift };
       });
-
-      return { dynOvr, totalDelta, formMod, moraleMod, fitnessMod, roleFitMod, liveStats };
+      
+      return { dynOvr, totalDelta, formMod, moraleMod, fitnessMod, mgrMod, coachMod, liveStats };
     }
 
     // =========================================================================
@@ -6196,17 +6292,15 @@ main {
       } else if (field === "defApproach") {
         sheet.defApproach = value;
         if (DEF_APPROACH_HEIGHT[value]) sheet.lineHeight = DEF_APPROACH_HEIGHT[value];
-        sheet.vision = "Custom";
       } else if (field === "lineHeight") {
         sheet.lineHeight = parseInt(value, 10);
         sheet.defApproach = sheet.lineHeight <= 35 ? "Deep" : sheet.lineHeight <= 60 ? "Balanced" : sheet.lineHeight <= 82 ? "High" : "Aggressive";
-        sheet.vision = "Custom";
       } else {
         sheet[field] = value;
-        sheet.vision = "Custom";
       }
       persistSheetChange();
       renderTeamSheet();
+      if (typeof renderCoachHub === "function") renderCoachHub();
     }
 
     function updateSlotRole(slotIdx, field, value) {
@@ -6222,6 +6316,7 @@ main {
       }
       persistSheetChange();
       renderTeamSheet();
+      if (typeof renderCoachHub === "function") renderCoachHub();
     }
 
     function updateSetPiece(key, playerId) {
@@ -7419,23 +7514,19 @@ main {
     }
 
     function calcDailyDevGain(p) {
-      const headroom = Math.max(0, p.pot - p.ovr);
-      let base = 0.4;
-      if (p.age <= 20 && headroom > 0) base = 2.9;
-      else if (p.age <= 23 && headroom > 0) base = 2.3;
-      else if (p.age <= 26 && headroom > 0) base = 1.65;
-      else if (p.age <= 29 && headroom > 0) base = 1.15;
-      else if (p.age <= 32) base = 0.6;
-
-      const formMult = { "Excellent": 1.25, "Good": 1.1, "Okay": 1.0, "Bad": 0.85, "Poor": 0.7 }[p.form] || 1.0;
-      const morMult = { "Very Happy": 1.15, "Happy": 1.06, "Content": 1.0, "Unhappy": 0.85, "Very Unhappy": 0.7 }[p.morale] || 1.0;
-      const loanMult = p.loanClub ? 0.95 : 1.0;
-
-      return Number((base * formMult * morMult * loanMult).toFixed(2));
+      if (typeof computeRealisticDevMetrics === "function") {
+        const dm = computeRealisticDevMetrics(p, p.devPlan || "Balanced");
+        return Number(((dm.weeklyXp / dm.xpPerOvr) * 100 / 7).toFixed(2));
+      }
+      return 0.5;
     }
 
     function formatEtaWeeks(p) {
-      if (p.ovr >= p.pot && p.age >= 28) return "Peak Reached";
+      const dm = typeof computeRealisticDevMetrics === "function"
+        ? computeRealisticDevMetrics(p, p.devPlan || "Balanced")
+        : null;
+      if (dm?.isDeclining) return "Veteran Phase";
+      if (dm && dm.weeksToNext === null) return "Peak Reached";
       const daily = calcDailyDevGain(p);
       if (daily <= 0.05) return "Maintaining";
       const daysLeft = Math.max(1, Math.ceil((100 - (p.devXp || 0)) / daily));
@@ -7570,6 +7661,8 @@ main {
           syncFitnessLabel(p);
           if (won && p.form !== "Excellent") p.form = shiftLadder(FORM_LADDER, p.form, 1);
           if (!won && !drew && p.form !== "Poor") p.form = shiftLadder(FORM_LADDER, p.form, -1);
+          const matchGain = Number((calcDailyDevGain(p) * (won ? 3.5 : drew ? 2.5 : 1.8)).toFixed(2));
+          p.devXp = Math.min(100, Number(((p.devXp || 0) + matchGain).toFixed(2)));
         }
       });
 
@@ -7975,58 +8068,38 @@ main {
         transferBudget,
         newManagerBoostActive,
         selectedPlayerId,
-        fsSelectedMsgId,
-        activeMessageId,
-        inboxFilter,
         activeTeamSheetId,
-        tsPanelTab,
-        tsSelectedSlot,
-        tsSwapPick,
-        tsInPossessionView,
         teamSheets,
         players,
         messagesData,
-        newsData,
         fixtures2627,
         plClubs2627,
         currentDate,
         energyRecoverySetting,
-        devSelectedPlayerId,
-        devSubView,
-        devPosFilter
+        coachStaff
       };
     }
 
-    // Capture pristine August 1, 2026 baseline BEFORE loading any saved data
-    const INITIAL_CAREER_SNAPSHOT = deepCloneState(getCareerSnapshot());
-
-    function applyCareerSnapshot(rawData) {
-      const data = deepCloneState(rawData);
+    function applyCareerSnapshot(data) {
       if (!data || !Array.isArray(data.players)) throw new Error("Invalid save file.");
       isHydrating = true;
 
-      try {
-        if (typeof data.transferBudget === "number") transferBudget = data.transferBudget;
-        if (typeof data.newManagerBoostActive === "boolean") newManagerBoostActive = data.newManagerBoostActive;
-        if (data.selectedPlayerId) selectedPlayerId = data.selectedPlayerId;
-        if (data.fsSelectedMsgId) fsSelectedMsgId = data.fsSelectedMsgId;
-        activeMessageId = data.activeMessageId ?? null;
-        if (data.inboxFilter) inboxFilter = data.inboxFilter;
-        if (data.currentDate) currentDate = data.currentDate;
-        if (data.energyRecoverySetting) energyRecoverySetting = data.energyRecoverySetting;
-        if (data.devSelectedPlayerId) devSelectedPlayerId = data.devSelectedPlayerId;
-        if (data.devSubView) devSubView = data.devSubView;
-        if (data.devPosFilter) devPosFilter = data.devPosFilter;
-
-        players.splice(0, players.length, ...data.players);
-        if (Array.isArray(data.messagesData)) messagesData.splice(0, messagesData.length, ...data.messagesData);
-        if (Array.isArray(data.newsData)) newsData.splice(0, newsData.length, ...data.newsData);
-        if (Array.isArray(data.fixtures2627)) fixtures2627.splice(0, fixtures2627.length, ...data.fixtures2627);
-        if (Array.isArray(data.plClubs2627)) plClubs2627.splice(0, plClubs2627.length, ...data.plClubs2627);
-        if (Array.isArray(data.teamSheets) && data.teamSheets.length) {
-          teamSheets.splice(0, teamSheets.length, ...data.teamSheets);
-        }
-        if (data.activeTeamSheetId) activeTeamSheetId = data.activeTeamSheetId;
+      if (typeof data.transferBudget === "number") transferBudget = data.transferBudget;
+      if (typeof data.newManagerBoostActive === "boolean") newManagerBoostActive = data.newManagerBoostActive;
+      if (data.selectedPlayerId) selectedPlayerId = data.selectedPlayerId;
+      if (data.currentDate) currentDate = data.currentDate;
+      if (data.energyRecoverySetting) energyRecoverySetting = data.energyRecoverySetting;
+      if (data.coachStaff && data.coachStaff.departments) coachStaff = data.coachStaff;
+      
+      players.splice(0, players.length, ...data.players);
+      if (Array.isArray(data.messagesData)) messagesData.splice(0, messagesData.length, ...data.messagesData);
+      if (Array.isArray(data.fixtures2627)) fixtures2627.splice(0, fixtures2627.length, ...data.fixtures2627);
+      if (Array.isArray(data.plClubs2627)) plClubs2627.splice(0, plClubs2627.length, ...data.plClubs2627);
+      if (Array.isArray(data.teamSheets) && data.teamSheets.length) {
+        teamSheets.splice(0, teamSheets.length, ...data.teamSheets);
+      }
+      if (data.activeTeamSheetId) activeTeamSheetId = data.activeTeamSheetId;
+      if (typeof renderCoachHub === "function") renderCoachHub();
         if (data.tsPanelTab) tsPanelTab = data.tsPanelTab;
         if (typeof data.tsSelectedSlot === "number") tsSelectedSlot = data.tsSelectedSlot;
         tsSwapPick = data.tsSwapPick ?? null;
@@ -8292,6 +8365,487 @@ main {
         loadFromGitHub(true);
       }
     }
+    // =========================================================================
+    // FC 27 12-COACH STAFF HUB, TACTICAL VISIONS & REALISTIC DEV ENGINE
+    // =========================================================================
+    const FC27_COACH_DEPTS = [
+      { key: "GK", label: "Goalkeeping", matchGroup: "GK" },
+      { key: "DEF", label: "Defence", matchGroup: "DEF" },
+      { key: "MID", label: "Midfield", matchGroup: "MID" },
+      { key: "ATK", label: "Attack", matchGroup: "FWD" }
+    ];
+
+    const FC27_TACTICAL_VISIONS = {
+      "Standard": {
+        preferredBuildUp: ["Balanced", "Short Passing", "Counter"],
+        preferredApproach: ["Balanced", "High", "Deep"],
+        idealLine: [40, 70],
+        keyRoles: ["Defender", "Fullback", "Holding", "Box-to-Box", "Advanced Forward"],
+        desc: "Flexible balanced blueprint with moderate coach bonuses across all roles."
+      },
+      "Tiki-Taka": {
+        preferredBuildUp: ["Short Passing", "Balanced"],
+        preferredApproach: ["High", "Aggressive", "Balanced"],
+        idealLine: [55, 85],
+        keyRoles: ["Sweeper Keeper", "Ball-Playing Defender", "Falseback", "Inverted Wingback", "Deep-Lying Playmaker", "Playmaker", "False 9", "Inside Forward"],
+        desc: "Short quick passing & triangles. FC 27 allows flexible Line Height, Build-Up & Roles — non-ideal settings simply soften synergy rather than locking you out."
+      },
+      "Gegenpressing": {
+        preferredBuildUp: ["Balanced", "Counter", "Short Passing"],
+        preferredApproach: ["High", "Aggressive"],
+        idealLine: [65, 95],
+        keyRoles: ["Sweeper Keeper", "Wingback", "Holding", "Box-to-Box", "Shadow Striker", "Inside Forward"],
+        desc: "High-intensity counter-press aiming to win possession in the final third."
+      },
+      "Wing Play": {
+        preferredBuildUp: ["Balanced", "Short Passing"],
+        preferredApproach: ["Balanced", "High"],
+        idealLine: [50, 72],
+        keyRoles: ["Wingback", "Attacking Wingback", "Winger", "Wide Playmaker", "Target Forward", "Poacher"],
+        desc: "Stretches the pitch with touchline wingers and overlapping fullbacks."
+      },
+      "Counter-Attack": {
+        preferredBuildUp: ["Counter", "Balanced"],
+        preferredApproach: ["Deep", "Balanced"],
+        idealLine: [25, 55],
+        keyRoles: ["Defender", "Fullback", "Holding", "Deep-Lying Playmaker", "Inside Forward", "Advanced Forward"],
+        desc: "Compact defensive shape transitioning vertically into space on turnovers."
+      },
+      "Kick & Rush": {
+        preferredBuildUp: ["Counter", "Balanced"],
+        preferredApproach: ["Balanced", "Deep"],
+        idealLine: [30, 58],
+        keyRoles: ["Defender", "Fullback", "Box-to-Box", "Target Forward", "Poacher"],
+        desc: "Direct balls into physical strikers and runners attacking second balls."
+      },
+      "Park the Bus": {
+        preferredBuildUp: ["Counter", "Balanced"],
+        preferredApproach: ["Deep"],
+        idealLine: [15, 40],
+        keyRoles: ["Goalkeeper", "Defender", "Fullback", "Holding", "Centre-Half"],
+        desc: "Ultra-disciplined low block frustrating opponents before breaking out."
+      }
+    };
+
+    const KNOWLEDGE_TIERS = { Bronze: 1, Silver: 2, Gold: 3 };
+
+    const DEFAULT_COACH_STAFF = {
+      activeVision: "Tiki-Taka",
+      departments: {
+        GK: [
+          { id: "c_gk_1", name: "Xabier Mancisidor", stars: 4, knowledge: "Gold", vision: "Tiki-Taka", wage: 18 },
+          { id: "c_gk_2", name: "Richard Wright", stars: 3, knowledge: "Silver", vision: "Tiki-Taka", wage: 11 },
+          null
+        ],
+        DEF: [
+          { id: "c_def_1", name: "Carlos Vicens", stars: 4, knowledge: "Gold", vision: "Tiki-Taka", wage: 22 },
+          { id: "c_def_2", name: "Gareth Taylor", stars: 3, knowledge: "Silver", vision: "Gegenpressing", wage: 14 },
+          null
+        ],
+        MID: [
+          { id: "c_mid_1", name: "Juanma Lillo", stars: 5, knowledge: "Gold", vision: "Tiki-Taka", wage: 35 },
+          { id: "c_mid_2", name: "Rodolfo Borrell", stars: 4, knowledge: "Silver", vision: "Tiki-Taka", wage: 20 },
+          null
+        ],
+        ATK: [
+          { id: "c_atk_1", name: "Brian Barry-Murphy", stars: 4, knowledge: "Silver", vision: "Tiki-Taka", wage: 21 },
+          { id: "c_atk_2", name: "Ben Wilkinson", stars: 3, knowledge: "Bronze", vision: "Wing Play", wage: 12 },
+          null
+        ]
+      },
+      market: [
+        { id: "m_1", dept: "GK", name: "Toni Tapalović", stars: 5, knowledge: "Gold", vision: "Gegenpressing", fee: 1800000, wage: 28 },
+        { id: "m_2", dept: "DEF", name: "Massimiliano Farris", stars: 5, knowledge: "Gold", vision: "Park the Bus", fee: 2200000, wage: 31 },
+        { id: "m_3", dept: "DEF", name: "Kolo Touré", stars: 4, knowledge: "Silver", vision: "Tiki-Taka", fee: 1100000, wage: 19 },
+        { id: "m_4", dept: "MID", name: "Domènec Torrent", stars: 5, knowledge: "Gold", vision: "Tiki-Taka", fee: 2600000, wage: 36 },
+        { id: "m_5", dept: "ATK", name: "Thierry Henry", stars: 5, knowledge: "Gold", vision: "Tiki-Taka", fee: 3200000, wage: 42 },
+        { id: "m_6", dept: "ATK", name: "Peter Krawietz", stars: 4, knowledge: "Gold", vision: "Gegenpressing", fee: 1650000, wage: 25 },
+        { id: "m_7", dept: "MID", name: "Michael Beale", stars: 3, knowledge: "Silver", vision: "Counter-Attack", fee: 650000, wage: 12 },
+        { id: "m_8", dept: "GK", name: "Inaki Caña", stars: 4, knowledge: "Gold", vision: "Standard", fee: 1400000, wage: 20 }
+      ]
+    };
+
+    let coachStaff = JSON.parse(JSON.stringify(DEFAULT_COACH_STAFF));
+
+    function groupToCoachDept(playerGroup) {
+      return playerGroup === "FWD" ? "ATK" : (["GK", "DEF", "MID"].includes(playerGroup) ? playerGroup : "MID");
+    }
+
+    function getDeptCoachSummary(deptKey) {
+      const slots = coachStaff.departments[deptKey] || [null, null, null];
+      const filled = slots.filter(Boolean);
+      const totalStars = filled.reduce((s, c) => s + c.stars, 0);
+      const maxStars = 15; // 3 coaches × 5★
+      const starRatio = filled.length ? Math.min(1, totalStars / maxStars) : 0;
+
+      // Full 5★ department staff cuts weeks-to-upgrade up to 50% (2.0x speed)
+      const growthSpeedMult = +(1.0 + starRatio * 1.0).toFixed(2);
+      const weeksReductionPct = Math.round((1 - 1 / growthSpeedMult) * 100);
+
+      // Head Coach controls Potential evaluation accuracy & primary tactical boost
+      const head = slots[0] || filled[0] || null;
+      const headAcc = !head ? "Low (±6 POT)" : head.stars >= 5 ? "Exact (±0 POT)" : head.stars === 4 ? "High (±1 POT)" : head.stars === 3 ? "Medium (±2 POT)" : "Rough (±4 POT)";
+
+      // Highest knowledge among coaches matching the active Tactical Vision
+      let bestVisionRank = 0;
+      let bestVisionLabel = "None";
+      filled.forEach(c => {
+        if (c.vision === coachStaff.activeVision) {
+          const r = KNOWLEDGE_TIERS[c.knowledge] || 0;
+          if (r > bestVisionRank) { bestVisionRank = r; bestVisionLabel = c.knowledge; }
+        }
+      });
+
+      return {
+        slots, filledCount: filled.length, totalStars, maxStars,
+        growthSpeedMult, weeksReductionPct, head, headAcc,
+        bestVisionRank, bestVisionLabel,
+        inGameStatBoost: bestVisionRank // +1 Bronze, +2 Silver, +3 Gold when aligned
+      };
+    }
+
+    function getCoachGrowthMultiplier(p) {
+      // Loaned-out players do NOT receive club coach development boosts
+      if (!p || p.loanClub) return 1.0;
+      return getDeptCoachSummary(groupToCoachDept(p.group)).growthSpeedMult;
+    }
+
+    function getCoachTacticalBonus(p) {
+      if (!p || p.loanClub) return 0;
+      const sum = getDeptCoachSummary(groupToCoachDept(p.group));
+      return sum.inGameStatBoost; // 0 to +3 attribute/Role+ bonus
+    }
+
+    function getPlayerGrowthProfile(p) {
+      const profiles = [
+        { name: "Early Breakthrough", early: 1.25, mid: 0.90, late: 0.65, peakEnd: 26 },
+        { name: "Balanced Prime",     early: 1.00, mid: 1.05, late: 0.80, peakEnd: 29 },
+        { name: "Late Bloomer",       early: 0.78, mid: 1.22, late: 1.05, peakEnd: 31 },
+        { name: "Sustained Elite",    early: 1.02, mid: 1.12, late: 1.12, peakEnd: 33 },
+        { name: "Steady Developer",   early: 0.92, mid: 1.00, late: 0.85, peakEnd: 28 },
+        { name: "Quick Fade",         early: 1.15, mid: 0.82, late: 0.50, peakEnd: 26 }
+      ];
+      let hash = 0;
+      const str = String(p.id || p.name || "");
+      for (let i = 0; i < str.length; i++) hash = (hash * 31 + str.charCodeAt(i)) % 997;
+      if (p.group === "GK") return profiles[3]; // GKs naturally hold peaks longer
+      if (p.pot >= 90 && p.age <= 24) return profiles[0]; // Generational prodigies break through early
+      return profiles[hash % profiles.length];
+    }
+
+    function computeRealisticDevMetrics(p, focus = "Balanced") {
+      const gap = Math.max(0, (p.pot || p.ovr) - p.ovr);
+      const profile = getPlayerGrowthProfile(p);
+      const coachMult = getCoachGrowthMultiplier(p);
+
+      // Base weekly XP required per +1 OVR scales sharply above 84 & 90 OVR (FC 27 realism)
+      const xpPerOvr =
+        p.ovr >= 91 ? 2600 :
+        p.ovr >= 88 ? 2050 :
+        p.ovr >= 85 ? 1600 :
+        p.ovr >= 80 ? 1200 :
+        p.ovr >= 74 ? 900  : 680;
+
+      // Age & Growth Profile curve
+      let ageMult = 1.0;
+      if (p.age <= 19) ageMult = 1.22 * profile.early;
+      else if (p.age <= 22) ageMult = 1.08 * profile.early;
+      else if (p.age <= profile.peakEnd) ageMult = 0.78 * profile.mid;
+      else if (p.age <= profile.peakEnd + 2) ageMult = 0.35 * profile.late;
+      else ageMult = 0.08; // Plateau / veteran decline window
+
+      // Form multiplier (Good/Excellent form adds up to +25% speed in FC 26/27)
+      const formMap = { "Poor": 0.70, "Bad": 0.85, "Okay": 0.95, "Good": 1.15, "Excellent": 1.25 };
+      const formMult = formMap[p.form] || 1.0;
+
+      // Morale & Match Fitness readiness
+      const moraleMap = { "Very Unhappy": 0.72, "Unhappy": 0.85, "Content": 1.0, "Happy": 1.08, "Very Happy": 1.14 };
+      const moraleMult = moraleMap[p.morale] || 1.0;
+      const fitMap = { "Unfit": 0.65, "Low": 0.82, "Match Ready": 1.0, "Sharp": 1.10, "Peak": 1.14 };
+      const fitMult = fitMap[p.matchFit] || 1.0;
+
+      // Focused plans trade breadth for ~15% faster OVR progress on key role stats
+      const focusMult = focus && focus !== "Balanced" ? 1.15 : 1.0;
+      const gapMult = gap <= 0 ? 0.12 : gap <= 2 ? 0.52 : gap <= 5 ? 0.88 : 1.12;
+
+      const baseWeeklyXp = p.loanClub ? 48 : 56;
+      const weeklyXp = Math.max(4, Math.round(baseWeeklyXp * ageMult * coachMult * formMult * moraleMult * fitMult * focusMult * gapMult));
+      const weeksToNext = gap <= 0 && p.age > profile.peakEnd ? null : Math.max(4, Math.round(xpPerOvr / weeklyXp));
+
+      // Decline phase check for veterans (GK ages slower than outfielders)
+      const declineStart = p.group === "GK" ? 34 : (p.group === "DEF" ? 32 : 30);
+      const isDeclining = p.age >= declineStart && gap === 0;
+
+      return {
+        profile: profile.name,
+        coachMult,
+        formMult,
+        weeklyXp,
+        xpPerOvr,
+        weeksToNext,
+        isDeclining,
+        summary: isDeclining
+          ? `${profile.name} — Veteran management phase (slow decline risk from age ${declineStart})`
+          : weeksToNext === null
+            ? `${profile.name} — Peak ceiling reached (Dynamic Potential needed to rise further)`
+            : `~${weeksToNext} wks to +1 OVR (${weeklyXp} XP/wk · ${coachMult.toFixed(2)}× Coach · ${formMult.toFixed(2)}× Form)`
+      };
+    }
+
+    function evaluateTacticsSynergy(sheet) {
+      const visionName = coachStaff.activeVision;
+      const v = FC27_TACTICAL_VISIONS[visionName] || FC27_TACTICAL_VISIONS["Tiki-Taka"];
+      if (!sheet) {
+        return { visionName, fitPct: 75, notes: ["Open a Team Sheet to inspect live Build-Up, Line Height, and Role fit."], activeBoosts: {} };
+      }
+
+      const buildUp = sheet.buildUp || "Balanced";
+      const defApp = sheet.defensiveApproach || sheet.defApproach || "Balanced";
+      const lineH = typeof sheet.lineHeight === "number" ? sheet.lineHeight : 60;
+      const slots = Array.isArray(sheet.starters) ? sheet.starters : [];
+
+      const notes = [];
+      let score = 40;
+
+      if (v.preferredBuildUp.includes(buildUp)) {
+        score += 20;
+        notes.push(`Build-Up (${buildUp}): Signature fit with ${visionName}.`);
+      } else {
+        score += 8;
+        notes.push(`Build-Up (${buildUp}): Flexible tweak — still runs ${visionName}, minor synergy trade-off.`);
+      }
+
+      if (v.preferredApproach.includes(defApp)) {
+        score += 15;
+        notes.push(`Defensive Approach (${defApp}): Matches ${visionName} pressing triggers.`);
+      } else {
+        score += 6;
+        notes.push(`Defensive Approach (${defApp}): Allowed in FC 27 — customized block without losing ${visionName}.`);
+      }
+
+      if (lineH >= v.idealLine[0] && lineH <= v.idealLine[1]) {
+        score += 10;
+        notes.push(`Line Height (${lineH}): Inside ideal ${visionName} range (${v.idealLine[0]}–${v.idealLine[1]}).`);
+      } else {
+        score += 3;
+        notes.push(`Line Height (${lineH}): Outside typical ${v.idealLine[0]}–${v.idealLine[1]} band (valid custom tweak).`);
+      }
+
+      const matchingRoles = slots.filter(s => s && v.keyRoles.includes(s.role)).length;
+      score += Math.min(15, Math.round((matchingRoles / Math.max(1, slots.length)) * 18));
+      notes.push(`Player Roles: ${matchingRoles}/${slots.length || 11} roles are natural ${visionName} fits.`);
+
+      const activeBoosts = {};
+      FC27_COACH_DEPTS.forEach(d => {
+        const s = getDeptCoachSummary(d.key);
+        activeBoosts[d.key] = { label: s.bestVisionLabel, boost: s.inGameStatBoost };
+      });
+
+      return { visionName, fitPct: Math.min(100, score), notes, activeBoosts };
+    }
+
+    function setActiveTacticalVision(name) {
+      if (!FC27_TACTICAL_VISIONS[name]) return;
+      coachStaff.activeVision = name;
+      renderCoachHub();
+      if (typeof renderSquad === "function") renderSquad();
+      if (typeof renderInspector === "function") renderInspector();
+      showToast(`Tactical Vision switched to ${name}.`);
+    }
+
+    function hireCoach(marketId) {
+      const idx = coachStaff.market.findIndex(c => c.id === marketId);
+      if (idx === -1) return;
+      const candidate = coachStaff.market[idx];
+      if (transferBudget < candidate.fee) {
+        showToast(`Need ${formatMoney(candidate.fee)} Transfer Budget to hire ${candidate.name}.`);
+        return;
+      }
+      const slots = coachStaff.departments[candidate.dept];
+      let targetSlot = slots.findIndex(s => s === null);
+      if (targetSlot === -1) {
+        // Replace lowest-star coach in that department
+        let lowIdx = 0;
+        for (let i = 1; i < slots.length; i++) {
+          if (slots[i].stars < slots[lowIdx].stars) lowIdx = i;
+        }
+        targetSlot = lowIdx;
+        const old = slots[lowIdx];
+        coachStaff.market.push({ ...old, dept: candidate.dept, fee: Math.round(old.stars * 300000) });
+      }
+      transferBudget -= candidate.fee;
+      slots[targetSlot] = {
+        id: candidate.id,
+        name: candidate.name,
+        stars: candidate.stars,
+        knowledge: candidate.knowledge,
+        vision: candidate.vision,
+        wage: candidate.wage
+      };
+      coachStaff.market.splice(idx, 1);
+      renderCoachHub();
+      if (typeof computeSummaries === "function") computeSummaries();
+      if (typeof renderSquad === "function") renderSquad();
+      if (typeof renderInspector === "function") renderInspector();
+      showToast(`Hired ${candidate.name} (${candidate.dept} ${targetSlot === 0 ? "Head Coach" : "Assistant"}).`);
+    }
+
+    function fireCoach(deptKey, slotIdx) {
+      const slots = coachStaff.departments[deptKey];
+      const coach = slots?.[slotIdx];
+      if (!coach) return;
+      slots[slotIdx] = null;
+      coachStaff.market.push({ ...coach, dept: deptKey, fee: Math.round(coach.stars * 280000) });
+      renderCoachHub();
+      if (typeof renderSquad === "function") renderSquad();
+      if (typeof renderInspector === "function") renderInspector();
+      showToast(`Released ${coach.name} from ${deptKey} staff.`);
+    }
+
+    function promoteCoachToHead(deptKey, slotIdx) {
+      const slots = coachStaff.departments[deptKey];
+      if (!slots || !slots[slotIdx] || slotIdx === 0) return;
+      const tmp = slots[0];
+      slots[0] = slots[slotIdx];
+      slots[slotIdx] = tmp;
+      renderCoachHub();
+      showToast(`${slots[0].name} promoted to ${deptKey} Head Coach.`);
+    }
+
+    function renderCoachHub() {
+      const container = document.getElementById("office-coach-hub");
+      if (!container) return;
+
+      const totalFilled = FC27_COACH_DEPTS.reduce((s, d) => s + getDeptCoachSummary(d.key).filledCount, 0);
+      const totalWage = FC27_COACH_DEPTS.reduce((s, d) =>
+        s + (coachStaff.departments[d.key] || []).filter(Boolean).reduce((w, c) => w + c.wage, 0), 0
+      );
+
+      const sheet = (typeof teamSheets !== "undefined" && Array.isArray(teamSheets))
+        ? (teamSheets.find(ts => ts.id === activeTeamSheetId) || teamSheets[0] || null)
+        : null;
+      const syn = evaluateTacticsSynergy(sheet);
+      const visionInfo = FC27_TACTICAL_VISIONS[coachStaff.activeVision];
+
+      const samplePlayers = (typeof players !== "undefined" ? players : []).filter(p => !p.loanClub).slice(0, 4);
+      const devPreviewHtml = samplePlayers.map(p => {
+        const dm = computeRealisticDevMetrics(p, p.devPlan || "Balanced");
+        return `<div class="synergy-box"><span>${p.name} (Age ${p.age} · ${p.ovr}/${p.pot})</span><strong style="font-size:0.78rem;">${dm.summary}</strong></div>`;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="card" style="padding:18px;">
+          <div class="card-header" style="padding:0 0 12px;">
+            <span class="card-title">FC 27 Coaching Staff &amp; Tactical Vision Hub</span>
+            <span class="card-tag">${totalFilled} / 12 Coaches &bull; £${totalWage}K/wk &bull; Budget: ${formatMoney(transferBudget)}</span>
+          </div>
+          <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45;">
+            Head Coaches evaluate department Potential accuracy and tactical Role+ boosts (Bronze +1 / Silver +2 / Gold +3). Total stars cut Development Plan weeks by up to 50% (excluding loaned-out players).
+          </p>
+        </div>
+
+        <div class="coach-top-grid">
+          <div class="card" style="padding:16px;">
+            <div class="card-header" style="padding:0 0 8px;">
+              <span class="card-title">Active Tactical Vision: ${coachStaff.activeVision}</span>
+              <span class="card-tag">Synergy: ${syn.fitPct}%</span>
+            </div>
+            <div style="font-size:0.78rem; color:var(--text-secondary); line-height:1.42;">${visionInfo.desc}</div>
+            <div class="vision-pill-row">
+              ${Object.keys(FC27_TACTICAL_VISIONS).map(v => `
+                <button class="vision-pill ${v === coachStaff.activeVision ? "active" : ""}" onclick="setActiveTacticalVision('${v}')">${v}</button>
+              `).join("")}
+            </div>
+            <div class="synergy-metrics">
+              ${syn.notes.map(n => `<div class="synergy-box" style="font-size:0.74rem; color:var(--text-secondary);">${n}</div>`).join("")}
+            </div>
+          </div>
+
+          <div class="card" style="padding:16px;">
+            <div class="card-header" style="padding:0 0 8px;">
+              <span class="card-title">Live Realistic Dev Speed Check</span>
+              <span class="card-tag">6 Growth Profiles Active</span>
+            </div>
+            <div class="synergy-metrics" style="grid-template-columns:1fr;">
+              ${devPreviewHtml}
+            </div>
+          </div>
+        </div>
+
+        <div class="dept-grid">
+          ${FC27_COACH_DEPTS.map(dept => {
+            const sum = getDeptCoachSummary(dept.key);
+            const tierCls = sum.bestVisionLabel.toLowerCase();
+            return `
+              <div class="card dept-card">
+                <div class="card-header" style="padding:0;">
+                  <span class="card-title">${dept.label} Department</span>
+                  <span class="card-tag">${sum.filledCount}/3 Slots &bull; ${sum.totalStars}/${sum.maxStars}&#9733;</span>
+                </div>
+                <div class="dept-summary-row">
+                  <span class="dept-badge">Dev Speed: ${sum.growthSpeedMult.toFixed(2)}× (-${sum.weeksReductionPct}% wks)</span>
+                  <span class="dept-badge">POT Scouting: ${sum.headAcc}</span>
+                  <span class="dept-badge ${tierCls}">${coachStaff.activeVision} Boost: +${sum.inGameStatBoost} (${sum.bestVisionLabel})</span>
+                </div>
+                ${sum.slots.map((c, idx) => {
+                  const roleLabel = idx === 0 ? "Head Coach" : `Assistant ${idx}`;
+                  if (!c) {
+                    return `
+                      <div class="coach-slot-row" style="opacity:0.65; border-style:dashed;">
+                        <div>
+                          <div class="coach-slot-title">${roleLabel} — Vacant</div>
+                          <div class="coach-meta">Hire a ${dept.label} coach from the market below.</div>
+                        </div>
+                      </div>
+                    `;
+                  }
+                  const starsStr = "&#9733;".repeat(c.stars) + "&#9734;".repeat(5 - c.stars);
+                  return `
+                    <div class="coach-slot-row ${idx === 0 ? "head" : ""}">
+                      <div>
+                        <div class="coach-slot-title">${roleLabel}${c.vision === coachStaff.activeVision ? " · Vision Match" : ""}</div>
+                        <div class="coach-name">${c.name}</div>
+                        <div class="coach-meta"><span class="coach-stars">${starsStr}</span> &bull; ${c.knowledge} (${c.vision}) &bull; £${c.wage}K/wk</div>
+                      </div>
+                      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                        ${idx > 0 ? `<button class="btn-fc cancel" style="min-height:32px; padding:0 9px; font-size:0.68rem;" onclick="promoteCoachToHead('${dept.key}', ${idx})">Make Head</button>` : ""}
+                        <button class="btn-fc danger" style="min-height:32px; padding:0 9px; font-size:0.68rem;" onclick="fireCoach('${dept.key}', ${idx})">Release</button>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="card" style="padding:16px;">
+          <div class="card-header" style="padding:0 0 12px;">
+            <span class="card-title">Coaching Market — Hire Department Staff</span>
+            <span class="card-tag">${coachStaff.market.length} Available</span>
+          </div>
+          <div class="coach-market-grid">
+            ${coachStaff.market.map(c => `
+              <div class="market-coach-card">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="dept-badge">${c.dept}</span>
+                  <span class="coach-stars">${"&#9733;".repeat(c.stars)}${"&#9734;".repeat(5 - c.stars)}</span>
+                </div>
+                <div class="coach-name">${c.name}</div>
+                <div class="coach-meta">${c.knowledge} &bull; ${c.vision}<br/>Fee: ${formatMoney(c.fee)} &bull; £${c.wage}K/wk</div>
+                <button class="btn-fc confirm" style="min-height:34px; font-size:0.72rem;" onclick="hireCoach('${c.id}')">Hire Coach</button>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    // Auto-render when opening Office tab or loading page
+    document.addEventListener("click", e => {
+      if (e.target.closest("[data-tab='office']")) setTimeout(renderCoachHub, 0);
+    });
+    renderCoachHub();
   </script>
 </body>
 </html>
