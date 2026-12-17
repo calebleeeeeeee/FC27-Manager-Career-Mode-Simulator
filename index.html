@@ -7993,375 +7993,10 @@ main {
       renderSquad();
       renderInspector();
     });
-
-// =========================================================================
+    
+    // =========================================================================
     // SAVE ENGINE v2 (INSTANT IPAD AUTO-SAVE + DIAGNOSTICS + GITHUB SYNC)
     // =========================================================================
-    const LOCAL_SAVE_KEY = "fc27_mancity_career_v1";
-    const GH_CFG_KEY = "fc27_mancity_gh_cfg";
-    let isHydrating = true;
-    let isResetting = false;
-
-    const _origComputeSummaries = computeSummaries;
-    const _origRenderHome = renderHomeWidgets;
-    const _origRenderSquad = renderSquad;
-
-    function deepCloneState(obj) {
-      return JSON.parse(JSON.stringify(obj));
-    }
-
-    function testStorageSupport() {
-      try {
-        const k = "__fc27_test__";
-        localStorage.setItem(k, "1");
-        const ok = localStorage.getItem(k) === "1";
-        localStorage.removeItem(k);
-        return { ok, reason: ok ? "OK" : "Read failed" };
-      } catch (e) {
-        return { ok: false, reason: e.message || "Blocked" };
-      }
-    }
-
-    function updateSaveDiagnostics() {
-      const tag = document.getElementById("save-status-tag");
-      if (!tag) return;
-      const proto = window.location.protocol;
-      const diag = testStorageSupport();
-
-      if (proto === "file:") {
-        tag.textContent = "Local file:// — Use GitHub Pages URL";
-        tag.style.color = "var(--danger)";
-        return;
-      }
-      if (!diag.ok) {
-        tag.textContent = "Storage Blocked (Exit Private Mode)";
-        tag.style.color = "var(--danger)";
-        return;
-      }
-
-      const raw = localStorage.getItem(LOCAL_SAVE_KEY);
-      if (raw) {
-        try {
-          const parsed = JSON.parse(raw);
-          const t = parsed.savedAt
-            ? new Date(parsed.savedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })
-            : "Active";
-          tag.textContent = "Saved " + t;
-          tag.style.color = "var(--fc-volt)";
-        } catch (_) {
-          tag.textContent = "Save Corrupted";
-          tag.style.color = "var(--danger)";
-        }
-      } else {
-        tag.textContent = "Auto-Save Ready";
-        tag.style.color = "var(--city-sky-bright)";
-      }
-    }
-
-    function getCareerSnapshot() {
-      return {
-        version: 4,
-        savedAt: new Date().toISOString(),
-        transferBudget,
-        newManagerBoostActive,
-        selectedPlayerId,
-        activeTeamSheetId,
-        teamSheets,
-        players,
-        messagesData,
-        fixtures2627,
-        plClubs2627,
-        currentDate,
-        energyRecoverySetting,
-        coachStaff
-      };
-    }
-
-    function applyCareerSnapshot(data) {
-      if (!data || !Array.isArray(data.players)) throw new Error("Invalid save file.");
-      isHydrating = true;
-      try {
-      if (typeof data.transferBudget === "number") transferBudget = data.transferBudget;
-      if (typeof data.newManagerBoostActive === "boolean") newManagerBoostActive = data.newManagerBoostActive;
-      if (data.selectedPlayerId) selectedPlayerId = data.selectedPlayerId;
-      if (data.currentDate) currentDate = data.currentDate;
-      if (data.energyRecoverySetting) energyRecoverySetting = data.energyRecoverySetting;
-      if (data.coachStaff && data.coachStaff.departments) coachStaff = data.coachStaff;
-      
-      players.splice(0, players.length, ...data.players);
-      if (Array.isArray(data.messagesData)) messagesData.splice(0, messagesData.length, ...data.messagesData);
-      if (Array.isArray(data.fixtures2627)) fixtures2627.splice(0, fixtures2627.length, ...data.fixtures2627);
-      if (Array.isArray(data.plClubs2627)) plClubs2627.splice(0, plClubs2627.length, ...data.plClubs2627);
-      if (Array.isArray(data.teamSheets) && data.teamSheets.length) {
-        teamSheets.splice(0, teamSheets.length, ...data.teamSheets);
-      }
-      if (data.activeTeamSheetId) activeTeamSheetId = data.activeTeamSheetId;
-      if (typeof renderCoachHub === "function") renderCoachHub();
-        if (data.tsPanelTab) tsPanelTab = data.tsPanelTab;
-        if (typeof data.tsSelectedSlot === "number") tsSelectedSlot = data.tsSelectedSlot;
-        tsSwapPick = data.tsSwapPick ?? null;
-        tsInPossessionView = Boolean(data.tsInPossessionView);
-
-        const boostBtn = document.getElementById("toggle-mgr-boost");
-        const homeBoost = document.getElementById("home-mgr-boost");
-        if (boostBtn) {
-          boostBtn.textContent = newManagerBoostActive ? "New Mgr Boost: ON (+1)" : "New Mgr Boost: OFF";
-          boostBtn.classList.toggle("off", !newManagerBoostActive);
-        }
-        if (homeBoost) {
-          homeBoost.textContent = newManagerBoostActive
-            ? "⚡ New Manager Boost (+1 Dynamic OVR)"
-            : "New Manager Boost Inactive";
-        }
-
-        _origComputeSummaries();
-        _origRenderHome();
-        _origRenderSquad();
-        renderInspector();
-        renderTeamSheet();
-        renderFc27Inbox();
-        if (typeof renderDevelopmentHub === "function") renderDevelopmentHub();
-        updateCalendarHeaderUI();
-      } finally {
-        isHydrating = false;
-        updateSaveDiagnostics();
-      }
-    }
-
-    function saveCareerLocal(silent = false) {
-      if (isHydrating || isResetting) return false;
-      try {
-        localStorage.setItem(LOCAL_SAVE_KEY, JSON.stringify(getCareerSnapshot()));
-        updateSaveDiagnostics();
-        if (!silent) showToast("Career saved locally on this device.");
-        return true;
-      } catch (err) {
-        updateSaveDiagnostics();
-        if (!silent) showToast("Save blocked: exit Safari Private Mode or use GitHub Pages URL.");
-        return false;
-      }
-    }
-
-    function loadCareerLocal() {
-      try {
-        const raw = localStorage.getItem(LOCAL_SAVE_KEY);
-        if (!raw) return false;
-        const parsed = JSON.parse(raw);
-        applyCareerSnapshot(parsed);
-        const t = parsed.savedAt
-          ? new Date(parsed.savedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-          : "";
-        showToast(t ? `Loaded saved career (${t})` : "Loaded saved career.");
-        return true;
-      } catch (err) {
-        console.warn("Could not load local save:", err);
-        isHydrating = false;
-        return false;
-      }
-    }
-
-    async function resetCareerSave() {
-      if (!confirm("Reset EVERYTHING back to August 1, 2026? (Team sheets, date, fixtures, messages, news, and squad progress will all reset.)")) return;
-      isResetting = true;
-      try {
-        try { localStorage.removeItem(LOCAL_SAVE_KEY); } catch (_) {}
-        applyCareerSnapshot(INITIAL_CAREER_SNAPSHOT);
-      } finally {
-        isResetting = false;
-      }
-
-      // Persist clean Day 1 baseline so reloads & GitHub Sync stay reset
-      saveCareerLocal(true);
-      const cfg = getGitHubConfig();
-      if (cfg.owner && cfg.repo && cfg.token) {
-        await saveToGitHub(true);
-      }
-      showToast("Full career reset to August 1, 2026!");
-    }
-
-    function exportSaveFile() {
-      const blob = new Blob([JSON.stringify(getCareerSnapshot(), null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "fc27-mancity-save.json";
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("Exported fc27-mancity-save.json");
-    }
-
-    function importSaveFile(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        try {
-          applyCareerSnapshot(JSON.parse(e.target.result));
-          saveCareerLocal(true);
-          showToast("Save file imported and saved!");
-        } catch (err) {
-          showToast("Import failed: invalid JSON save file.");
-        }
-      };
-      reader.readAsText(file);
-      event.target.value = "";
-    }
-
-    function utf8ToBase64(str) {
-      const bytes = new TextEncoder().encode(str);
-      let bin = "";
-      bytes.forEach(b => bin += String.fromCharCode(b));
-      return btoa(bin);
-    }
-
-    function base64ToUtf8(b64) {
-      const bin = atob(b64.replace(/\s/g, ""));
-      const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
-      return new TextDecoder().decode(bytes);
-    }
-
-    function getGitHubConfig() {
-      const cfg = {
-        owner: (document.getElementById("gh-owner")?.value || "").trim(),
-        repo: (document.getElementById("gh-repo")?.value || "").trim(),
-        branch: (document.getElementById("gh-branch")?.value || "").trim() || "main",
-        path: (document.getElementById("gh-path")?.value || "").trim() || "save.json",
-        token: (document.getElementById("gh-token")?.value || "").trim()
-      };
-      try { localStorage.setItem(GH_CFG_KEY, JSON.stringify(cfg)); } catch (_) {}
-      return cfg;
-    }
-
-    function loadGitHubConfigUI() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(GH_CFG_KEY) || "null");
-        if (!saved) return null;
-        if (document.getElementById("gh-owner")) document.getElementById("gh-owner").value = saved.owner || "";
-        if (document.getElementById("gh-repo")) document.getElementById("gh-repo").value = saved.repo || "";
-        if (document.getElementById("gh-branch")) document.getElementById("gh-branch").value = saved.branch || "main";
-        if (document.getElementById("gh-path")) document.getElementById("gh-path").value = saved.path || "save.json";
-        if (document.getElementById("gh-token")) document.getElementById("gh-token").value = saved.token || "";
-        if (saved.owner && saved.repo && saved.token) {
-          const tag = document.getElementById("gh-status-tag");
-          if (tag) tag.textContent = `${saved.owner}/${saved.repo}`;
-        }
-        return saved;
-      } catch (_) {
-        return null;
-      }
-    }
-
-    async function saveToGitHub(silent = false) {
-      const cfg = getGitHubConfig();
-      const tag = document.getElementById("gh-status-tag");
-      if (!cfg.owner || !cfg.repo || !cfg.token) {
-        if (!silent) showToast("Fill in GitHub Username, Repo, and Token first.");
-        return false;
-      }
-      if (tag) tag.textContent = "Syncing...";
-      const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.path}`;
-      const headers = {
-        "Authorization": `Bearer ${cfg.token}`,
-        "Accept": "application/vnd.github+json",
-        "Content-Type": "application/json"
-      };
-
-      try {
-        let sha = undefined;
-        const checkRes = await fetch(`${url}?ref=${encodeURIComponent(cfg.branch)}`, { headers, cache: "no-store" });
-        if (checkRes.ok) {
-          const existing = await checkRes.json();
-          sha = existing.sha;
-        } else if (checkRes.status !== 404) {
-          throw new Error(`GitHub returned ${checkRes.status} (check repo/token).`);
-        }
-
-        const payload = {
-          message: `FC 27 Career Save (${new Date().toLocaleString()})`,
-          content: utf8ToBase64(JSON.stringify(getCareerSnapshot(), null, 2)),
-          branch: cfg.branch
-        };
-        if (sha) payload.sha = sha;
-
-        const putRes = await fetch(url, { method: "PUT", headers, body: JSON.stringify(payload) });
-        if (!putRes.ok) {
-          const errData = await putRes.json().catch(() => ({}));
-          throw new Error(errData.message || `HTTP ${putRes.status}`);
-        }
-
-        saveCareerLocal(true);
-        if (tag) tag.textContent = "Synced " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-        if (!silent) showToast(`Saved to GitHub (${cfg.owner}/${cfg.repo}/${cfg.path})!`);
-        return true;
-      } catch (err) {
-        if (tag) tag.textContent = "Sync Failed";
-        if (!silent) showToast("GitHub Save Error: " + err.message);
-        return false;
-      }
-    }
-
-    async function loadFromGitHub(silent = false) {
-      const cfg = getGitHubConfig();
-      const tag = document.getElementById("gh-status-tag");
-      if (!cfg.owner || !cfg.repo || !cfg.token) {
-        if (!silent) showToast("Fill in GitHub Username, Repo, and Token first.");
-        return false;
-      }
-      if (tag) tag.textContent = "Loading...";
-      const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.path}?ref=${encodeURIComponent(cfg.branch)}`;
-
-      try {
-        const res = await fetch(url, {
-          headers: {
-            "Authorization": `Bearer ${cfg.token}`,
-            "Accept": "application/vnd.github+json"
-          },
-          cache: "no-store"
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status} — make sure ${cfg.path} exists in the repo.`);
-        const fileData = await res.json();
-        const parsed = JSON.parse(base64ToUtf8(fileData.content));
-        applyCareerSnapshot(parsed);
-        saveCareerLocal(true);
-        if (tag) tag.textContent = "Loaded from GitHub";
-        showToast("Career progress loaded from GitHub!");
-        return true;
-      } catch (err) {
-        if (tag) tag.textContent = "Load Failed";
-        if (!silent) showToast("GitHub Load Error: " + err.message);
-        return false;
-      }
-    }
-
-    // Auto-persist GitHub field edits as you type
-    ["gh-owner", "gh-repo", "gh-branch", "gh-path", "gh-token"].forEach(id => {
-      document.getElementById(id)?.addEventListener("change", () => getGitHubConfig());
-    });
-
-    // Save synchronously on every state update + iPad Safari background/reload events
-    computeSummaries = function () { _origComputeSummaries(); saveCareerLocal(true); };
-    renderHomeWidgets = function () { _origRenderHome(); saveCareerLocal(true); };
-    renderSquad = function () { _origRenderSquad(); saveCareerLocal(true); };
-
-    window.addEventListener("pagehide", () => saveCareerLocal(true));
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "hidden") saveCareerLocal(true);
-    });
-
-    // INIT
-    const ghSavedCfg = loadGitHubConfigUI();
-    const loadedLocal = loadCareerLocal();
-    if (!loadedLocal) {
-      _origComputeSummaries();
-      _origRenderHome();
-      _origRenderSquad();
-      renderInspector();
-      isHydrating = false;
-      updateSaveDiagnostics();
-      if (ghSavedCfg && ghSavedCfg.owner && ghSavedCfg.repo && ghSavedCfg.token) {
-        loadFromGitHub(true);
-      }
-    }
     // =========================================================================
     // FC 27 12-COACH STAFF HUB, TACTICAL VISIONS & REALISTIC DEV ENGINE
     // =========================================================================
@@ -8836,6 +8471,373 @@ main {
           </div>
         </div>
       `;
+    }
+    
+    const LOCAL_SAVE_KEY = "fc27_mancity_career_v1";
+    const GH_CFG_KEY = "fc27_mancity_gh_cfg";
+    let isHydrating = true;
+    let isResetting = false;
+
+    const _origComputeSummaries = computeSummaries;
+    const _origRenderHome = renderHomeWidgets;
+    const _origRenderSquad = renderSquad;
+
+    function deepCloneState(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function testStorageSupport() {
+      try {
+        const k = "__fc27_test__";
+        localStorage.setItem(k, "1");
+        const ok = localStorage.getItem(k) === "1";
+        localStorage.removeItem(k);
+        return { ok, reason: ok ? "OK" : "Read failed" };
+      } catch (e) {
+        return { ok: false, reason: e.message || "Blocked" };
+      }
+    }
+
+    function updateSaveDiagnostics() {
+      const tag = document.getElementById("save-status-tag");
+      if (!tag) return;
+      const proto = window.location.protocol;
+      const diag = testStorageSupport();
+
+      if (proto === "file:") {
+        tag.textContent = "Local file:// — Use GitHub Pages URL";
+        tag.style.color = "var(--danger)";
+        return;
+      }
+      if (!diag.ok) {
+        tag.textContent = "Storage Blocked (Exit Private Mode)";
+        tag.style.color = "var(--danger)";
+        return;
+      }
+
+      const raw = localStorage.getItem(LOCAL_SAVE_KEY);
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          const t = parsed.savedAt
+            ? new Date(parsed.savedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })
+            : "Active";
+          tag.textContent = "Saved " + t;
+          tag.style.color = "var(--fc-volt)";
+        } catch (_) {
+          tag.textContent = "Save Corrupted";
+          tag.style.color = "var(--danger)";
+        }
+      } else {
+        tag.textContent = "Auto-Save Ready";
+        tag.style.color = "var(--city-sky-bright)";
+      }
+    }
+
+    function getCareerSnapshot() {
+      return {
+        version: 4,
+        savedAt: new Date().toISOString(),
+        transferBudget,
+        newManagerBoostActive,
+        selectedPlayerId,
+        activeTeamSheetId,
+        teamSheets,
+        players,
+        messagesData,
+        fixtures2627,
+        plClubs2627,
+        currentDate,
+        energyRecoverySetting,
+        coachStaff
+      };
+    }
+
+    function applyCareerSnapshot(data) {
+      if (!data || !Array.isArray(data.players)) throw new Error("Invalid save file.");
+      isHydrating = true;
+      try {
+      if (typeof data.transferBudget === "number") transferBudget = data.transferBudget;
+      if (typeof data.newManagerBoostActive === "boolean") newManagerBoostActive = data.newManagerBoostActive;
+      if (data.selectedPlayerId) selectedPlayerId = data.selectedPlayerId;
+      if (data.currentDate) currentDate = data.currentDate;
+      if (data.energyRecoverySetting) energyRecoverySetting = data.energyRecoverySetting;
+      if (data.coachStaff && data.coachStaff.departments) coachStaff = data.coachStaff;
+      
+      players.splice(0, players.length, ...data.players);
+      if (Array.isArray(data.messagesData)) messagesData.splice(0, messagesData.length, ...data.messagesData);
+      if (Array.isArray(data.fixtures2627)) fixtures2627.splice(0, fixtures2627.length, ...data.fixtures2627);
+      if (Array.isArray(data.plClubs2627)) plClubs2627.splice(0, plClubs2627.length, ...data.plClubs2627);
+      if (Array.isArray(data.teamSheets) && data.teamSheets.length) {
+        teamSheets.splice(0, teamSheets.length, ...data.teamSheets);
+      }
+      if (data.activeTeamSheetId) activeTeamSheetId = data.activeTeamSheetId;
+      if (typeof renderCoachHub === "function") renderCoachHub();
+        if (data.tsPanelTab) tsPanelTab = data.tsPanelTab;
+        if (typeof data.tsSelectedSlot === "number") tsSelectedSlot = data.tsSelectedSlot;
+        tsSwapPick = data.tsSwapPick ?? null;
+        tsInPossessionView = Boolean(data.tsInPossessionView);
+
+        const boostBtn = document.getElementById("toggle-mgr-boost");
+        const homeBoost = document.getElementById("home-mgr-boost");
+        if (boostBtn) {
+          boostBtn.textContent = newManagerBoostActive ? "New Mgr Boost: ON (+1)" : "New Mgr Boost: OFF";
+          boostBtn.classList.toggle("off", !newManagerBoostActive);
+        }
+        if (homeBoost) {
+          homeBoost.textContent = newManagerBoostActive
+            ? "⚡ New Manager Boost (+1 Dynamic OVR)"
+            : "New Manager Boost Inactive";
+        }
+
+        _origComputeSummaries();
+        _origRenderHome();
+        _origRenderSquad();
+        renderInspector();
+        renderTeamSheet();
+        renderFc27Inbox();
+        if (typeof renderDevelopmentHub === "function") renderDevelopmentHub();
+        updateCalendarHeaderUI();
+      } finally {
+        isHydrating = false;
+        updateSaveDiagnostics();
+      }
+    }
+
+    function saveCareerLocal(silent = false) {
+      if (isHydrating || isResetting) return false;
+      try {
+        localStorage.setItem(LOCAL_SAVE_KEY, JSON.stringify(getCareerSnapshot()));
+        updateSaveDiagnostics();
+        if (!silent) showToast("Career saved locally on this device.");
+        return true;
+      } catch (err) {
+        updateSaveDiagnostics();
+        if (!silent) showToast("Save blocked: exit Safari Private Mode or use GitHub Pages URL.");
+        return false;
+      }
+    }
+
+    function loadCareerLocal() {
+      try {
+        const raw = localStorage.getItem(LOCAL_SAVE_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        applyCareerSnapshot(parsed);
+        const t = parsed.savedAt
+          ? new Date(parsed.savedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+          : "";
+        showToast(t ? `Loaded saved career (${t})` : "Loaded saved career.");
+        return true;
+      } catch (err) {
+        console.warn("Could not load local save:", err);
+        isHydrating = false;
+        return false;
+      }
+    }
+
+    async function resetCareerSave() {
+      if (!confirm("Reset EVERYTHING back to August 1, 2026? (Team sheets, date, fixtures, messages, news, and squad progress will all reset.)")) return;
+      isResetting = true;
+      try {
+        try { localStorage.removeItem(LOCAL_SAVE_KEY); } catch (_) {}
+        applyCareerSnapshot(INITIAL_CAREER_SNAPSHOT);
+      } finally {
+        isResetting = false;
+      }
+
+      // Persist clean Day 1 baseline so reloads & GitHub Sync stay reset
+      saveCareerLocal(true);
+      const cfg = getGitHubConfig();
+      if (cfg.owner && cfg.repo && cfg.token) {
+        await saveToGitHub(true);
+      }
+      showToast("Full career reset to August 1, 2026!");
+    }
+
+    function exportSaveFile() {
+      const blob = new Blob([JSON.stringify(getCareerSnapshot(), null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "fc27-mancity-save.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Exported fc27-mancity-save.json");
+    }
+
+    function importSaveFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          applyCareerSnapshot(JSON.parse(e.target.result));
+          saveCareerLocal(true);
+          showToast("Save file imported and saved!");
+        } catch (err) {
+          showToast("Import failed: invalid JSON save file.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      bytes.forEach(b => bin += String.fromCharCode(b));
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const bin = atob(b64.replace(/\s/g, ""));
+      const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
+    }
+
+    function getGitHubConfig() {
+      const cfg = {
+        owner: (document.getElementById("gh-owner")?.value || "").trim(),
+        repo: (document.getElementById("gh-repo")?.value || "").trim(),
+        branch: (document.getElementById("gh-branch")?.value || "").trim() || "main",
+        path: (document.getElementById("gh-path")?.value || "").trim() || "save.json",
+        token: (document.getElementById("gh-token")?.value || "").trim()
+      };
+      try { localStorage.setItem(GH_CFG_KEY, JSON.stringify(cfg)); } catch (_) {}
+      return cfg;
+    }
+
+    function loadGitHubConfigUI() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(GH_CFG_KEY) || "null");
+        if (!saved) return null;
+        if (document.getElementById("gh-owner")) document.getElementById("gh-owner").value = saved.owner || "";
+        if (document.getElementById("gh-repo")) document.getElementById("gh-repo").value = saved.repo || "";
+        if (document.getElementById("gh-branch")) document.getElementById("gh-branch").value = saved.branch || "main";
+        if (document.getElementById("gh-path")) document.getElementById("gh-path").value = saved.path || "save.json";
+        if (document.getElementById("gh-token")) document.getElementById("gh-token").value = saved.token || "";
+        if (saved.owner && saved.repo && saved.token) {
+          const tag = document.getElementById("gh-status-tag");
+          if (tag) tag.textContent = `${saved.owner}/${saved.repo}`;
+        }
+        return saved;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function saveToGitHub(silent = false) {
+      const cfg = getGitHubConfig();
+      const tag = document.getElementById("gh-status-tag");
+      if (!cfg.owner || !cfg.repo || !cfg.token) {
+        if (!silent) showToast("Fill in GitHub Username, Repo, and Token first.");
+        return false;
+      }
+      if (tag) tag.textContent = "Syncing...";
+      const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.path}`;
+      const headers = {
+        "Authorization": `Bearer ${cfg.token}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      };
+
+      try {
+        let sha = undefined;
+        const checkRes = await fetch(`${url}?ref=${encodeURIComponent(cfg.branch)}`, { headers, cache: "no-store" });
+        if (checkRes.ok) {
+          const existing = await checkRes.json();
+          sha = existing.sha;
+        } else if (checkRes.status !== 404) {
+          throw new Error(`GitHub returned ${checkRes.status} (check repo/token).`);
+        }
+
+        const payload = {
+          message: `FC 27 Career Save (${new Date().toLocaleString()})`,
+          content: utf8ToBase64(JSON.stringify(getCareerSnapshot(), null, 2)),
+          branch: cfg.branch
+        };
+        if (sha) payload.sha = sha;
+
+        const putRes = await fetch(url, { method: "PUT", headers, body: JSON.stringify(payload) });
+        if (!putRes.ok) {
+          const errData = await putRes.json().catch(() => ({}));
+          throw new Error(errData.message || `HTTP ${putRes.status}`);
+        }
+
+        saveCareerLocal(true);
+        if (tag) tag.textContent = "Synced " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        if (!silent) showToast(`Saved to GitHub (${cfg.owner}/${cfg.repo}/${cfg.path})!`);
+        return true;
+      } catch (err) {
+        if (tag) tag.textContent = "Sync Failed";
+        if (!silent) showToast("GitHub Save Error: " + err.message);
+        return false;
+      }
+    }
+
+    async function loadFromGitHub(silent = false) {
+      const cfg = getGitHubConfig();
+      const tag = document.getElementById("gh-status-tag");
+      if (!cfg.owner || !cfg.repo || !cfg.token) {
+        if (!silent) showToast("Fill in GitHub Username, Repo, and Token first.");
+        return false;
+      }
+      if (tag) tag.textContent = "Loading...";
+      const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.path}?ref=${encodeURIComponent(cfg.branch)}`;
+
+      try {
+        const res = await fetch(url, {
+          headers: {
+            "Authorization": `Bearer ${cfg.token}`,
+            "Accept": "application/vnd.github+json"
+          },
+          cache: "no-store"
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status} — make sure ${cfg.path} exists in the repo.`);
+        const fileData = await res.json();
+        const parsed = JSON.parse(base64ToUtf8(fileData.content));
+        applyCareerSnapshot(parsed);
+        saveCareerLocal(true);
+        if (tag) tag.textContent = "Loaded from GitHub";
+        showToast("Career progress loaded from GitHub!");
+        return true;
+      } catch (err) {
+        if (tag) tag.textContent = "Load Failed";
+        if (!silent) showToast("GitHub Load Error: " + err.message);
+        return false;
+      }
+    }
+
+    // Auto-persist GitHub field edits as you type
+    ["gh-owner", "gh-repo", "gh-branch", "gh-path", "gh-token"].forEach(id => {
+      document.getElementById(id)?.addEventListener("change", () => getGitHubConfig());
+    });
+
+    // Save synchronously on every state update + iPad Safari background/reload events
+    computeSummaries = function () { _origComputeSummaries(); saveCareerLocal(true); };
+    renderHomeWidgets = function () { _origRenderHome(); saveCareerLocal(true); };
+    renderSquad = function () { _origRenderSquad(); saveCareerLocal(true); };
+
+    window.addEventListener("pagehide", () => saveCareerLocal(true));
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") saveCareerLocal(true);
+    });
+    const INITIAL_CAREER_SNAPSHOT = deepCloneState(getCareerSnapshot());
+    
+    // INIT
+    const ghSavedCfg = loadGitHubConfigUI();
+    const loadedLocal = loadCareerLocal();
+    if (!loadedLocal) {
+      _origComputeSummaries();
+      _origRenderHome();
+      _origRenderSquad();
+      renderInspector();
+      isHydrating = false;
+      updateSaveDiagnostics();
+      if (ghSavedCfg && ghSavedCfg.owner && ghSavedCfg.repo && ghSavedCfg.token) {
+        loadFromGitHub(true);
+      }
     }
 
     // Auto-render when opening Office tab or loading page
