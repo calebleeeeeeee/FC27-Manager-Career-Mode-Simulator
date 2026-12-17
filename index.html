@@ -64,7 +64,7 @@
       background-color: var(--bg-void);
       color: var(--text-primary);
       min-height: 100vh;
-      overflow-x: hidden;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -3986,24 +3986,31 @@ main {
         <button class="fs-pill ${fsFixtureFilter === code ? 'active' : ''}" onclick="setFsFixtureFilter('${code}')">${label}</button>
       `).join("");
 
-      const cards = filtered.map((f, idx) => {
+      const nextUnplayed = fixtures2627.find(f => !f.played);
+      const cards = filtered.map(f => {
         const dt = formatShortDate(f.date);
         const ha = f.ha === "H" ? `<span class="ha-pill ha-home">HOME</span>` : f.ha === "A" ? `<span class="ha-pill ha-away">AWAY</span>` : `<span class="ha-pill ha-neut">NEUTRAL</span>`;
-        const isFirst = idx === 0 && fsFixtureFilter === "ALL";
+        const isNext = f === nextUnplayed;
+        const centerText = f.played ? `${f.homeGoals} - ${f.awayGoals}` : "VS";
+        const statusText = f.played
+          ? `<strong style="color:var(--city-sky-bright)">FT</strong>`
+          : isNext
+            ? `<strong style="color:var(--fc-volt)">NEXT</strong>`
+            : `Scheduled`;
         return `
-          <div class="fs-match-card" style="${isFirst ? 'border-color:var(--fc-volt); box-shadow:0 0 22px rgba(0,255,135,0.14);' : ''}">
+          <div class="fs-match-card" style="${isNext ? 'border-color:var(--fc-volt); box-shadow:0 0 22px rgba(0,255,135,0.14);' : ''}">
             <div class="fs-match-top">
               <span class="comp-pill ${compClass(f.code)}">${f.comp} &bull; ${f.round}</span>
-              <strong style="font-family:var(--font-display); font-size:0.98rem; color:${isFirst ? 'var(--fc-volt)' : 'var(--text-primary)'}">${dt.full}</strong>
+              <strong style="font-family:var(--font-display); font-size:0.98rem; color:${isNext ? 'var(--fc-volt)' : 'var(--text-primary)'}">${dt.full}</strong>
             </div>
             <div class="fs-match-teams">
               <span style="${f.home === 'Manchester City' ? 'color:var(--city-sky-bright)' : ''}">${f.home}</span>
-              <span style="color:var(--text-muted); font-size:0.75rem;">VS</span>
+              <span style="color:${f.played ? 'var(--fc-volt)' : 'var(--text-muted)'}; font-size:${f.played ? '0.9rem' : '0.75rem'};">${centerText}</span>
               <span style="text-align:right; ${f.away === 'Manchester City' ? 'color:var(--city-sky-bright)' : ''}">${f.away}</span>
             </div>
             <div class="fs-match-foot">
               <span>${ha} ${f.venue}</span>
-              <span>${isFirst ? '<strong style="color:var(--fc-volt)">NEXT</strong>' : 'Scheduled'}</span>
+              <span>${statusText}</span>
             </div>
           </div>
         `;
@@ -5232,7 +5239,7 @@ main {
         }
         pushNegLog("user", `We propose a <strong>£${val}M</strong> release clause.`);
 
-        const maxFair = activeNeg.wantsClause ? Math.round(p.xtv * 2.2) : Math.round(p.xtv * 2.5);
+        const maxFair = Math.max(boardMin + 5, activeNeg.wantsClause ? Math.round(p.xtv * 2.2) : Math.round(p.xtv * 2.5));
         if (val > maxFair) {
           if (damageNegPatience(p, 25, `£${val}M is a trap clause that locks ${p.name} in forever. Talks are over.`)) return;
           activeNeg.pendingCounter = {
@@ -7402,6 +7409,7 @@ main {
     setTimeout(() => {
       evaluatePlayerMessages(false);
       updateInboxBadges();
+      if (typeof renderHomeWidgets === "function") renderHomeWidgets();
     }, 60);
     // =========================================================================
     // DAY-BY-DAY CALENDAR & EA SPORTS FC 27 SEPARATED DEVELOPMENT HUB
@@ -7953,6 +7961,7 @@ main {
     function switchTab(tabId) {
       document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
       document.querySelectorAll('.tab-section').forEach(s => s.classList.toggle('active', s.id === tabId));
+      if (tabId === 'office' && typeof renderCoachHub === 'function') renderCoachHub();
       closeInspectorDrawer();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
