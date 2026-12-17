@@ -8080,7 +8080,7 @@ main {
     function applyCareerSnapshot(data) {
       if (!data || !Array.isArray(data.players)) throw new Error("Invalid save file.");
       isHydrating = true;
-
+      try {
       if (typeof data.transferBudget === "number") transferBudget = data.transferBudget;
       if (typeof data.newManagerBoostActive === "boolean") newManagerBoostActive = data.newManagerBoostActive;
       if (data.selectedPlayerId) selectedPlayerId = data.selectedPlayerId;
